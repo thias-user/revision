@@ -1081,7 +1081,7 @@ Réponds uniquement avec un objet JSON : {"qcm": [{"q": "question", "choices": [
 function sheetText(d) {
   return (d.sections || []).map((s, i) => `## Partie ${i} : ${s.title}\n${s.body}${s.keyPoints && s.keyPoints.length ? '\nÀ retenir : ' + s.keyPoints.join(' ; ') : ''}`).join('\n\n');
 }
-function qbankSize(nSecs) { return nSecs ? Math.max(16, Math.min(45, nSecs * (nSecs <= 6 ? 5 : nSecs <= 10 ? 4 : 3))) : 20; }
+function qbankSize(nSecs) { return nSecs ? Math.max(16, Math.min(36, nSecs * (nSecs <= 5 ? 5 : nSecs <= 9 ? 4 : 3))) : 20; }
 function P_QBANK(ctx, secs, n, avoid) {
   const parts = (secs || []).map((s, i) => `${i}. ${s.title}`).join('\n');
   return `Tu es un professeur exigeant qui prépare une banque de QCM d'entraînement couvrant TOUTE la fiche de révision. L'étudiant fera des tirages aléatoires répétés dans cette banque : chaque question doit tenir seule.
