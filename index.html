@@ -1087,7 +1087,7 @@ function P_QBANK(ctx, secs, n, avoid) {
   return `Tu es un professeur exigeant qui prépare une banque de QCM d'entraînement couvrant TOUTE la fiche de révision. L'étudiant fera des tirages aléatoires répétés dans cette banque : chaque question doit tenir seule.
 ${ctx}
 ${parts ? '\nParties de la fiche (numérotées à partir de 0) :\n' + parts + '\n' : ''}${avoid ? '\nQuestions déjà dans la banque, à ne pas refaire :\n' + avoid + '\n' : ''}
-Crée ${n} questions à choix multiple${parts ? ', réparties sur toutes les parties sans exception (sauf une partie de sources ou de bibliographie), à peu près autant par partie' : ''}. Si le cours contient déjà des questions de QCM corrigées, reprends-les aussi.
+Crée ${n} questions à choix multiple${parts ? ', réparties sur toutes les parties sans exception (sauf une partie de sources ou de bibliographie), à peu près autant par partie' : ''}.${avoid ? '' : ' Si le cours contient déjà des questions de QCM corrigées, reprends-les aussi.'}
 - 4 choix, une seule bonne réponse, des distracteurs plausibles (confusions fréquentes, notions voisines, pièges classiques d'examen). Varie la position de la bonne réponse.
 - Varie les types : définition, application à un cas concret, condition ou exception, comparaison de deux notions, chiffre, date, article ou auteur, « quelle affirmation est inexacte ».
 - La question se comprend sans le cours sous les yeux (jamais « d'après le texte »).
@@ -1130,13 +1130,83 @@ function mdToSections(md) {
   }
   const tidy = a => a.join('\n').replace(/\n{3,}/g, '\n\n').trim();
   const introText = tidy(intro).split('\n').filter(l => !/^\s*(\d{4}-\d{2}-\d{2}|\d{1,2} \w+ \d{4})?\s*(·|-)?\s*@?\w*\s*$/.test(l) || l.length > 40).join('\n').trim();
-  const out = [];
+  const qcm = [];
+  /* Les questions de QCM écrites dans la fiche partent dans la banque de questions (onglet QCM) ; le reste de la partie
+     (pièges, « à retenir ») reste dans la fiche */
+  const takeQcm = (head, text) => {
+    const r = mdQcm(text); if (!r.qcm.length) return text;
+    qcm.push(...r.qcm);
+    const rest = dropQLines(r.text);
+    return /qcm|questions?|entra[iî]nement|quiz/i.test(head) && rest.replace(/^#+.*$/gm, '').trim().length < 300 ? '' : rest;
+  };
+  const dropQLines = t => t.split('\n').filter(l => !(l.trim() && l.length < 250 && !/^\s*([-*+>|#]|\d+\.)/.test(l) && /\b\d+\s+questions\b|teste-toi|entra[iî]ne-toi|cache les r[ée]ponses|questions? (ci-dessous|suivantes)/i.test(l))).join('\n');
+  const strictQcm = t => /^(mini[- ]?)?qcm\b|qcm d.entra[iî]nement|^entra[iî]nement\s*:?\s*qcm/i.test(norm0(t));
+  let out = [];
   if (introText.length > 60) out.push({ title: 'Introduction', body: introText, keyPoints: [] });
-  for (const s of secs) { const body = tidy(s.lines); if (body) out.push({ title: s.title.slice(0, 160), body, keyPoints: [] }); }
+  for (const s of secs) {
+    const blocks = [{ head: s.title, lines: [] }];
+    for (const l of s.lines) { if (/^###\s/.test(l)) blocks.push({ head: l.replace(/^#+\s+/, ''), lines: [l] }); else blocks[blocks.length - 1].lines.push(l); }
+    const n0 = qcm.length; let body = tidy(blocks.map(b => takeQcm(b.head, b.lines.join('\n'))));
+    if (qcm.length > n0) body = tidy([dropQLines(body)]);
+    if (!body || (strictQcm(s.title) && (qcm.length === n0 || body.replace(/^#+.*$/gm, '').trim().length < 300))) continue;
+    /* « Fiche 8 — Mini-QCM d'entraînement et pièges classiques » sans ses questions devient « Fiche 8 — Pièges classiques » */
+    const t = qcm.length > n0 && strictQcm(s.title.replace(/^.*?[—–:]\s*/, '')) ? s.title.replace(/(mini[- ]?)?qcm(\s+d.entra[iî]nement)?\s*(et\s+|&\s*)?/i, '').replace(/([—–:]\s*)(\p{Ll})/u, (m, x, y) => x + y.toUpperCase()).trim() : s.title;
+    out.push(...splitBigSection({ title: (/[\p{L}]{3}/u.test(t.replace(/^fiche\s*\d+/i, '')) ? t : s.title).slice(0, 160), body, keyPoints: [] }));
+  }
   if (!out.length && tidy(intro)) out.push({ title: title || 'Fiche', body: tidy(intro), keyPoints: [] });
-  /* Le mini-QCM de la fiche part dans la banque de questions (onglet QCM) */
-  const kept = out.filter(s => !/^(mini[- ]?)?qcm\b|qcm d.entra[iî]nement|^entra[iî]nement\s*:?\s*qcm/i.test(norm0(s.title)));
-  return { title, sections: (kept.length ? kept : out).slice(0, 20) };
+  /* 20 parties au plus : on regroupe les plus courtes voisines plutôt que de perdre la fin de la fiche */
+  while (out.length > 20) {
+    let best = 0; const len = i => out[i].body.length + out[i + 1].body.length;
+    for (let i = 1; i < out.length - 1; i++) if (len(i) < len(best)) best = i;
+    const b = out.splice(best + 1, 1)[0]; out[best].body += '\n\n### ' + b.title + '\n\n' + b.body;
+  }
+  return { title, sections: out, qcm };
+}
+/* Une partie très longue (plus de 12 000 caractères) est découpée à ses sous-titres « ### » en morceaux d'environ 9 000 */
+function splitBigSection(s) {
+  if (s.body.length <= 12000) return [s];
+  const blocks = [{ head: '', lines: [] }];
+  for (const l of s.body.split('\n')) { if (/^###\s/.test(l)) blocks.push({ head: l.replace(/^#+\s+/, '').replace(/\*\*/g, '').trim(), lines: [l] }); else blocks[blocks.length - 1].lines.push(l); }
+  if (blocks.length < 3) return [s];
+  const chunks = []; let ch = null;
+  for (const b of blocks) {
+    const t = b.lines.join('\n').trim(); if (!t) continue;
+    const sticky = !b.head || /^(a retenir|en resume|resume|pieges?|synthese)/.test(norm0(b.head));
+    if (!ch || (!sticky && ch.len + t.length > 9000)) { ch = { head: '', parts: [], len: 0 }; chunks.push(ch); }
+    if (!ch.head && b.head) ch.head = b.head;
+    ch.parts.push(t); ch.len += t.length;
+  }
+  if (chunks.length < 2) return [s];
+  const pre = (s.title.split(/\s+[—–:-]\s+/)[0] || s.title).slice(0, 60);
+  return chunks.map((c, i) => ({ title: (i === 0 ? s.title : pre + ' · ' + (c.head || 'suite')).slice(0, 160), body: c.parts.join('\n\n'), keyPoints: [] }));
+}
+/* Questions de QCM écrites dans une fiche : « **3. Question ?** », choix « - A. … », puis « Réponse : **B**. explication » */
+function mdQcm(text) {
+  const lines = String(text || '').split('\n'), keep = [], qcm = [], L = c => c.toUpperCase().charCodeAt(0) - 65;
+  for (let i = 0; i < lines.length; i++) {
+    const qm = lines[i].match(/^\s*\*\*\s*(?:Q(?:uestion)?\s*)?\d+\s*[.):]\s*(.+?)\s*\*\*\s*$/i);
+    if (qm) {
+      let j = i + 1; const choices = [];
+      while (j < lines.length && !lines[j].trim()) j++;
+      if (/^\s*A[.)]\s+.+\s[·|]\s+B[.)]\s/.test(lines[j] || '')) {
+        /* choix sur une seule ligne : « A. … · B. … · C. … » */
+        lines[j].trim().split(/\s+[·|]\s+(?=[B-F][.)]\s)/).forEach((c, k) => { const cm = c.match(/^([A-F])[.)]\s+(.+)$/); if (cm && L(cm[1]) === k) choices.push(cm[2].replace(/\*\*/g, '').trim()); });
+        j++;
+      } else for (; j < lines.length; j++) {
+        const cm = lines[j].match(/^\s*(?:[-*+]\s*)?\(?([A-Fa-f])[.)]\s+(.+)$/);
+        if (!cm || L(cm[1]) !== choices.length) break;
+        choices.push(cm[2].replace(/\*\*/g, '').trim());
+      }
+      while (j < lines.length && !lines[j].trim()) j++;
+      const am = j < lines.length && (lines[j].match(/^\s*(?:[-*>]\s*)?\**\s*(?:Bonne\s+)?R[ée]ponse\s*\**\s*:?\s*\**\s*([A-Fa-f])\b\**\s*[.):—–-]?\s*(.*)$/i) || lines[j].match(/^\s*(?:→|->|=>|➜)\s*\**\s*([A-Fa-f])\b\s*\**\s*[.):—–-]?\s*\**\s*(.*)$/));
+      if (choices.length >= 2 && am && L(am[1]) < choices.length) {
+        qcm.push({ q: qm[1].replace(/\*\*/g, '').trim(), choices, answer: L(am[1]), explanation: am[2].replace(/\*\*/g, '').trim() });
+        i = j; continue;
+      }
+    }
+    keep.push(lines[i]);
+  }
+  return { text: keep.join('\n'), qcm };
 }
 const norm0 = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function cleanFicheTitle(t) {
@@ -1210,7 +1280,7 @@ function genPrompt(job, d, src, themeLabel, cards, tier, subjects) {
     case 'sheet': return { prompt: P_SHEET(ctx, subjects), tier: sheetTier(tier) };
     case 'cards': return { prompt: P_CARDS(ctx, n), tier };
     case 'ex': return { prompt: P_EX(ctx, n.ex), tier };
-    case 'qbank': return { prompt: P_QBANK(sheetCtx(), secs, qbankSize(secs.length)), tier };
+    case 'qbank': return { prompt: P_QBANK(sheetCtx(), secs, qbankSize(secs.length), (d.qcm || []).length ? asked() : ''), tier };
     case 'meta': return { prompt: P_META(ctx, subjects), tier };
     case 'more-cards': return { prompt: P_ONLY_CARDS(ctx, 10, (cards || []).map(c => '- ' + c.f).join('\n').slice(0, 12000)), tier };
     case 'more-qcm': return { prompt: secs.length ? P_QBANK(sheetCtx(), secs, Math.min(20, Math.max(10, secs.length * 2)), asked()) : P_ONLY_QCM(ctx, 10, asked()), tier };
