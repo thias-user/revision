@@ -1013,7 +1013,7 @@ function guideBlock(extra) {
 /* Matière (tri automatique des documents) */
 function subjectRule(subjects) {
   const list = (subjects || []).filter(Boolean);
-  return '"subject" : la matière du cours, 1 à 3 mots, comme le nom d\'un classeur (ex. Droit, Marketing, Comptabilité, Finance, Statistiques, Management, Psychologie, Géopolitique, Histoire, Économie, Anglais).' + (list.length ? ' Matières déjà utilisées, à reprendre telles quelles si l\'une convient : ' + list.join(', ') + '.' : '');
+  return '"subject" : la matière du cours, 1 à 3 mots, comme le nom d\'un classeur : la grande matière, pas le chapitre (« Droit » plutôt que « Droit pénal ») (ex. Droit, Marketing, Comptabilité, Finance, Statistiques, Management, Psychologie, Géopolitique, Histoire, Économie, Anglais).' + (list.length ? ' Matières déjà utilisées, à reprendre telles quelles si l\'une convient : ' + list.join(', ') + '.' : '');
 }
 const LANG_RULE = "Écris en français, sauf si le cours est un cours de langue : garde alors les exemples dans la langue étudiée.";
 function P_SHEET(ctx, subjects) {
