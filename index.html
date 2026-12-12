@@ -546,6 +546,48 @@ select.inp{height:46px;border:0;border-radius:14px;background:var(--pill);paddin
 .rd-count{font:600 14px var(--f-ui);font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
 @media (prefers-reduced-motion:reduce){.reader{transition:opacity .2s;transform:none}}
 
+/* ---------- Fichiers d'origine et lien vers la fiche Claude ---------- */
+.src-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.src-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:38px;padding:6px 14px 6px 11px;border-radius:999px;border:0;background:var(--pill);color:var(--text);font:500 14px var(--f-ui);text-decoration:none;cursor:pointer}
+.src-chip .ic{flex:none;width:18px;height:18px}
+.src-chip small{color:var(--text2);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:24ch}
+.src-chip:active{transform:scale(.97)}
+.fv{position:absolute;inset:0;z-index:60;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+.fv-bar{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 10px) 14px 10px;background:var(--card);box-shadow:0 1px 0 color-mix(in srgb,var(--text) 10%,transparent)}
+.fv-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.fv-t b{font:600 15px var(--f-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fv-t small{color:var(--text2);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fv-act{display:flex;gap:6px;align-items:center;flex:none}
+.fv-pages{flex:1;overflow:auto;padding:16px max(12px,calc(50% - 460px)) calc(env(safe-area-inset-bottom,0px) + 24px);display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
+.fv-page{position:relative;width:100%;background:#fff;border-radius:6px;box-shadow:var(--shadow-lg);overflow:hidden;flex:none}
+.fv-page canvas{display:block;width:100%;height:100%}
+.fv-num{position:absolute;right:8px;bottom:8px;font:500 11.5px var(--f-ui);color:#555;background:rgba(255,255,255,.85);border-radius:999px;padding:2px 8px}
+.fv-img{max-width:100%;border-radius:10px;margin:0 auto;display:block}
+.fv-none{text-align:center}
+@media (max-width:560px){.fv-act .lbl-long{display:none}.fv-act .btn{padding:0 10px}}
+
+/* ---------- QCM aléatoire ---------- */
+.qcm-h{margin:0 0 6px}
+.choice .c-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.choice .c-why{font-size:13.5px;line-height:1.4;opacity:.92}
+.choice.dim .c-why{opacity:1}
+.reveal.miss{background:color-mix(in srgb,var(--header) 14%,var(--pill))}
+.reveal.good{background:color-mix(in srgb,var(--accent) 14%,var(--pill))}
+.reveal .rv-ans{margin:2px 0 0;font-size:16px}
+.reveal .md p:last-child{margin-bottom:0}
+.part-link{margin-top:12px;height:auto;min-height:38px;padding:7px 14px;text-align:left;line-height:1.3;max-width:100%}
+.part-link .ic{flex:none}
+.qb-note{display:flex;align-items:center;gap:10px;background:var(--pill);border-radius:18px;padding:12px 14px;color:var(--text2);font-size:14px;line-height:1.4}
+.qb-note .spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--card);border-top-color:var(--accent);animation:spin .9s linear infinite;flex:none}
+.qb-note .btn{margin-left:auto;flex:none}
+.qb-note>.ic{flex:none;color:var(--accent)}
+.miss-card{background:var(--pill);border-radius:20px;padding:14px 16px;margin-top:10px}
+.miss-card .mq{margin:0 0 6px;font-weight:600}
+.miss-card .ma{display:flex;gap:6px;align-items:flex-start;margin:0 0 6px}
+.miss-card .ma .ic{flex:none;color:var(--accent);width:18px;height:18px;margin-top:2px}
+.choice .c-mark{margin-left:auto;flex:none;display:grid;place-items:center;width:26px;height:26px}
+.choice .c-mark .ic{width:20px;height:20px}
+
 </style>
 </head>
 <body>
@@ -968,13 +1010,18 @@ function courseCtx(d, text, themeLabel) {
 function guideBlock(extra) {
   return extra ? `\n\nCONSIGNES DE L'ÉTUDIANT, à suivre en priorité sur les règles ci-dessous (niveau, angle, ce qu'il faut privilégier, forme, quantités), tant qu'elles ne demandent pas d'inventer des faits :\n${extra}` : '';
 }
+/* Matière (tri automatique des documents) */
+function subjectRule(subjects) {
+  const list = (subjects || []).filter(Boolean);
+  return '"subject" : la matière du cours, 1 à 3 mots, comme le nom d\'un classeur (ex. Droit, Marketing, Comptabilité, Finance, Statistiques, Management, Psychologie, Géopolitique, Histoire, Économie, Anglais).' + (list.length ? ' Matières déjà utilisées, à reprendre telles quelles si l\'une convient : ' + list.join(', ') + '.' : '');
+}
 const LANG_RULE = "Écris en français, sauf si le cours est un cours de langue : garde alors les exemples dans la langue étudiée.";
-function P_SHEET(ctx) {
+function P_SHEET(ctx, subjects) {
   return `Tu es un professeur agrégé et un excellent pédagogue. Tu rédiges une fiche de révision complète, approfondie et fidèle, qui permet de réviser sans relire le cours.
 ${ctx}
 
 Réponds uniquement avec un objet JSON de cette forme :
-{"title": "titre du document, précis, 3 à 8 mots", "about": "mini résumé du thème du cours en 1 à 2 phrases (240 caractères maximum)", "sections": [{"title": "titre de la partie", "body": "contenu", "keyPoints": ["à retenir", "à retenir"]}], "mindmap": {"label": "notion centrale", "children": [{"label": "branche", "children": [{"label": "sous-branche", "children": [{"label": "détail"}]}]}]}}
+{"title": "titre du document, précis, 3 à 8 mots", "subject": "matière", "about": "mini résumé du thème du cours en 1 à 2 phrases (240 caractères maximum)", "sections": [{"title": "titre de la partie", "body": "contenu", "keyPoints": ["à retenir", "à retenir"]}], "mindmap": {"label": "notion centrale", "children": [{"label": "branche", "children": [{"label": "sous-branche", "children": [{"label": "détail"}]}]}]}}
 
 Contenu :
 - 4 à 10 sections qui suivent le plan logique du cours. La dernière s'appelle « Synthèse » : elle relie les notions entre elles (causes, conséquences, liens) et dit ce qu'il faut savoir refaire à l'examen.
@@ -987,6 +1034,7 @@ Format de "body" (Markdown simple) :
 - tableau Markdown pour comparer (ligne d'en-tête | A | B |, puis |---|---|, puis une ligne par élément).
 - 3 à 5 "keyPoints" par section : les phrases à savoir par cœur, précises et autonomes.
 - "mindmap" : 5 à 8 branches, jusqu'à 3 niveaux sous la racine, libellés de 1 à 5 mots.
+- ${subjectRule(subjects)}
 - Reste fidèle au cours : n'invente ni faits, ni chiffres, ni citations. Tu peux expliquer et illustrer ce qui est dans le cours ; signale par « (complément) » ce qui ajoute un élément absent du cours.
 - ${LANG_RULE}`;
 }
@@ -1029,6 +1077,71 @@ Crée ${n} nouvelles questions à choix multiple, 4 choix, une seule bonne répo
 Réponds uniquement avec un objet JSON : {"qcm": [{"q": "question", "choices": ["A", "B", "C", "D"], "answer": 0, "explanation": "pourquoi, en 1 à 2 phrases"}]}
 "answer" est l'index (0 à 3) de la bonne réponse ; varie sa position. ${LANG_RULE}`;
 }
+/* Banque de QCM sur toute la fiche : tirages aléatoires répétés, raisonnement pour chaque erreur */
+function sheetText(d) {
+  return (d.sections || []).map((s, i) => `## Partie ${i} : ${s.title}\n${s.body}${s.keyPoints && s.keyPoints.length ? '\nÀ retenir : ' + s.keyPoints.join(' ; ') : ''}`).join('\n\n');
+}
+function qbankSize(nSecs) { return nSecs ? Math.max(16, Math.min(45, nSecs * (nSecs <= 6 ? 5 : nSecs <= 10 ? 4 : 3))) : 20; }
+function P_QBANK(ctx, secs, n, avoid) {
+  const parts = (secs || []).map((s, i) => `${i}. ${s.title}`).join('\n');
+  return `Tu es un professeur exigeant qui prépare une banque de QCM d'entraînement couvrant TOUTE la fiche de révision. L'étudiant fera des tirages aléatoires répétés dans cette banque : chaque question doit tenir seule.
+${ctx}
+${parts ? '\nParties de la fiche (numérotées à partir de 0) :\n' + parts + '\n' : ''}${avoid ? '\nQuestions déjà dans la banque, à ne pas refaire :\n' + avoid + '\n' : ''}
+Crée ${n} questions à choix multiple${parts ? ', réparties sur toutes les parties sans exception (sauf une partie de sources ou de bibliographie), à peu près autant par partie' : ''}. Si le cours contient déjà des questions de QCM corrigées, reprends-les aussi.
+- 4 choix, une seule bonne réponse, des distracteurs plausibles (confusions fréquentes, notions voisines, pièges classiques d'examen). Varie la position de la bonne réponse.
+- Varie les types : définition, application à un cas concret, condition ou exception, comparaison de deux notions, chiffre, date, article ou auteur, « quelle affirmation est inexacte ».
+- La question se comprend sans le cours sous les yeux (jamais « d'après le texte »).
+${parts ? '- "sec" : numéro de la partie concernée.\n' : ''}- "why" : pour chaque choix, dans le même ordre, une phrase qui dit pourquoi il est juste ou faux (ex. « Faux : c'est la définition de la tentative, pas de la complicité. »).
+- "explanation" : le raisonnement pour trouver la bonne réponse, en 2 à 4 phrases : la règle ou la notion en jeu, comment l'appliquer ici, et le piège à éviter.
+Réponds uniquement avec un objet JSON :
+{"qcm": [{${parts ? '"sec": 0, ' : ''}"q": "question", "choices": ["A", "B", "C", "D"], "answer": 2, "why": ["…", "…", "…", "…"], "explanation": "…"}]}
+${LANG_RULE}`;
+}
+/* Fiche importée telle quelle (faite dans Claude) : matière, résumé et carte mentale */
+function P_META(ctx, subjects) {
+  return `Tu prépares une fiche de révision déjà rédigée pour l'appli de révision de l'étudiant.
+${ctx}
+
+Réponds uniquement avec un objet JSON :
+{"subject": "matière", "about": "mini résumé du thème en 1 à 2 phrases (240 caractères maximum)", "mindmap": {"label": "notion centrale", "children": [{"label": "branche", "children": [{"label": "détail"}]}]}}
+- ${subjectRule(subjects)}
+- "mindmap" : 5 à 8 branches, jusqu'à 3 niveaux sous la racine, libellés de 1 à 5 mots, fidèles à la fiche.
+- ${LANG_RULE}`;
+}
+/* Rangement des documents existants par matière */
+function P_CLASSIFY(list, subjects) {
+  return `Range ces documents de révision par matière, comme des classeurs d'étudiant.
+${(subjects || []).length ? 'Matières déjà utilisées, à reprendre telles quelles si l\'une convient : ' + subjects.join(', ') + '.\n' : ''}
+Documents (identifiant : titre — résumé) :
+${list.map(d => `- ${d.id} : ${d.title}${d.about ? ' — ' + d.about.slice(0, 200) : ''}`).join('\n')}
+
+Une matière fait 1 à 3 mots (ex. Droit, Marketing, Comptabilité, Finance, Statistiques, Management, Psychologie, Géopolitique, Histoire, Économie, Anglais). Regroupe ce qui va ensemble : pas une matière par document.
+Réponds uniquement avec un objet JSON : {"subjects": {"identifiant": "matière"}}`;
+}
+/* Markdown d'une fiche (ex. export d'un document Claude) → titre + parties */
+function mdToSections(md) {
+  const src = String(md || '').replace(/\r\n?/g, '\n').replace(/<!--[\s\S]*?-->/g, '').replace(/<\?claude[\s\S]*?\?>/g, '').replace(/ /g, ' ');
+  let title = ''; const secs = [], intro = []; let cur = null;
+  for (const line of src.split('\n')) {
+    const m = line.match(/^(#{1,2})\s+(.+?)\s*#*\s*$/);
+    if (m && m[1] === '#' && !title && !secs.length) { title = m[2].replace(/\*\*/g, '').trim(); continue; }
+    if (m) { cur = { title: m[2].replace(/\*\*/g, '').trim(), lines: [] }; secs.push(cur); continue; }
+    (cur ? cur.lines : intro).push(line);
+  }
+  const tidy = a => a.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  const introText = tidy(intro).split('\n').filter(l => !/^\s*(\d{4}-\d{2}-\d{2}|\d{1,2} \w+ \d{4})?\s*(·|-)?\s*@?\w*\s*$/.test(l) || l.length > 40).join('\n').trim();
+  const out = [];
+  if (introText.length > 60) out.push({ title: 'Introduction', body: introText, keyPoints: [] });
+  for (const s of secs) { const body = tidy(s.lines); if (body) out.push({ title: s.title.slice(0, 160), body, keyPoints: [] }); }
+  if (!out.length && tidy(intro)) out.push({ title: title || 'Fiche', body: tidy(intro), keyPoints: [] });
+  /* Le mini-QCM de la fiche part dans la banque de questions (onglet QCM) */
+  const kept = out.filter(s => !/^(mini[- ]?)?qcm\b|qcm d.entra[iî]nement|^entra[iî]nement\s*:?\s*qcm/i.test(norm0(s.title)));
+  return { title, sections: (kept.length ? kept : out).slice(0, 20) };
+}
+const norm0 = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function cleanFicheTitle(t) {
+  return String(t || '').replace(/^\s*fiches?\s*(de\s+r[ée]vision)?\s*[—–:\-]\s*/i, '').replace(/\s*\((qcm|fiche)\)\s*$/i, '').trim().slice(0, 120) || String(t || '').slice(0, 120);
+}
 function P_EX(ctx, n, avoid) {
   return `Tu es un professeur qui crée des exercices d'entraînement adaptés à la matière.
 ${ctx}
@@ -1052,15 +1165,28 @@ const P_TRANSCRIBE = "Ces images sont des photos ou des pages d'un cours. Transc
 
 /* Nettoyage des réponses de Claude */
 function cleanCards(a) { return (Array.isArray(a) ? a : []).map(c => ({ front: asStr(c && (c.front ?? c.recto ?? c.q ?? c.question), 1500), back: asStr(c && (c.back ?? c.verso ?? c.a ?? c.answer ?? c.reponse), 3000) })).filter(c => c.front && c.back).slice(0, 400); }
+const QCM_MAX = 150;
 function cleanQcm(a) {
   return (Array.isArray(a) ? a : []).map(q => {
-    const choices = (Array.isArray(q && q.choices) ? q.choices : []).map(x => asStr(x, 400)).filter(Boolean).slice(0, 6);
+    const raw = Array.isArray(q && q.choices) ? q.choices : [];
+    const choices = raw.map(x => asStr(x, 400)).filter(Boolean).slice(0, 6);
     const ans = Number.isInteger(+(q && q.answer)) ? +q.answer : choices.indexOf(asStr(q && q.answer));
-    return { q: asStr(q && (q.q ?? q.question), 600), choices, answer: ans, explanation: asStr(q && q.explanation, 800) };
-  }).filter(q => q.q && q.choices.length >= 2 && q.answer >= 0 && q.answer < q.choices.length).slice(0, 60);
+    const o = { q: asStr(q && (q.q ?? q.question), 600), choices, answer: ans, explanation: asStr(q && q.explanation, 1200) };
+    const why = Array.isArray(q && q.why) ? q.why.map(x => asStr(x, 400)) : null;
+    if (why && why.length === choices.length && choices.length === raw.length) o.why = why;
+    if (Number.isInteger(q && q.sec) && q.sec >= 0 && q.sec < 40) o.sec = q.sec;
+    return o;
+  }).filter(q => q.q && q.choices.length >= 2 && q.answer >= 0 && q.answer < q.choices.length).slice(0, QCM_MAX);
+}
+const qKey = q => norm0(q).replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 140);
+/* Ajoute des questions sans doublons ; first = les nouvelles passent devant */
+function mergeQcm(old, add, first) {
+  const seen = new Set(add.map(q => qKey(q.q)));
+  const rest = (old || []).filter(q => !seen.has(qKey(q.q)));
+  return (first ? [...add, ...rest] : [...rest, ...add]).slice(0, QCM_MAX);
 }
 function cleanEx(a) { return (Array.isArray(a) ? a : []).map(e => ({ title: asStr(e && e.title, 120), level: Math.min(3, Math.max(1, +(e && e.level) || 1)), statement: asStr(e && e.statement, 4000), hint: asStr(e && e.hint, 1200), solution: asStr(e && e.solution, 6000) })).filter(e => e.statement && e.solution).slice(0, 40); }
-function cleanSections(a) { return (Array.isArray(a) ? a : []).map(s => ({ title: asStr(s && s.title, 160), body: asStr(s && s.body, 14000), keyPoints: (Array.isArray(s && s.keyPoints) ? s.keyPoints : []).map(k => asStr(k, 400)).filter(Boolean).slice(0, 6) })).filter(s => s.title && s.body).slice(0, 14); }
+function cleanSections(a) { return (Array.isArray(a) ? a : []).map(s => ({ title: asStr(s && s.title, 160), body: asStr(s && s.body, 14000), keyPoints: (Array.isArray(s && s.keyPoints) ? s.keyPoints : []).map(k => asStr(k, 400)).filter(Boolean).slice(0, 6) })).filter(s => s.title && s.body).slice(0, 20); }
 function cleanMap(m, depth = 0) { if (!m || typeof m !== 'object') return null; const label = asStr(m.label, 80); if (!label) return null; const o = { label }; if (depth < 3 && Array.isArray(m.children)) o.children = m.children.map(k => cleanMap(k, depth + 1)).filter(Boolean).slice(0, 10); return o; }
 function parseJsonText(t) {
   const s = String(t || '').trim();
@@ -1073,16 +1199,21 @@ function parseJsonText(t) {
 }
 
 /* Travaux de génération : même logique dans l'appli et sur le serveur */
-const JOB_PART = { sheet: 'sheet', cards: 'cards', ex: 'ex', 'more-cards': 'cards', 'more-qcm': 'cards', 'more-ex': 'ex', topic: 'cards' };
+const JOB_PART = { sheet: 'sheet', cards: 'cards', ex: 'ex', qbank: 'qbank', meta: 'meta', 'more-cards': 'cards', 'more-qcm': 'qbank', 'more-ex': 'ex', topic: 'cards' };
 const sheetTier = tier => (tier === 'quick' ? 'default' : 'complex');
-function genPrompt(job, d, src, themeLabel, cards, tier) {
+/* subjects : noms des thématiques existantes (pour que Claude range le cours dans une matière déjà créée) */
+function genPrompt(job, d, src, themeLabel, cards, tier, subjects) {
   const ctx = courseCtx(d, src, themeLabel), n = genSizes(d.words || (src.match(/\S+/g) || []).length);
+  const secs = d.sections || [], sheetCtx = () => secs.length ? courseCtx(d, sheetText(d).slice(0, 90000), themeLabel) : ctx;
+  const asked = () => (d.qcm || []).map(q => '- ' + q.q).join('\n').slice(0, 12000);
   switch (job) {
-    case 'sheet': return { prompt: P_SHEET(ctx), tier: sheetTier(tier) };
+    case 'sheet': return { prompt: P_SHEET(ctx, subjects), tier: sheetTier(tier) };
     case 'cards': return { prompt: P_CARDS(ctx, n), tier };
     case 'ex': return { prompt: P_EX(ctx, n.ex), tier };
+    case 'qbank': return { prompt: P_QBANK(sheetCtx(), secs, qbankSize(secs.length)), tier };
+    case 'meta': return { prompt: P_META(ctx, subjects), tier };
     case 'more-cards': return { prompt: P_ONLY_CARDS(ctx, 10, (cards || []).map(c => '- ' + c.f).join('\n').slice(0, 12000)), tier };
-    case 'more-qcm': return { prompt: P_ONLY_QCM(ctx, 10, (d.qcm || []).map(q => '- ' + q.q).join('\n').slice(0, 12000)), tier };
+    case 'more-qcm': return { prompt: secs.length ? P_QBANK(sheetCtx(), secs, Math.min(20, Math.max(10, secs.length * 2)), asked()) : P_ONLY_QCM(ctx, 10, asked()), tier };
     case 'more-ex': return { prompt: P_EX(ctx, 5, (d.exercises || []).map(e => '- ' + (e.title || e.statement.slice(0, 80))).join('\n')), tier };
     case 'topic': return { prompt: P_TOPIC(d.topic || d.title, 24, d.extra), tier };
   }
@@ -1096,15 +1227,24 @@ function genResult(job, r, d) {
       const sections = cleanSections(r.sections); if (!sections.length) bad();
       const patch = { sections, mindmap: cleanMap(r.mindmap), about: asStr(r.about, 320) || d.about || '', status: { sheet: 'ready', sheetErr: '' } };
       if (!d.titleLocked && asStr(r.title, 120)) patch.title = asStr(r.title, 120);
+      if (asStr(r.subject, 40)) patch.subject = asStr(r.subject, 40);
       return { patch, cards: [] };
     }
     case 'cards': {
       const cards = cleanCards(r.cards), qcm = cleanQcm(r.qcm); if (!cards.length && !qcm.length) bad();
-      return { patch: { qcm: [...(d.qcm || []), ...qcm], status: { cards: 'ready', cardsErr: '' } }, cards };
+      return { patch: { qcm: mergeQcm(d.qcm, qcm, false), status: { cards: 'ready', cardsErr: '' } }, cards };
+    }
+    case 'qbank': { const qcm = cleanQcm(r.qcm); if (!qcm.length) bad(); return { patch: { qcm: mergeQcm(d.qcm, qcm, true), qbankAt: Date.now(), status: { qbank: 'ready', qbankErr: '' } }, cards: [] }; }
+    case 'meta': {
+      const patch = { status: { meta: 'ready', metaErr: '' } };
+      if (asStr(r.subject, 40)) patch.subject = asStr(r.subject, 40);
+      if (asStr(r.about, 320)) patch.about = asStr(r.about, 320);
+      const mm = cleanMap(r.mindmap); if (mm) patch.mindmap = mm;
+      return { patch, cards: [] };
     }
     case 'ex': { const ex = cleanEx(r.exercises); if (!ex.length) bad(); return { patch: { exercises: [...(d.exercises || []), ...ex], status: { ex: 'ready', exErr: '' } }, cards: [] }; }
     case 'more-cards': { const cards = cleanCards(r.cards); if (!cards.length) bad(); return { patch: { status: { cards: 'ready', cardsErr: '' } }, cards }; }
-    case 'more-qcm': { const qcm = cleanQcm(r.qcm); if (!qcm.length) bad(); return { patch: { qcm, status: { cards: 'ready', cardsErr: '' } }, cards: [] }; }
+    case 'more-qcm': { const qcm = cleanQcm(r.qcm); if (!qcm.length) bad(); return { patch: { qcm: mergeQcm(d.qcm, qcm, false), status: { qbank: 'ready', qbankErr: '' } }, cards: [] }; }
     case 'more-ex': { const ex = cleanEx(r.exercises); if (!ex.length) bad(); return { patch: { exercises: [...(d.exercises || []), ...ex], status: { ex: 'ready', exErr: '' } }, cards: [] }; }
     case 'topic': {
       const cards = cleanCards(r.cards); if (!cards.length) bad();
@@ -1290,8 +1430,11 @@ const ONLINEAPI = (() => {
           headSha = ref.object.sha; treeSha = c.tree.sha; await applyTree(t.tree || []);
         }
       }
+      /* la synchro a pu recevoir une version plus récente (robot, autre appareil) : nos changements partiels passent par-dessus */
+      await rebase(files);
       const tree = [];
       for (const f of files) {
+        if (f.blobSha) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: f.blobSha }); continue; }
         if (f.content === null) { if (remote.has(f.path)) tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
         if (f.content.length > 300000) { const b = await gh('POST', 'git/blobs', { content: f.content, encoding: 'utf-8' }); tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha }); }
         else tree.push({ path: f.path, mode: '100644', type: 'blob', content: f.content });
@@ -1307,6 +1450,21 @@ const ONLINEAPI = (() => {
       } catch (e) { if (!TRANSIENT.has(e.code)) throw e; last = e; console.warn('écriture GitHub, nouvel essai', attempt + 1, e); }
     }
     throw last || { code: 'conflict' };
+  }
+  /* Quelqu'un (le robot, un autre appareil) a écrit le même fichier entre-temps : on rejoue nos changements partiels
+     sur sa version au lieu de l'écraser */
+  async function rebase(files) {
+    for (const f of files) {
+      if (!f.v || !f.v.patches || f.content === null) continue;
+      const rs = remote.get(f.path);
+      if (!rs || rs === f.v.base) continue;
+      try {
+        const data = clone(await blobJson(rs));
+        for (const p of f.v.patches) deepMerge(data, p);
+        f.content = JSON.stringify(data); f.sha = await gitSha(f.content); f.v.data = data; f.v.base = rs;
+        if (!f.key.startsWith('@') && !isSrc(f.key)) { mirror.set(f.key, data); setTimeout(() => fire(f.key), 0); }
+      } catch (e) { if (e.code === 'offline') throw e; console.warn('fusion', f.path, e); }
+    }
   }
   async function flush() {
     if (!pending.size || !TOKEN) return;
@@ -1331,8 +1489,12 @@ const ONLINEAPI = (() => {
     } finally { emit(); }
     if (pending.size) scheduleFlush();
   }
-  function queue(key, op, data) {
-    const v = op === 'delete' ? { op } : { op: 'set', data };
+  function queue(key, op, data, patch) {
+    const prev = pending.get(key), v = op === 'delete' ? { op } : { op: 'set', data };
+    if (op !== 'delete' && patch !== undefined) {
+      const before = prev ? (prev.op === 'set' ? prev.patches : null) : [];
+      if (before) { v.patches = [...before, clone(patch)]; v.base = prev ? prev.base : (shas.get(key) || null); }
+    }
     pending.set(key, v); idb.put('pending', key, v); emit();
   }
   async function write(op, p, data) {
@@ -1343,7 +1505,7 @@ const ONLINEAPI = (() => {
     if (op === 'set') mirror.set(p, clone(data));
     else if (op === 'update') { const cur = mirror.get(p); if (cur === undefined) throw { code: 'invalid_argument', message: 'missing' }; const n = clone(cur); deepMerge(n, data); mirror.set(p, n); }
     else mirror.delete(p);
-    queue(p, op === 'delete' ? 'delete' : 'set', mirror.get(p));
+    queue(p, op === 'delete' ? 'delete' : 'set', mirror.get(p), op === 'update' ? data : undefined);
     setTimeout(() => fire(p), 0);
     scheduleFlush();
   }
@@ -1483,6 +1645,37 @@ const ONLINEAPI = (() => {
   const DICTATION = makeDictation();
   window.claude = { use: async n => (n === 'db' ? db : n === 'sample' ? (TOKEN ? sample : null) : n === 'dictation' ? DICTATION : n === 'downloads' ? downloads : null) };
 
+  /* --- fichiers d'origine (PDF, photos) : f/<doc>/<nom>, hors du miroir JSON --- */
+  const blobB64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej({ code: 'read_failed' }); r.readAsDataURL(blob); });
+  async function putBinary(path, blob) {
+    if (!TOKEN) throw { code: 'not_paired' };
+    const content = await blobB64(blob);
+    await exclusive(async () => {
+      const b = await gh('POST', 'git/blobs', { content, encoding: 'base64' });
+      await commitFiles([{ path, blobSha: b.sha, sha: b.sha, content: '' }], 'Fichier d’origine : ' + path.split('/').pop());
+    });
+    if (blob.size < 30e6) idb.put('meta', 'bin:' + path, blob);
+    emit();
+  }
+  async function getBinary(path, type) {
+    const cached = await idb.get('meta', 'bin:' + path);
+    if (cached instanceof Blob) return cached;
+    if (!TOKEN) throw { code: 'not_paired' };
+    if (!remote.has(path)) await exclusive(() => sync(true));
+    const sha = remote.get(path); if (!sha) throw { code: 'not_found' };
+    const b = await gh('GET', 'git/blobs/' + sha);
+    const bin = atob(String(b.content).replace(/\s/g, '')), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const blob = new Blob([u], { type: type || 'application/octet-stream' });
+    if (blob.size < 30e6) idb.put('meta', 'bin:' + path, blob);
+    return blob;
+  }
+  async function deleteBinary(paths) {
+    if (!TOKEN || !paths.length) return;
+    paths.forEach(p => idb.del('meta', 'bin:' + p));
+    await exclusive(() => commitFiles(paths.map(p => ({ path: p, content: null })), 'Suppression de fichiers d’origine'));
+  }
+
   const inboxSubs = new Set();
   /* Démarrage : d'abord les données de l'appareil, puis GitHub */
   (async () => {
@@ -1501,7 +1694,7 @@ const ONLINEAPI = (() => {
   })();
 
   return {
-    status, onStatus(fn) { subs.add(fn); return () => subs.delete(fn); }, job, sync: () => exclusive(() => sync(true)),
+    status, onStatus(fn) { subs.add(fn); return () => subs.delete(fn); }, job, sync: () => exclusive(() => sync(true)), putBinary, getBinary, deleteBinary,
     token: () => TOKEN, onInbox(fn) { inboxSubs.add(fn); },
     inboxIds: () => [...mirror.keys()].filter(k => k.startsWith('inbox/')).map(k => k.slice(6)),
     async pair(t) {
@@ -1645,6 +1838,7 @@ async function deleteDocEverywhere(id) {
   s.dock = (s.dock || []).filter(x => x !== 'd:' + id);
   saveState(); notify('docs');
   await Promise.all([dbWrite('docs/' + id, 'delete'), dbWrite('cards/' + id, 'delete'), dbWrite('sources/' + id, 'delete')]);
+  if ((d.files || []).length && typeof ONLINEAPI !== 'undefined' && ONLINEAPI.deleteBinary) ONLINEAPI.deleteBinary(d.files.map(f => f.path)).catch(e => console.warn('fichiers', e));
 }
 
 /* ---------- Attribution des palettes (section 6 du brief) ---------- */
@@ -2341,7 +2535,7 @@ function moveDoc(d) {
       h('div', { class: 'fld' }, h('div', { class: 'lab' }, 'Thématique'), h('div', { class: 'chips' }, sections().map(t => h('button', { class: 'chip', 'aria-pressed': String(t.id === themeId), onclick: () => { themeId = t.id; draw(); } }, themeGlyph(t), h('span', null, t.name))))),
       h('div', { class: 'fld' }, h('div', { class: 'lab' }, 'Dossier'), fin,
         h('div', { class: 'chips' }, h('button', { class: 'chip', 'aria-pressed': String(!folder), onclick: () => { folder = ''; draw(); } }, 'Aucun dossier'), folders.map(f => h('button', { class: 'chip', 'aria-pressed': String(f === folder), onclick: () => { folder = f; draw(); } }, icon('folder'), h('span', null, f))))),
-      h('div', { class: 'row end' }, h('button', { class: 'btn', onclick: () => { patchDoc(d.id, { themeId, folder: folder.trim().slice(0, 60) || null }); putFirst(themeId, d.id); sh.close(); toast('Document déplacé dans ' + themeName(themeId)); } }, 'Déplacer')));
+      h('div', { class: 'row end' }, h('button', { class: 'btn', onclick: () => { patchDoc(d.id, { themeId, folder: folder.trim().slice(0, 60) || null, autoTheme: false }); putFirst(themeId, d.id); sh.close(); toast('Document déplacé dans ' + themeName(themeId)); } }, 'Déplacer')));
   };
   draw();
   const sh = openSheet({ title: 'Déplacer « ' + d.title + ' »', body });
@@ -2600,6 +2794,7 @@ function renderDocBody() {
   c.body.replaceChildren(
     h('h1', { class: 'dv-title' }, d.title),
     h('div', { class: 'dv-sub' }, [themeName(d.themeId), kindLabel(d), fmtDate(d.createdAt), d.folder].filter(Boolean).join(' · ')),
+    docSources(d),
     c.info,
     h('h2', { class: 'sec-h' }, 'À propos'),
     d.about ? h('p', { class: 'about' }, d.about) : sheetPending ? h('div', null, h('div', { class: 'skel', style: 'width:96%' }), h('div', { class: 'skel', style: 'width:72%' })) : h('p', { class: 'about muted' }, d.kind === 'phrases' ? 'Les phrases que tu as gardées pendant tes séances de perroquet, à réviser en cartes recto (français) / verso.' : 'Pas encore de résumé.'),
@@ -2706,9 +2901,11 @@ function renderTab(d, c) {
   if (c.tab === 'qcm') {
     const q = d.qcm || [];
     if (!q.length) {
+      if (partState(d, 'qbank') === 'pending') return genLive(id, 'qbank', 'Claude prépare une banque de questions sur toute la fiche…');
       if (partState(d, 'cards') === 'pending') return genLive(id, 'cards', 'Claude prépare le QCM et les cartes…');
-      if (partState(d, 'cards') === 'error') return errBox(d.status.cardsErr || 'Le QCM n’a pas pu être créé.', () => runGen(id, 'cards'));
-      return emptyGen('Pas encore de QCM.', 'Créer un QCM avec Claude', () => genMore(id, 'qcm'));
+      if (partState(d, 'qbank') === 'error') return errBox(d.status.qbankErr || 'Le QCM n’a pas pu être créé.', () => runGen(id, 'qbank'));
+      if (partState(d, 'cards') === 'error') return errBox(d.status.cardsErr || 'Le QCM n’a pas pu être créé.', () => runGen(id, (d.sections || []).length ? 'qbank' : 'cards'));
+      return emptyGen('Pas encore de QCM.', 'Créer une banque de QCM sur toute la fiche', () => runGen(id, (d.sections || []).length ? 'qbank' : 'more-qcm'));
     }
     return quizView(d, c);
   }
@@ -2763,35 +2960,6 @@ function addCardDlg(d, card) {
   const sh = openSheet({ title: card ? 'Modifier la carte' : 'Nouvelle carte', palette: pal(d.paletteId), body: h('div', null, h('div', { class: 'fld' }, h('label', null, 'Recto'), f), h('div', { class: 'fld' }, h('label', null, 'Verso'), b), h('div', { class: 'row end' }, h('button', { class: 'btn', onclick: save }, 'Enregistrer'))) });
 }
 
-function quizView(d, c) {
-  const qs = d.qcm;
-  let q = c.st.quiz;
-  if (!q || q.n !== qs.length) q = c.st.quiz = { i: 0, score: 0, picked: null, wrong: [], n: qs.length };
-  const wrap = h('div', { class: 'blk' });
-  if (q.i >= qs.length) {
-    const pct = Math.round(q.score / qs.length * 100);
-    wrap.append(h('div', { class: 'done-card' }, h('div', { class: 'muted' }, 'Résultat'), h('div', { class: 'big' }, q.score + '/' + qs.length), h('p', null, pct >= 80 ? 'Excellent, c’est solide.' : pct >= 50 ? 'Pas mal : revois les questions manquées.' : 'Relis la fiche puis retente le QCM.'),
-      h('div', { class: 'row', style: 'justify-content:center;margin-top:10px' },
-        h('button', { class: 'btn soft', onclick: () => { c.st.quiz = null; renderDocBody(); } }, icon('refresh'), 'Recommencer'),
-        q.wrong.length ? h('button', { class: 'btn soft', onclick: () => { addCards(d.id, q.wrong.map(k => ({ front: qs[k].q, back: qs[k].choices[qs[k].answer] + (qs[k].explanation ? '\n\n' + qs[k].explanation : '') }))); toast(plural(q.wrong.length, 'carte') + ' ajoutée' + (q.wrong.length > 1 ? 's' : '') + ' à tes révisions'); q.wrong = []; renderDocBody(); } }, icon('cards'), 'Mes erreurs en cartes') : null,
-        h('button', { class: 'btn', onclick: () => genMore(d.id, 'qcm') }, icon('sparkle'), 'Nouvelles questions'))));
-    return wrap;
-  }
-  const it = qs[q.i];
-  wrap.append(h('div', { class: 'qprog' }, 'Question ' + (q.i + 1) + ' sur ' + qs.length, h('span', { class: 'bar' }, h('i', { style: 'width:' + (q.i / qs.length * 100) + '%' })), q.score + ' bonne' + (q.score > 1 ? 's' : '')));
-  wrap.append(h('div', { class: 'quiz-q' }, it.q));
-  const answered = q.picked != null;
-  wrap.append(h('div', { class: 'choices' }, it.choices.map((ch, k) => {
-    let cls = 'choice';
-    if (answered) { if (k === it.answer) cls += ' ok'; else if (k === q.picked) cls += ' bad'; else cls += ' dim'; }
-    return h('button', { class: cls, disabled: answered, onclick: () => { q.picked = k; if (k === it.answer) { q.score++; haptic(8); } else { q.wrong.push(q.i); haptic(20); } renderDocBody(); } }, h('span', { class: 'k' }, 'ABCDEF'[k]), h('span', null, ch));
-  })));
-  if (answered) {
-    wrap.append(h('div', { class: 'reveal' }, h('div', { class: 'lab' }, q.picked === it.answer ? 'Bonne réponse' : 'Réponse : ' + 'ABCDEF'[it.answer]), mdEl(it.explanation || '')));
-    wrap.append(h('div', { class: 'row end', style: 'margin-top:14px' }, h('button', { class: 'btn', autofocus: true, onclick: () => { q.i++; q.picked = null; renderDocBody(); } }, q.i + 1 < qs.length ? 'Question suivante' : 'Voir mon score', icon('next'))));
-  }
-  return wrap;
-}
 function exercisesView(d, c) {
   const wrap = h('div');
   (d.exercises || []).forEach((ex, i) => {
@@ -2862,12 +3030,310 @@ function docOptions(d, x, y) {
     { label: 'Déplacer', icon: 'move', run: () => moveDoc(d) },
     { label: 'Changer la couleur', icon: 'palette', run: () => recolorDoc(d) },
     d.kind !== 'phrases' ? { label: 'Consignes pour Claude', icon: 'pen', run: () => editGuide(d) } : null,
-    d.kind !== 'phrases' ? { label: 'Réécrire la fiche et la carte mentale', icon: 'refresh', run: () => runGen(d.id, 'sheet') } : null,
+    d.kind !== 'phrases' && !d.origin ? { label: 'Réécrire la fiche et la carte mentale', icon: 'refresh', run: () => runGen(d.id, 'sheet') } : null,
+    ONLINE && d.kind !== 'phrases' ? { label: 'Joindre le PDF d’origine', icon: 'upload', run: () => attachFiles(d) } : null,
     { label: 'Exporter (JSON ou CSV)', icon: 'download', run: () => exportDoc(d) },
     '-',
     { label: 'Supprimer', icon: 'trash', run: () => askDelete(d) },
   ].filter(Boolean), pal(d.paletteId));
 }
+
+/* ===== qcm.js ===== */
+/* ---------- QCM : tirages aléatoires dans la banque de questions de toute la fiche ----------
+   Chaque tirage pioche dans toutes les parties (priorité aux questions jamais vues et à celles ratées), mélange l'ordre
+   des réponses, et explique le raisonnement à chaque erreur : pourquoi ta réponse est fausse, pourquoi la bonne est juste,
+   et la partie de la fiche à revoir. La progression est gardée sur l'appareil. */
+const QS_KEY = id => 'rev:qs:' + id;
+function qStats(docId) { try { return JSON.parse(localStorage.getItem(QS_KEY(docId)) || '{}') || {}; } catch { return {}; } }
+function saveQStats(docId, s) { try { localStorage.setItem(QS_KEY(docId), JSON.stringify(s)); } catch {} }
+const ORDER_BOUND = /ci-dessus|ci-dessous|toutes les r[ée]ponses|aucune des r[ée]ponses|les deux pr[ée]c|^[a-d] et [a-d]\b|r[ée]ponses? [a-d]\b/i;
+
+function qcmCounts(d) {
+  const st0 = qStats(d.id), qs = d.qcm || [];
+  let fresh = 0, missed = 0, ok = 0;
+  for (const q of qs) { const s = st0[qKey(q.q)]; if (!s) fresh++; else if (s.r === 0) missed++; else ok++; }
+  return { fresh, missed, ok, total: qs.length, rich: qs.filter(q => q.why || q.sec != null).length };
+}
+/* Tirage : n questions, réparties entre les parties, pondérées (jamais vue 3, ratée 4, réussie 0,4 à 2,5 selon l'ancienneté) */
+function drawQuiz(d, n, onlyKeys) {
+  const qs = d.qcm || [], stats = qStats(d.id), now = Date.now();
+  let pool = qs.map((q, i) => ({ i, q, k: qKey(q.q), s: stats[qKey(q.q)] || null }));
+  if (onlyKeys) pool = pool.filter(o => onlyKeys.includes(o.k));
+  const weight = o => !o.s ? 3 : o.s.r === 0 ? 4 : Math.min(2.5, 0.4 + (now - (o.s.t || 0)) / 864e5 / 3);
+  const groups = new Map();
+  for (const o of pool) { const g = o.q.sec != null ? o.q.sec : -1; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(o); }
+  const pick = arr => { const tot = arr.reduce((a, o) => a + weight(o), 0); let r = Math.random() * tot; for (let k = 0; k < arr.length; k++) { r -= weight(arr[k]); if (r <= 0) return k; } return arr.length - 1; };
+  const order = shuffle([...groups.keys()]), out = [], want = Math.min(n, pool.length);
+  while (out.length < want) for (const g of order) { const arr = groups.get(g); if (!arr.length) continue; out.push(arr.splice(pick(arr), 1)[0]); if (out.length >= want) break; }
+  return shuffle(out).map(o => ({ i: o.i, k: o.k, perm: o.q.choices.some(c => ORDER_BOUND.test(c)) ? range(0, o.q.choices.length - 1) : shuffle(range(0, o.q.choices.length - 1)) }));
+}
+function startQuiz(d, c, onlyKeys) {
+  const size = settings().qcmSize || 10;
+  const items = drawQuiz(d, onlyKeys ? onlyKeys.length : size === 'all' ? 9999 : size, onlyKeys);
+  c.st.quiz = { items, i: 0, picked: null, score: 0, wrong: [], redo: !!onlyKeys };
+  renderDocBody();
+  requestAnimationFrame(() => { const t = $('.tabs', c.body); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); });
+}
+function goToPart(c, sec) { c.tab = 'sheet'; c.st.quiz = c.st.quiz || null; renderDocBody(); setTimeout(() => jumpChapter(c, sec), 60); }
+function partLink(d, c, sec) {
+  const s = sec != null && (d.sections || [])[sec];
+  return s ? h('button', { class: 'pill-btn sm part-link', onclick: () => goToPart(c, sec) }, icon('list'), 'Revoir la partie ' + (sec + 1) + ' : ' + s.title) : null;
+}
+function qcmBanner(d) {
+  const ps = partState(d, 'qbank');
+  if (ps === 'pending') return h('div', { class: 'qb-note' }, h('span', { class: 'spin' }), h('span', null, ONLINE ? 'Claude prépare une banque de questions sur toute la fiche (quelques minutes, même appli fermée). Tu peux déjà t’entraîner.' : 'Claude prépare une banque de questions sur toute la fiche…'));
+  if (ps === 'error' && d.status && d.status.qbankErr) return errBox(d.status.qbankErr, () => runGen(d.id, (d.qcm || []).length ? 'more-qcm' : 'qbank'));
+  return null;
+}
+
+function quizView(d, c) {
+  const qs = d.qcm || [], q = c.st.quiz;
+  const wrap = h('div', { class: 'blk qcm' });
+  if (q && q.items.some(it => !qs[it.i] || qKey(qs[it.i].q) !== it.k)) c.st.quiz = null; // la banque a changé : nouveau tirage
+  if (!c.st.quiz) return quizHome(d, c, wrap);
+  if (q.i >= q.items.length) return quizEnd(d, c, wrap);
+  const it = q.items[q.i], item = qs[it.i], answered = q.picked != null;
+  const n = q.items.length;
+  wrap.append(h('div', { class: 'qprog' }, 'Question ' + (q.i + 1) + ' sur ' + n, h('span', { class: 'bar' }, h('i', { style: 'width:' + (q.i / n * 100) + '%' })), plural(q.score, 'bonne')));
+  wrap.append(h('div', { class: 'quiz-q' }, item.q));
+  const pickIt = k => {
+    if (q.picked != null) return;
+    q.picked = k; const right = k === item.answer;
+    if (right) { q.score++; haptic(8); } else { q.wrong.push(it.k); haptic(20); }
+    const stats = qStats(d.id), s = stats[it.k] || { n: 0, w: 0 };
+    stats[it.k] = { n: s.n + 1, w: s.w + (right ? 0 : 1), r: right ? 1 : 0, t: Date.now() }; saveQStats(d.id, stats);
+    renderDocBody();
+  };
+  wrap.append(h('div', { class: 'choices' }, it.perm.map((k, pos) => {
+    let cls = 'choice';
+    if (answered) cls += k === item.answer ? ' ok' : k === q.picked ? ' bad' : ' dim';
+    const why = answered && item.why ? item.why[k] : '';
+    return h('button', { class: cls, disabled: answered, onclick: () => pickIt(k) }, h('span', { class: 'k' }, 'ABCDEF'[pos]),
+      h('span', { class: 'c-txt' }, h('span', null, item.choices[k]), why ? h('small', { class: 'c-why' }, why) : null),
+      answered && (k === item.answer || k === q.picked) ? h('span', { class: 'c-mark', 'aria-label': k === item.answer ? 'bonne réponse' : 'ta réponse, fausse' }, icon(k === item.answer ? 'check' : 'close')) : null);
+  })));
+  if (answered) {
+    const right = q.picked === item.answer, L = 'ABCDEF', posOf = k => L[it.perm.indexOf(k)];
+    wrap.append(h('div', { class: 'reveal' + (right ? ' good' : ' miss') },
+      h('div', { class: 'lab' }, right ? 'Bonne réponse' : 'Ta réponse : ' + posOf(q.picked) + ' · bonne réponse : ' + posOf(item.answer)),
+      !right ? h('p', { class: 'rv-ans' }, h('b', null, item.choices[item.answer])) : null,
+      item.explanation ? [h('div', { class: 'lab', style: 'margin-top:10px' }, right ? 'Pourquoi' : 'Le raisonnement'), mdEl(item.explanation)] : null,
+      !right ? partLink(d, c, item.sec) : null));
+    const next = h('button', { class: 'btn', onclick: () => { q.i++; q.picked = null; renderDocBody(); } }, q.i + 1 < n ? 'Question suivante' : 'Voir mon score', icon('next'));
+    wrap.append(h('div', { class: 'row end', style: 'margin-top:14px' }, next));
+    setTimeout(() => next.focus({ preventScroll: true }), 30);
+  }
+  return wrap;
+}
+function quizHome(d, c, wrap) {
+  const x = qcmCounts(d), secs = d.sections || [], size = settings().qcmSize || 10;
+  const covered = new Set((d.qcm || []).filter(q => q.sec != null).map(q => q.sec)).size;
+  const missedKeys = () => { const st0 = qStats(d.id); return (d.qcm || []).map(q => qKey(q.q)).filter(k => st0[k] && st0[k].r === 0); };
+  wrap.append(h('h3', { class: 'qcm-h' }, 'QCM aléatoire sur toute la fiche'),
+    h('p', { class: 'muted small', style: 'margin:0 0 12px' }, plural(x.total, 'question') + ' dans la banque' + (covered ? ' · ' + covered + (secs.length ? ' parties sur ' + secs.length : ' parties') : '') + '. Chaque tirage est différent : questions piochées dans toutes les parties, réponses mélangées, et le raisonnement quand tu te trompes.'),
+    h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', null, x.fresh), h('span', null, x.fresh > 1 ? 'jamais vues' : 'jamais vue')), h('div', { class: 'stat' }, h('b', null, x.missed), h('span', null, 'à retravailler')), h('div', { class: 'stat' }, h('b', null, x.ok), h('span', null, x.ok > 1 ? 'réussies' : 'réussie'))),
+    h('div', { class: 'fld', style: 'margin:14px 0 10px' }, h('div', { class: 'lab' }, 'Questions par tirage'),
+      segCtl([[10, '10'], [20, '20'], ['all', 'Toutes']], size, v => { settings().qcmSize = v; saveState(); renderDocBody(); }, 'Questions par tirage')),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn', onclick: () => startQuiz(d, c) }, icon('quiz'), 'Lancer un QCM'),
+      x.missed ? h('button', { class: 'btn soft', onclick: () => startQuiz(d, c, missedKeys()) }, icon('refresh'), 'Refaire mes erreurs (' + x.missed + ')') : null,
+      h('button', { class: 'btn ghost', onclick: () => genMore(d.id, 'qcm') }, icon('sparkle'), 'Plus de questions')));
+  const banner = qcmBanner(d);
+  if (banner) wrap.append(h('div', { style: 'margin-top:14px' }, banner));
+  else if (!x.rich && secs.length && d.kind !== 'phrases') wrap.append(h('div', { class: 'qb-note', style: 'margin-top:14px' }, icon('sparkle'),
+    h('span', null, 'Crée une banque de questions qui couvre toute la fiche, avec le raisonnement de chaque réponse.'), h('button', { class: 'btn sm', onclick: () => runGen(d.id, 'qbank') }, 'Créer')));
+  return wrap;
+}
+function quizEnd(d, c, wrap) {
+  const q = c.st.quiz, qs = d.qcm || [], n = q.items.length, pct = Math.round(q.score / n * 100);
+  const missed = q.items.filter(it => q.wrong.includes(it.k)).map(it => ({ it, item: qs[it.i] })).filter(o => o.item);
+  wrap.append(h('div', { class: 'done-card' }, h('div', { class: 'muted' }, q.redo ? 'Tes erreurs, deuxième essai' : 'Résultat'), h('div', { class: 'big' }, q.score + '/' + n),
+    h('p', null, pct >= 80 ? 'Excellent, c’est solide.' : pct >= 50 ? 'Pas mal : relis le raisonnement des questions manquées.' : 'Relis les parties indiquées, puis refais tes erreurs.'),
+    h('div', { class: 'row', style: 'justify-content:center;margin-top:10px' },
+      h('button', { class: 'btn', onclick: () => startQuiz(d, c) }, icon('refresh'), 'Nouveau tirage'),
+      missed.length ? h('button', { class: 'btn soft', onclick: () => startQuiz(d, c, missed.map(o => o.it.k)) }, 'Refaire mes erreurs') : null,
+      missed.length ? h('button', { class: 'btn soft', onclick: e => { addCards(d.id, missed.map(({ item }) => ({ front: item.q, back: item.choices[item.answer] + (item.explanation ? '\n\n' + item.explanation : '') }))); toast(plural(missed.length, 'carte') + ' ajoutée' + (missed.length > 1 ? 's' : '') + ' à tes révisions'); e.currentTarget.disabled = true; } }, icon('cards'), 'Mes erreurs en cartes') : null,
+      h('button', { class: 'btn ghost', onclick: () => { c.st.quiz = null; renderDocBody(); } }, 'Terminer'))));
+  if (missed.length) {
+    wrap.append(h('h3', { class: 'qcm-h', style: 'margin-top:22px' }, 'À revoir'));
+    missed.forEach(({ it, item }) => wrap.append(h('div', { class: 'miss-card' },
+      h('p', { class: 'mq' }, item.q),
+      h('p', { class: 'ma' }, icon('check'), h('b', null, item.choices[item.answer])),
+      item.explanation ? mdEl(item.explanation) : null,
+      partLink(d, c, item.sec))));
+  }
+  return wrap;
+}
+
+/* ===== fichiers.js ===== */
+/* ---------- Fichiers d'origine (PDF du cours, photos…) et tri des documents par matière ----------
+   Version en ligne : les fichiers sont rangés dans ton dépôt GitHub privé (f/<document>/<nom>) et gardés sur l'appareil après
+   la première ouverture. */
+const FILE_MAX = 40e6;
+const canKeepFiles = () => ONLINE && typeof ONLINEAPI !== 'undefined' && !!ONLINEAPI.putBinary && ONLINEAPI.status.paired;
+const fileKind = f => (/pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name || '')) ? 'pdf' : (/^image\//.test(f.type || '') || /\.(png|jpe?g|webp|gif)$/i.test(f.name || '')) ? 'image' : 'file';
+const fmtSize = n => !n ? '' : n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + ' Ko' : (n / 1e6).toFixed(n < 1e7 ? 1 : 0).replace('.', ',') + ' Mo';
+
+/* Garde les fichiers d'origine d'un document (après sa création ou plus tard depuis Options) */
+async function keepFiles(docId, files) {
+  if (!canKeepFiles()) return 0;
+  const list = [...files].filter(f => f && f.size), big = list.filter(f => f.size > FILE_MAX);
+  if (big.length) toast(`« ${big[0].name} » dépasse 40 Mo : ce fichier d’origine n’est pas gardé.`, 4500);
+  let n = 0;
+  for (const f of list.filter(f => f.size <= FILE_MAX)) {
+    const ext = ((f.name || '').match(/\.\w{1,5}$/) || [''])[0].toLowerCase();
+    const path = 'f/' + docId + '/' + Date.now().toString(36) + '-' + safeName((f.name || 'fichier').replace(/\.\w{1,5}$/, '')).slice(0, 50) + ext;
+    try {
+      await ONLINEAPI.putBinary(path, f);
+      const d = S.docs.get(docId);
+      if (!d) { ONLINEAPI.deleteBinary([path]).catch(() => {}); return n; }
+      await patchDoc(docId, { files: [...(d.files || []), { name: String(f.name || 'fichier').slice(0, 140), path, type: f.type || '', size: f.size, at: Date.now() }] });
+      n++;
+    } catch (e) {
+      console.warn('fichier d’origine', e);
+      toast(`Le fichier « ${f.name} » n’a pas pu être gardé (${e && e.code === 'offline' ? 'hors ligne' : (e && e.code) || 'erreur'}). Tu pourras le joindre plus tard : Options › Joindre le PDF d’origine.`, 5500);
+    }
+  }
+  return n;
+}
+function attachFiles(d) {
+  if (!canKeepFiles()) { toast(ONLINE ? 'Relie d’abord cet appareil à tes cours.' : 'Les fichiers d’origine sont gardés dans la version en ligne de l’appli.'); return; }
+  const inp = h('input', { type: 'file', multiple: true, accept: '.pdf,.docx,.doc,.pptx,.odt,.txt,.md,image/*', hidden: true });
+  inp.addEventListener('change', async () => {
+    const list = [...inp.files]; inp.remove(); if (!list.length) return;
+    toast(list.length > 1 ? 'Envoi des fichiers dans ton dépôt…' : 'Envoi du fichier dans ton dépôt…');
+    const n = await keepFiles(d.id, list);
+    if (n) toast(n > 1 ? n + ' fichiers joints au document' : 'Fichier d’origine joint au document');
+  });
+  document.body.append(inp); inp.click();
+}
+/* Ligne « PDF d'origine · Fiche dans Claude » sous le titre du document */
+function docSources(d) {
+  const files = ONLINE ? d.files || [] : [], o = d.origin || null;
+  if (!files.length && !(o && o.url)) return null;
+  return h('div', { class: 'src-row' },
+    files.map(f => h('button', { class: 'src-chip', title: f.name, onclick: () => openFile(d, f) }, icon(fileKind(f) === 'image' ? 'photo' : 'file'),
+      h('span', null, fileKind(f) === 'pdf' ? 'PDF d’origine' : fileKind(f) === 'image' ? 'Photo d’origine' : 'Fichier d’origine'), h('small', null, f.name))),
+    o && o.url ? h('a', { class: 'src-chip', href: o.url, target: '_blank', rel: 'noopener', title: 'Ouvrir la fiche dans Claude' }, icon('link'), h('span', null, 'Fiche dans Claude'), h('small', null, o.title || '')) : null);
+}
+/* Lecteur plein écran : PDF page par page (pdf.js), photo, ou téléchargement */
+function openFile(d, f) {
+  const kind = fileKind(f);
+  const pages = h('div', { class: 'fv-pages' }, h('div', { class: 'status' }, h('span', { class: 'spin' }), h('div', null, 'Ouverture du fichier…')));
+  let url = '', closed = false, obs = null;
+  const save = () => { const a = h('a', { href: url, download: f.name }); document.body.append(a); a.click(); a.remove(); };
+  const dl = h('button', { class: 'btn soft sm', disabled: true, onclick: save }, icon('download'), h('span', { class: 'lbl-long' }, 'Télécharger'));
+  const tab = h('button', { class: 'btn soft sm', disabled: true, onclick: () => window.open(url, '_blank', 'noopener') }, icon('expand'), h('span', { class: 'lbl-long' }, 'Nouvel onglet'));
+  const rm = h('button', { class: 'icon-btn', 'aria-label': 'Retirer ce fichier du document', title: 'Retirer ce fichier', onclick: async () => {
+    const ok = await confirmDlg('Retirer « ' + f.name + ' » ?', { ok: 'Retirer', danger: true, detail: 'Le fichier d’origine sera effacé de ton dépôt. La fiche, les cartes et le QCM restent.' });
+    if (!ok) return;
+    const cur = S.docs.get(d.id); if (cur) patchDoc(d.id, { files: (cur.files || []).filter(x => x.path !== f.path) });
+    ONLINEAPI.deleteBinary([f.path]).catch(e => console.warn(e));
+    close(); toast('Fichier retiré');
+  } }, icon('trash'));
+  const root = h('section', { class: 'fv', role: 'dialog', 'aria-modal': 'true', 'aria-label': f.name },
+    h('header', { class: 'fv-bar' },
+      h('button', { class: 'icon-btn', 'aria-label': 'Fermer', onclick: () => close() }, icon('close')),
+      h('div', { class: 'fv-t' }, h('b', null, f.name), h('small', null, [fmtSize(f.size), d.title].filter(Boolean).join(' · '))),
+      h('div', { class: 'fv-act' }, dl, tab, rm)),
+    pages);
+  OV.append(root);
+  const esc = () => close(); pushEsc(esc);
+  function close() { if (closed) return; closed = true; popEsc(esc); if (obs) obs.disconnect(); root.remove(); if (url) setTimeout(() => URL.revokeObjectURL(url), 60000); }
+  (async () => {
+    try {
+      const blob = await ONLINEAPI.getBinary(f.path, f.type);
+      if (closed) return;
+      url = URL.createObjectURL(blob); dl.disabled = false; tab.disabled = false;
+      if (kind === 'image') { pages.replaceChildren(h('img', { class: 'fv-img', src: url, alt: f.name })); return; }
+      if (kind !== 'pdf') { pages.replaceChildren(h('div', { class: 'blk fv-none' }, h('p', null, 'Pas d’aperçu pour ce type de fichier.'), h('button', { class: 'btn', onclick: save }, icon('download'), 'Télécharger'))); return; }
+      await loadScript(PDFJS_W); await loadScript(PDFJS);
+      const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = PDFJS_W;
+      const pdf = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
+      if (closed) return;
+      const vp1 = (await pdf.getPage(1)).getViewport({ scale: 1 });
+      const boxes = [];
+      for (let i = 1; i <= pdf.numPages; i++) boxes.push(h('div', { class: 'fv-page', 'data-n': String(i), style: `aspect-ratio:${vp1.width}/${vp1.height}` }, h('span', { class: 'fv-num' }, i + ' / ' + pdf.numPages)));
+      pages.replaceChildren(...boxes);
+      const render = async box => {
+        if (box.dataset.done) return; box.dataset.done = '1';
+        const page = await pdf.getPage(+box.dataset.n), vp0 = page.getViewport({ scale: 1 });
+        box.style.aspectRatio = vp0.width + '/' + vp0.height;
+        const k = Math.min(3, Math.max(1, (box.clientWidth || 800) * Math.min(2, devicePixelRatio || 1) / vp0.width));
+        const vp = page.getViewport({ scale: k }), cv = h('canvas', { 'aria-label': 'Page ' + box.dataset.n });
+        cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+        await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+        if (!closed) box.prepend(cv);
+      };
+      obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) render(e.target).catch(err => console.warn('page', err)); }), { root: pages, rootMargin: '900px 0px' });
+      boxes.forEach(b => obs.observe(b));
+    } catch (e) {
+      console.warn('fichier', e);
+      if (!closed) pages.replaceChildren(errBox(e && e.code === 'not_found' ? 'Ce fichier est introuvable dans ton dépôt.' : e && e.code === 'offline' ? 'Hors ligne : ce fichier n’est pas encore enregistré sur cet appareil.' : 'Le fichier n’a pas pu être ouvert.'));
+    }
+  })();
+}
+
+/* ---------- Tri par matière ----------
+   Claude donne la matière d'un cours (fiche rédigée ou fiche importée) ; l'appli range le document dans la thématique
+   du même nom, créée au besoin. Un document déplacé à la main n'est plus jamais rangé automatiquement. */
+const subjectThemeId = name => 't_' + (norm(name).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'matiere');
+function themeForSubject(name) {
+  const n = norm(String(name || '').trim()); if (!n) return null;
+  const found = sections().find(s => norm(s.name) === n || (s.native && norm(s.native) === n));
+  if (found) return found.id;
+  const id = subjectThemeId(name);
+  if (!themeById(id)) st().themes.push({ id, name: String(name).trim().slice(0, 40), icon: guessIcon(name) });
+  return id;
+}
+let SORTING = false;
+function autoSortDocs() {
+  if (SORTING || !S.loaded.state || !S.loaded.docs || (ONLINE && !ONLINEAPI.status.synced)) return;
+  const todo = [...S.docs.values()].filter(d => d.autoTheme && d.subject && d.sortedAs !== d.subject);
+  if (!todo.length) return;
+  SORTING = true;
+  try {
+    const moved = [];
+    for (const d of todo) {
+      const tid = themeForSubject(d.subject); if (!tid) continue;
+      const was = d.themeId;
+      patchDoc(d.id, { themeId: tid, sortedAs: d.subject });
+      if (was !== tid) { putFirst(tid, d.id); moved.push(d); }
+    }
+    saveState(); notify('state');
+    if (moved.length === 1) toast(`« ${moved[0].title} » rangé dans ${themeName(moved[0].themeId)}`, 3600);
+    else if (moved.length > 1) toast(plural(moved.length, 'document') + ' rangés par matière', 3600);
+  } finally { SORTING = false; }
+}
+onData(k => { if (k.has('docs') || k.has('state') || k.has('*')) autoSortDocs(); });
+/* Range d'un coup les documents de la thématique par défaut (et ceux sans thématique) : une seule demande à Claude */
+let CLASSIFYING = false;
+async function sortAllBySubject({ quiet = false } = {}) {
+  if (CLASSIFYING) return;
+  const first = st().themes[0] && st().themes[0].id;
+  const list = [...S.docs.values()].filter(d => d.kind !== 'phrases' && !d.subject && (!themeById(d.themeId) || d.themeId === first));
+  if (!list.length) { if (!quiet) toast('Tous tes documents sont déjà rangés par matière.'); return; }
+  if (!SAMPLE) { if (!quiet) toast(claudeErr({ code: 'no_claude' })); return; }
+  CLASSIFYING = true;
+  if (!quiet) toast(ONLINE ? 'Claude range tes documents par matière (1 à 3 min)…' : 'Claude range tes documents par matière…', 4000);
+  try {
+    const subjects = sections().map(t => t.name).filter(n => n !== 'Mes cours');
+    const r = await ask(P_CLASSIFY(list.map(d => ({ id: d.id, title: d.title, about: d.about })), subjects), { json: true, tier: 'default', cache: false });
+    const map = (r && r.subjects) || {};
+    let n = 0;
+    for (const d of list) { const sub = String(map[d.id] || '').trim().slice(0, 40); if (sub && S.docs.get(d.id)) { patchDoc(d.id, { subject: sub, autoTheme: true }); n++; } }
+    if (!n && !quiet) toast('Claude n’a pas pu ranger tes documents. Réessaie plus tard.');
+  } catch (e) { console.warn('tri', e); if (!quiet) toast(claudeErr(e)); }
+  finally { CLASSIFYING = false; }
+}
+/* Une fois par compte : range les documents déjà présents avant cette fonction */
+function sortOnce() {
+  if (!S.loaded.state || !S.loaded.docs || !SAMPLE || (ONLINE && (!ONLINEAPI.status.synced || !ONLINEAPI.status.paired))) return;
+  const s = settings(); if (s.sortedV1) return;
+  s.sortedV1 = Date.now(); saveState();
+  sortAllBySubject({ quiet: true });
+}
+onData(k => { if (k.has('docs') || k.has('state')) setTimeout(sortOnce, 3000); });
 
 /* ===== reader.js ===== */
 /* ---------- Lecture de la fiche en plein écran ---------- */
@@ -3494,7 +3960,7 @@ function openImport({ themeId } = {}) {
     } catch (e) { busy = false; draw(); toast(e.message || 'Lecture impossible.'); return; }
     if (images.length && !IMG_OK) { busy = false; draw(); toast(claudeErr({ code: 'images_unavailable' })); return; }
     sh.close();
-    createCourse({ text, images, pages, name: name || firstLine(text) || 'Nouveau cours', themeId: theme, folder: folderInp.value.trim().slice(0, 60) || null, extra: guide.commit() });
+    createCourse({ text, images, pages, name: name || firstLine(text) || 'Nouveau cours', themeId: theme, folder: folderInp.value.trim().slice(0, 60) || null, extra: guide.commit(), files: files.slice() });
   }
   async function goTopic() {
     const t = topicInp.value.trim(); if (!t) { topicInp.focus(); return; }
@@ -3602,17 +4068,21 @@ async function importDeck(deck, { themeId, title, example } = {}) {
 /* Pipeline de génération : fiche + carte mentale / cartes + QCM / exercices.
    Dans l'appli en ligne, le robot du serveur fait le travail : il continue même si l'appli est fermée. */
 function progress(id, part) { return ({ text }) => { (GEN[id] = GEN[id] || {})[part] = text.length; updateGenLive(id, part); }; }
-async function createCourse({ text, images = [], pages = 0, name, themeId, folder, extra }) {
+async function createCourse({ text, images = [], pages = 0, name, themeId, folder, extra, files = [] }) {
   const id = uid('d'), now = Date.now();
   const words = (text.match(/\S+/g) || []).length;
-  const d = { id, kind: 'course', title: name.slice(0, 100), about: '', themeId, folder, paletteId: assignDocumentPalette(), createdAt: now, updatedAt: now, fav: false, pages: pages || 0, words, extra: extra || '', status: { sheet: images.length ? 'reading' : 'pending', cards: 'pending', ex: 'pending', sheetAt: now, cardsAt: now, exAt: now }, sections: [], qcm: [], exercises: [], mindmap: null };
+  const d = { id, kind: 'course', title: name.slice(0, 100), about: '', themeId, folder, paletteId: assignDocumentPalette(), createdAt: now, updatedAt: now, fav: false, pages: pages || 0, words, extra: extra || '', status: { sheet: images.length ? 'reading' : 'pending', cards: 'pending', ex: 'pending', qbank: 'pending', sheetAt: now, cardsAt: now, exAt: now, qbankAt: now }, sections: [], qcm: [], exercises: [], mindmap: null };
+  /* thématique par défaut choisie : Claude rangera le cours dans sa matière */
+  if (themeId === (st().themes[0] && st().themes[0].id)) d.autoTheme = true;
   await saveDoc(d); putFirst(themeId, id);
   toast(ONLINE ? 'Document créé : Claude le prépare sur le serveur (2 à 4 min). Tu peux fermer l’appli, tout sera prêt à ton retour.' : 'Document créé : Claude rédige ta fiche, tes cartes, le QCM et les exercices.', 4200);
   openDocSoon(id);
   if (ONLINE) {
     if (text) { await saveSource(id, { text: text.slice(0, 120000), name }); SRC_CACHE[id] = text; }
     try { await ONLINEAPI.job({ kind: 'gen', op: 'course', docId: id }, images); }
-    catch (e) { const m = claudeErr(e); patchDoc(id, { status: { sheet: 'error', cards: 'error', ex: 'error', sheetErr: m, cardsErr: m, exErr: m } }); }
+    catch (e) { const m = claudeErr(e); patchDoc(id, { status: { sheet: 'error', cards: 'error', ex: 'error', qbank: 'error', sheetErr: m, cardsErr: m, exErr: m, qbankErr: m } }); }
+    /* les fichiers d'origine (PDF, photos…) sont rangés dans le dépôt pour les rouvrir depuis le document */
+    if (files.length) keepFiles(id, files);
     return;
   }
   if (images.length) {
@@ -3629,7 +4099,7 @@ async function createCourse({ text, images = [], pages = 0, name, themeId, folde
   }
   await saveSource(id, { text: text.slice(0, 120000), name });
   SRC_CACHE[id] = text;
-  runGen(id, 'sheet'); runGen(id, 'cards'); runGen(id, 'ex');
+  runGen(id, 'sheet').then(() => runGen(id, 'qbank')); runGen(id, 'cards'); runGen(id, 'ex');
 }
 const SRC_CACHE = {};
 async function sourceText(id) {
@@ -3653,7 +4123,7 @@ async function runJob(id, job) {
   if (!SAMPLE) { toast(claudeErr({ code: 'no_claude' })); return; }
   const src = (await sourceText(id)).slice(0, 90000);
   if (!src.trim()) { toast('Ce document n’a pas de contenu source à exploiter.'); return; }
-  const { prompt, tier } = genPrompt(job, d, src, themeName(d.themeId), cardsOf(id), settings().tier || 'default');
+  const { prompt, tier } = genPrompt(job, d, src, themeName(d.themeId), cardsOf(id), settings().tier || 'default', sections().map(t => t.name).filter(n => n !== 'Mes cours'));
   GEN[id] = GEN[id] || {}; GEN[id][part] = 0;
   patchDoc(id, { status: { [part]: 'pending' } });
   try {
@@ -3663,7 +4133,7 @@ async function runJob(id, job) {
     await patchDoc(id, res.patch);
     if (res.source) saveSource(id, res.source);
     if (job === 'more-cards') toast(plural(res.cards.length, 'nouvelle carte', 'nouvelles cartes'));
-    if (job === 'more-qcm' && D.cur && D.cur.id === id) { D.cur.st.quiz = null; renderDocBody(); }
+    if ((job === 'more-qcm' || job === 'qbank') && D.cur && D.cur.id === id) { D.cur.st.quiz = null; renderDocBody(); }
   } catch (e) {
     console.warn('gen', job, e);
     patchDoc(id, { status: { [part]: 'error', [part + 'Err']: claudeErr(e) } });
@@ -3725,7 +4195,8 @@ function openSettings() {
   const themes = h('div');
   const drawThemes = () => themes.replaceChildren(...st().themes.map(t => h('div', { class: 'set-row' }, h('div', { class: 'l row', style: 'flex-wrap:nowrap' }, icon(t.icon || guessIcon(t.name)), h('span', null, t.name), h('small', { style: 'margin-left:6px' }, plural(docsIn(t.id).length, 'doc'))),
     h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('button', { class: 'icon-btn', 'aria-label': 'Modifier ' + t.name, onclick: () => { sh.close(); editTheme(t); } }, icon('edit')), h('button', { class: 'icon-btn', 'aria-label': 'Supprimer ' + t.name, onclick: () => { sh.close(); deleteTheme(t); } }, icon('trash'))))),
-    h('div', { class: 'set-row' }, h('button', { class: 'btn soft sm', onclick: () => { sh.close(); newThemeDlg(); } }, icon('plus'), 'Nouvelle thématique')));
+    h('div', { class: 'set-row' }, h('div', { class: 'row' }, h('button', { class: 'btn soft sm', onclick: () => { sh.close(); newThemeDlg(); } }, icon('plus'), 'Nouvelle thématique'),
+      h('button', { class: 'btn soft sm', title: 'Claude range dans une thématique par matière les documents de « ' + (st().themes[0] ? st().themes[0].name : 'Mes cours') + ' »', onclick: () => { sh.close(); sortAllBySubject(); } }, icon('sparkle'), 'Ranger par matière'))));
   drawThemes();
   const qrBox = h('div', { class: 'qr' });
   const url = APP_URL.startsWith('http') ? APP_URL : '';
