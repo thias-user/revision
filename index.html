@@ -610,6 +610,153 @@ mark.fhl,.md mark.fhl{background:#FFE36E;color:#1E1A0E;border-radius:3px;padding
 mark.fhl.cur,.md mark.fhl.cur{background:#FF9A3C;box-shadow:0 0 0 2px #FF9A3C}
 @media (prefers-reduced-motion:reduce){.fd-bar{transition:opacity .15s;transform:none}}
 
+/* ---------- QCM : choix des parties ---------- */
+.qscope{background:var(--card);border-radius:22px;padding:12px 14px 14px;margin:0 0 12px}
+.qscope .lab{font:600 12.5px var(--f-ui);letter-spacing:.02em;color:var(--text2);margin:0 2px 8px}
+.qs-row{display:flex;flex-wrap:wrap;gap:6px}
+.qs-row.parts{margin-top:8px;max-height:212px;overflow-y:auto;padding:2px}
+.chip.qs.on{background:var(--accent);color:var(--on)}
+.chip.qs.part{height:auto;min-height:34px;padding:5px 10px 5px 6px;max-width:min(100%,340px)}
+.chip.qs.part b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:8px;background:color-mix(in srgb,var(--card) 70%,transparent);font:600 12px var(--f-ui);flex:none}
+.chip.qs.part.on b{background:color-mix(in srgb,var(--on) 22%,transparent)}
+.chip.qs.part .qs-t{flex:1;min-width:0;text-align:left}
+.chip.qs.part small{opacity:.65;font-variant-numeric:tabular-nums;flex:none}
+
+/* ---------- Carte mentale : aperçu dans le document ---------- */
+.mm-prev{position:relative;background:var(--card);border-radius:28px;overflow:hidden;cursor:zoom-in;height:clamp(260px,58vh,620px);display:grid;place-items:center;padding:14px;box-sizing:border-box}
+.mm-prev-in{width:100%;height:100%;display:grid;place-items:center}
+.mm-prev-in svg{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+.mm-prev .mm-hint{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--accent);color:var(--on);font:500 14px var(--f-ui);box-shadow:var(--shadow)}
+.mm-prev .mm-hint .ic{width:17px;height:17px}
+.mm-prev:hover .mm-hint{transform:scale(1.04)}
+.mm-svg text{pointer-events:none}
+.mm-l{transition:opacity .25s}
+.mm-l.dim,.mm-n.dim{opacity:.28}
+.mm-n{transition:opacity .25s}
+.mmv .mm-n,.mmv .mm-tog{cursor:pointer}
+.mmv .mm-n:hover rect{filter:brightness(.97)}
+.mmv .mm-n.sel rect{stroke-width:3px!important;stroke:var(--text)!important}
+.mmv .mm-n:focus-visible{outline:none}
+.mmv .mm-n:focus-visible rect{stroke:var(--accent)!important;stroke-width:3px!important}
+
+/* ---------- Carte mentale en plein écran ---------- */
+.mmv{position:absolute;inset:0;z-index:55;background:var(--bg);color:var(--text);display:flex;flex-direction:column;opacity:0;transform:scale(.985);transition:opacity .28s,transform .4s var(--ease)}
+.mmv.open{opacity:1;transform:none}
+.mmv-bar{display:flex;align-items:center;gap:8px;padding:calc(var(--safe-t) + 10px) var(--gut-r) 10px var(--gut-l);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent);position:relative;z-index:3}
+.mmv-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.mmv-t b{font:600 16px var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmv-t small{color:var(--text2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmv-tools{display:flex;align-items:center;gap:6px;flex:none}
+.mmv-btn{min-width:40px;height:40px;flex:none;border-radius:999px;border:0;background:var(--pill);color:var(--text);display:grid;place-items:center;font:500 14px var(--f-ui);padding:0}
+.mmv-btn.txt{padding:0 14px}
+.mmv-btn.on{background:var(--accent);color:var(--on)}
+.mmv-btn.busy{animation:pulse 1.4s ease-in-out infinite}
+.mmv-btn:disabled{opacity:.55}
+.mmv-zoom{font:500 12.5px var(--f-ui);color:var(--text2);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.mmv-stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;outline:none;background-image:radial-gradient(color-mix(in srgb,var(--text) 9%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+.mmv-stage.grab{cursor:grabbing}
+.mmv-layer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mmv-layer.anim{transition:transform .3s var(--ease)}
+.mmv-layer svg{display:block;overflow:visible}
+.mmv-card{position:absolute;left:var(--gut-l);bottom:calc(var(--safe-b) + 16px);z-index:4;width:min(420px,calc(100% - var(--gut-l) - var(--gut-r) - 150px));box-sizing:border-box;background:var(--card);border-radius:22px;box-shadow:var(--shadow-lg);padding:16px 18px 14px;transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .2s}
+.mmv-card.open{transform:none;opacity:1;pointer-events:auto}
+.mmv-card h3{margin:0 34px 6px 0;font:600 18px var(--f-retro)}
+.mmv-card p{margin:0 0 10px;line-height:1.45;font-size:14.5px}
+.mmv-card .row{display:flex;flex-wrap:wrap;gap:8px}
+.mmv-card .btn{max-width:100%}
+.mmv-card .btn span:not(.ic){overflow:hidden;text-overflow:ellipsis}
+.mmv-path{font:600 12px var(--f-ui);letter-spacing:.02em;margin:0 34px 4px 0}
+.mmv-x{position:absolute;right:8px;top:8px}
+@media (max-width:640px){
+  .mmv-tools .mmv-zoom,.mmv-tools .mmv-btn[aria-label="Dézoomer"],.mmv-tools .mmv-btn[aria-label="Zoomer"]{display:none}
+  .mmv-bar{flex-wrap:wrap;row-gap:8px}
+  .mmv-t{flex:1 1 calc(100% - 60px)}
+  .mmv-tools{flex:1 1 100%;justify-content:flex-start}
+  .mmv-btn.txt{padding:0 11px;font-size:13px}
+  .mmv-card{left:var(--gut-l);right:var(--gut-r);width:auto;bottom:calc(var(--safe-b) + 78px)}
+}
+@media (prefers-reduced-motion:reduce){.mmv{transition:opacity .2s;transform:none}}
+
+/* ---------- Bouton « Question » (toujours visible) ---------- */
+.ask-fab{position:absolute;right:var(--gut-r);bottom:calc(var(--safe-b) + 92px);z-index:8;height:48px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--text);color:var(--bg);display:inline-flex;align-items:center;gap:8px;font:600 15px var(--f-ui);box-shadow:var(--shadow-lg);transition:transform .3s var(--ease)}
+.ask-fab:hover{transform:translateY(-2px)}
+.ask-fab:active{transform:scale(.96)}
+.ask-fab .ic{width:22px;height:22px}
+.ask-fab .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--bg) 35%,transparent);border-top-color:var(--bg);animation:spin .9s linear infinite;flex:none}
+.ask-fab .n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#E5484D;color:#fff;font:700 11.5px/20px var(--f-ui);font-style:normal;text-align:center;padding:0 5px;box-sizing:border-box;box-shadow:0 0 0 2px var(--bg)}
+.ask-fab.err::after{content:"";position:absolute;top:2px;right:4px;width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px var(--bg)}
+.ask-fab.in-reader{bottom:calc(var(--safe-b) + 16px);height:52px;z-index:3}
+.ask-fab.in-fv{bottom:calc(var(--safe-b) + 18px);z-index:3}
+.mmv .ask-fab{bottom:calc(var(--safe-b) + 16px);z-index:4}
+@media (min-width:1120px){.ask-fab.in-doc{bottom:calc(var(--safe-b) + 19px)}}
+@media (max-width:640px){
+  .ask-fab{height:46px;padding:0 15px 0 12px}
+  .ask-fab.in-reader{bottom:calc(var(--safe-b) + 80px)}
+  .ask-fab.in-reader .lbl{display:none}.ask-fab.in-reader{padding:0;width:52px;justify-content:center}
+}
+
+/* ---------- Panneau des questions à Claude ---------- */
+.ask{position:absolute;z-index:64;right:12px;top:calc(var(--safe-t) + 12px);bottom:calc(var(--safe-b) + 12px);width:min(460px,calc(100% - 24px));background:var(--card);color:var(--text);border-radius:26px;box-shadow:var(--shadow-lg),0 0 0 1px color-mix(in srgb,var(--text) 7%,transparent);display:flex;flex-direction:column;overflow:hidden;transform:translateX(24px);opacity:0;transition:transform .4s var(--ease),opacity .22s}
+.ask.open{transform:none;opacity:1}
+.ask-head{display:flex;align-items:center;gap:10px;padding:12px 10px 10px 16px;border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+.ask-ic{width:36px;height:36px;border-radius:12px;background:var(--accent);color:var(--on);display:grid;place-items:center;flex:none}
+.ask-ic .ic{width:20px;height:20px}
+.ask-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.ask-t b{font:600 16px var(--f-ui)}
+.ask-t small{color:var(--text2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask-thread{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}
+.ask-item{display:flex;flex-direction:column;gap:8px}
+.ask-q{align-self:flex-end;max-width:86%;background:var(--accent);color:var(--on);border-radius:20px 20px 6px 20px;padding:10px 14px;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.ask-where{font:600 11.5px var(--f-ui);opacity:.8;margin-bottom:4px;letter-spacing:.01em}
+.ask-q blockquote{margin:0 0 6px;padding:0 0 0 8px;border-left:2px solid color-mix(in srgb,var(--on) 50%,transparent);font-style:italic;opacity:.9;font-size:13.5px}
+.ask-a{align-self:flex-start;max-width:100%;box-sizing:border-box;background:var(--bg);border-radius:20px 20px 20px 6px;padding:10px 14px 12px}
+.ask-a.wait{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--text2);font-size:14px}
+.ask-a.wait .spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--pill);border-top-color:var(--accent);animation:spin .9s linear infinite;flex:none}
+.ask-a.err{color:var(--text)}
+.ask-src{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--f-ui);padding:4px 10px 4px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);margin-bottom:6px}
+.ask-src.hors-fiche{background:color-mix(in srgb,#C77B12 16%,transparent);color:#A3600A}
+.ask-src.mixte{background:color-mix(in srgb,#6E56CF 15%,transparent);color:#5A45B5}
+:root[data-theme="dark"] .ask-src.hors-fiche{color:#F0B45A}:root[data-theme="dark"] .ask-src.mixte{color:#B7A6F5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ask-src.hors-fiche{color:#F0B45A}:root:not([data-theme="light"]) .ask-src.mixte{color:#B7A6F5}}
+.ask-src .ic{width:14px;height:14px}
+.ask-md{font-size:15px;line-height:1.5}
+.ask-md>:first-child{margin-top:0}.ask-md>:last-child{margin-bottom:0}
+.ask-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ask-acts .pill-btn,.ask-a .pill-btn{height:32px;padding:0 11px;font-size:13px}
+.ask-acts .pill-btn .ic,.ask-a .pill-btn .ic{width:15px;height:15px}
+.pill-btn.ghost{background:transparent;color:var(--text2)}
+.ask-empty{margin:auto 0;text-align:center;padding:20px 12px;color:var(--text)}
+.ask-empty p{color:var(--text2);line-height:1.45;margin:6px 0 0}
+.ask-empty p.small{margin-top:12px}
+.ask-big{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:20px;background:var(--pill);color:var(--accent);margin-bottom:10px}
+.ask-big .ic{width:30px;height:30px}
+.ask-foot{padding:8px 12px calc(10px);border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent);display:flex;flex-direction:column;gap:8px}
+.ask-sugg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+.ask-sugg::-webkit-scrollbar{display:none}
+.ask-sugg .chip{flex:none;height:30px;font-size:13px;padding:0 11px}
+.ask-ctx{display:flex;flex-wrap:wrap;gap:6px}
+.ask-ctx:empty{display:none}
+.chip.ctx{height:28px;padding:0 4px 0 9px;font-size:12.5px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text);max-width:100%}
+.chip.ctx.quote{font-style:italic}
+.chip.ctx button{width:22px;height:22px;border:0;border-radius:50%;background:transparent;color:var(--text2);display:grid;place-items:center;flex:none;padding:0}
+.chip.ctx button .ic{width:13px;height:13px}
+.ask-in{display:flex;align-items:flex-end;gap:8px;background:var(--bg);border-radius:20px;padding:6px 6px 6px 14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 9%,transparent)}
+.ask-in:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
+.ask-in textarea{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:400 15.5px/1.4 var(--f-ui);resize:none;padding:7px 0;max-height:160px;outline:none}
+.ask-send{width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);color:var(--on);display:grid;place-items:center;flex:none;transition:opacity .2s,transform .3s var(--ease)}
+.ask-send:disabled{opacity:.35}
+.ask-send .ic{width:20px;height:20px}
+.ask-note{margin:0 4px;color:var(--text2);font-size:11.5px;line-height:1.35}
+@media (max-width:640px){
+  .ask{left:0;right:0;top:auto;bottom:0;width:auto;height:min(86%,720px);border-radius:26px 26px 0 0;transform:translateY(40px);padding-bottom:var(--safe-b)}
+  .ask.open{transform:none}
+  .ask-q{max-width:92%}
+}
+@media (prefers-reduced-motion:reduce){.ask{transition:opacity .2s;transform:none}}
+.ask-a.wait>span:not(.spin){flex:1;min-width:0}
+@media (max-height:600px){.ask-sugg{display:none}.ask-note{display:none}}
+.qprog .qstop{height:30px;padding:0 10px;font-size:13px;margin-left:2px}
+
 </style>
 </head>
 <body>
@@ -681,6 +828,9 @@ const ICONS = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  ask: '<path d="M20 12a8 8 0 0 1-11.6 7.14L4 20l.95-4.1A8 8 0 1 1 20 12z"/><path d="M9.8 9.7a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.1M12 16.4h.01"/>',
+  send: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  target: '<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2.5"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   flame: '<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-1.5-2-1.5-3C7 10 6 12.5 6 15a6 6 0 0 0 6 6z"/>',
   photo: '<rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10.5" r="2"/><path d="m21 16-5-5-9 9"/>',
@@ -981,7 +1131,7 @@ const loadScript = (() => {
 /* Markdown léger, échappé (paragraphes, listes, **gras**, *italique*, ==surligné==, `code`, > encadré, ### titre) */
 function inlineMd(s) {
   return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/==([^=]+)==/g, '<mark>$1</mark>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+    .replace(/==(?=\S)([^\n]+?)==/g, '<mark>$1</mark>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
 }
 function md(src) {
   const lines = String(src || '').replace(/\r/g, '').split('\n');
@@ -1202,7 +1352,7 @@ function P_SHEET(ctx, subjects) {
 ${ctx}
 
 Réponds uniquement avec un objet JSON de cette forme :
-{"title": "titre du document, précis, 3 à 8 mots", "subject": "matière", "about": "mini résumé du thème du cours en 1 à 2 phrases (240 caractères maximum)", "sections": [{"title": "titre de la partie", "body": "contenu", "keyPoints": ["à retenir", "à retenir"]}], "mindmap": {"label": "notion centrale", "children": [{"label": "branche", "children": [{"label": "sous-branche", "children": [{"label": "détail"}]}]}]}}
+{"title": "titre du document, précis, 3 à 8 mots", "subject": "matière", "about": "mini résumé du thème du cours en 1 à 2 phrases (240 caractères maximum)", "sections": [{"title": "titre de la partie", "body": "contenu", "keyPoints": ["à retenir", "à retenir"]}], "mindmap": {"label": "notion centrale", "children": [{"label": "branche", "sec": 0, "note": "…", "children": [{"label": "sous-branche", "children": [{"label": "détail", "note": "…"}]}]}]}}
 
 Contenu :
 - 4 à 10 sections qui suivent le plan logique du cours. La dernière s'appelle « Synthèse » : elle relie les notions entre elles (causes, conséquences, liens) et dit ce qu'il faut savoir refaire à l'examen.
@@ -1214,7 +1364,7 @@ Format de "body" (Markdown simple) :
 - "> " en début de ligne pour un encadré : "> Exemple : …", "> Astuce : …" ou "> Piège : …" ;
 - tableau Markdown pour comparer (ligne d'en-tête | A | B |, puis |---|---|, puis une ligne par élément).
 - 3 à 5 "keyPoints" par section : les phrases à savoir par cœur, précises et autonomes.
-- "mindmap" : 5 à 8 branches, jusqu'à 3 niveaux sous la racine, libellés de 1 à 5 mots.
+- "mindmap" : carte mentale riche et bien structurée : 6 à 9 branches qui couvrent toute la fiche, 3 à 4 niveaux sous la racine (45 à 90 nœuds en tout), libellés de 1 à 6 mots précis (notion, mécanisme, formule courte, chiffre, auteur, date ; jamais « Généralités » ni « Divers ») ; "note" facultative sur les nœuds qui le méritent (une phrase de 140 caractères maximum : définition, formule, condition, exemple ou « Piège : … ») ; "sec" = numéro de la partie concernée (index de la section dans "sections", à partir de 0).
 - ${subjectRule(subjects)}
 - Reste fidèle au cours : n'invente ni faits, ni chiffres, ni citations. Tu peux expliquer et illustrer ce qui est dans le cours ; signale par « (complément) » ce qui ajoute un élément absent du cours.
 - ${LANG_RULE}`;
@@ -1259,16 +1409,16 @@ Réponds uniquement avec un objet JSON : {"qcm": [{"q": "question", "choices": [
 "answer" est l'index (0 à 3) de la bonne réponse ; varie sa position. ${LANG_RULE}`;
 }
 /* Banque de QCM sur toute la fiche : tirages aléatoires répétés, raisonnement pour chaque erreur */
-function sheetText(d) {
-  return (d.sections || []).map((s, i) => `## Partie ${i} : ${s.title}\n${s.body}${s.keyPoints && s.keyPoints.length ? '\nÀ retenir : ' + s.keyPoints.join(' ; ') : ''}`).join('\n\n');
+function sheetText(d, only, base = 0) {
+  return (d.sections || []).map((s, i) => only && !only.includes(i) ? '' : `## Partie ${i + base} : ${s.title}\n${s.body}${s.keyPoints && s.keyPoints.length ? '\nÀ retenir : ' + s.keyPoints.join(' ; ') : ''}`).filter(Boolean).join('\n\n');
 }
 function qbankSize(nSecs) { return nSecs ? Math.max(16, Math.min(36, nSecs * (nSecs <= 5 ? 5 : nSecs <= 9 ? 4 : 3))) : 20; }
-function P_QBANK(ctx, secs, n, avoid) {
-  const parts = (secs || []).map((s, i) => `${i}. ${s.title}`).join('\n');
-  return `Tu es un professeur exigeant qui prépare une banque de QCM d'entraînement couvrant TOUTE la fiche de révision. L'étudiant fera des tirages aléatoires répétés dans cette banque : chaque question doit tenir seule.
+function P_QBANK(ctx, secs, n, avoid, focus) {
+  const parts = (secs || []).map((s, i) => `${i}. ${s.title}`).join('\n'), only = focus && focus.length ? focus : null;
+  return `Tu es un professeur exigeant qui prépare une banque de QCM d'entraînement couvrant ${only ? 'les parties de la fiche que l\'étudiant est en train de réviser' : 'TOUTE la fiche de révision'}. L'étudiant fera des tirages aléatoires répétés dans cette banque : chaque question doit tenir seule.
 ${ctx}
 ${parts ? '\nParties de la fiche (numérotées à partir de 0) :\n' + parts + '\n' : ''}${avoid ? '\nQuestions déjà dans la banque, à ne pas refaire :\n' + avoid + '\n' : ''}
-Crée ${n} questions à choix multiple${parts ? ', réparties sur toutes les parties sans exception (sauf une partie de sources ou de bibliographie), à peu près autant par partie' : ''}.${avoid ? '' : ' Si le cours contient déjà des questions de QCM corrigées, reprends-les aussi.'}
+Crée ${n} questions à choix multiple${only ? ' UNIQUEMENT sur les parties ' + only.join(', ') + ' (numéros ci-dessus), à peu près autant par partie : aucune question sur les autres parties ni sur une autre matière' : parts ? ', réparties sur toutes les parties sans exception (sauf une partie de sources ou de bibliographie), à peu près autant par partie' : ''}.${avoid ? '' : ' Si le cours contient déjà des questions de QCM corrigées, reprends-les aussi.'}
 - 4 choix, une seule bonne réponse, des distracteurs plausibles (confusions fréquentes, notions voisines, pièges classiques d'examen). Varie la position de la bonne réponse.
 - Varie les types : définition, application à un cas concret, condition ou exception, comparaison de deux notions, chiffre, date, article ou auteur, « quelle affirmation est inexacte ».
 - La question se comprend sans le cours sous les yeux (jamais « d'après le texte »).
@@ -1278,15 +1428,72 @@ Réponds uniquement avec un objet JSON :
 {"qcm": [{${parts ? '"sec": 0, ' : ''}"q": "question", "choices": ["A", "B", "C", "D"], "answer": 2, "why": ["…", "…", "…", "…"], "explanation": "…"}]}
 ${LANG_RULE}`;
 }
+/* Carte mentale retravaillée à partir de la fiche */
+function P_MINDMAP(ctx, secs) {
+  const parts = (secs || []).map((s, i) => `${i}. ${s.title}`).join('\n');
+  return `Tu es un professeur et un excellent pédagogue. Tu dessines la carte mentale de révision de cette fiche : un étudiant doit pouvoir réviser tout le cours en la parcourant.
+${ctx}
+${parts ? '\nParties de la fiche (numérotées à partir de 0) :\n' + parts + '\n' : ''}
+Réponds uniquement avec un objet JSON :
+{"mindmap": {"label": "notion centrale, 2 à 5 mots", "children": [{"label": "branche", "sec": 0, "note": "…", "children": [{"label": "sous-branche", "children": [{"label": "détail", "note": "…"}]}]}]}}
+- 6 à 9 branches principales qui couvrent toute la fiche dans un ordre logique (regroupe ce qui va ensemble : pas forcément une branche par partie ; ignore une partie de sources ou de bibliographie).
+- 3 à 4 niveaux sous la racine ; chaque branche a 2 à 5 sous-branches ; 45 à 90 nœuds en tout.
+- "label" : 1 à 6 mots, précis et parlants : notion, mécanisme, condition, formule courte, chiffre clé, auteur, date, article. Jamais « Généralités », « Divers » ou « Autres ».
+- Fais apparaître la logique dans les libellés quand c'est utile : cause → conséquence, condition, exception, comparaison (« A ≠ B »), étapes numérotées.
+- "note" (environ un nœud sur deux, surtout aux niveaux 2 à 4) : une phrase de 140 caractères maximum qui précise une définition, une formule, une condition, un exemple concret ou un piège (« Piège : … »).
+- "sec" : numéro de la partie de la fiche d'où vient le nœud ; omets-le si le nœud mélange plusieurs parties.
+- Fidèle à la fiche : n'invente ni faits ni chiffres.
+- ${LANG_RULE}`;
+}
+/* Questions de l'étudiant sur sa fiche (outil « Question ») : réponses écrites dans le document */
+const ASK_SRC = ['fiche', 'hors-fiche', 'mixte'];
+function pendingAsks(d) {
+  return Object.entries((d && d.chat) || {}).filter(([, x]) => x && x.q && !x.a).map(([id, x]) => Object.assign({ id }, x)).sort((a, b) => (a.at || 0) - (b.at || 0)).slice(0, 5);
+}
+function askWhere(d, c) {
+  if (!c) return '';
+  const s = c.sec != null && (d.sections || [])[c.sec];
+  const bits = [];
+  if (c.where === 'pdf') bits.push('en consultant le PDF d\'origine' + (c.page ? ', page ' + c.page : ''));
+  else if (c.where === 'carte') bits.push('en regardant la carte mentale');
+  else if (c.where === 'qcm') bits.push('pendant un QCM');
+  if (s) bits.push('en lisant la partie ' + (c.sec + 1) + ' « ' + s.title + ' »');
+  return bits.length ? ' (posée ' + bits.join(', ') + ')' : '';
+}
+function P_ASK(d, src, themeLabel) {
+  const secs = d.sections || [];
+  const fiche = sheetText(d, null, 1).slice(0, 70000);
+  const source = src && !(secs.length && src.includes(String(secs[0].body || '').slice(0, 80))) ? String(src).slice(0, 50000) : '';
+  const hist = Object.values(d.chat || {}).filter(x => x && x.q && x.a).sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-6)
+    .map(x => 'Q : ' + x.q + '\nR : ' + String(x.a).slice(0, 700)).join('\n\n');
+  const qs = pendingAsks(d).map(x => `[id: ${x.id}]${askWhere(d, x.ctx)}\n${x.quote ? 'Passage sélectionné par l\'étudiant : « ' + String(x.quote).slice(0, 600) + ' »\n' : ''}${x.pageText ? 'Texte de la page du PDF qu\'il a sous les yeux : « ' + String(x.pageText).slice(0, 2000) + ' »\n' : ''}Question : ${x.q}`).join('\n\n');
+  return `Tu es le professeur particulier de l'étudiant. Il révise la fiche ci-dessous dans son appli de révision et te pose des questions, sur la fiche ou en lien avec elle.
+MATIÈRE : ${themeLabel || 'Mes cours'}
+FICHE : ${d.title}${d.about ? '\nRÉSUMÉ : ' + d.about : ''}
+${fiche ? '\n=== FICHE DE RÉVISION (parties numérotées comme dans l\'appli, à partir de 1) ===\n' + fiche + '\n=== FIN DE LA FICHE ===\n' : ''}${source ? '\n=== COURS D\'ORIGINE ===\n' + source + '\n=== FIN DU COURS ===\n' : ''}${hist ? '\nÉchanges précédents, du plus ancien au plus récent (pour le contexte) :\n' + hist + '\n' : ''}
+QUESTIONS À TRAITER :
+${qs}
+
+Pour chaque question :
+- Si la réponse est dans la fiche ou le cours : appuie-toi dessus, reprends ses termes et ses notations, et indique les parties utiles.
+- Si la question va au-delà de la fiche (notion voisine, approfondissement, autre exemple, actualité, méthode) : réponds quand même avec tes connaissances, de façon rigoureuse, et dis clairement que ce n'est pas dans la fiche ; signale ce qui pourrait différer du cours de l'étudiant. Si tu n'es pas sûr, dis-le plutôt que d'inventer.
+- Va droit au but : d'abord la réponse en une ou deux phrases, puis l'explication (le pourquoi, un exemple concret, le piège d'examen s'il y en a un). 80 à 250 mots en général ; plus seulement si la question l'exige (méthode complète, calcul détaillé : montre les étapes).
+- Format de "answer" : Markdown simple (paragraphes courts, listes "- ", **gras**, ==à retenir==, tableau si une comparaison l'exige), sans titre.
+- "source" : "fiche" si la réponse vient de la fiche ou du cours, "hors-fiche" si elle vient de tes connaissances, "mixte" si elle combine les deux.
+- "parts" : numéros des parties de la fiche liées à la question (liste vide s'il n'y en a pas).
+Réponds uniquement avec un objet JSON :
+{"answers": [{"id": "identifiant de la question", "answer": "…", "source": "fiche", "parts": [1]}]}
+${LANG_RULE}`;
+}
 /* Fiche importée telle quelle (faite dans Claude) : matière, résumé et carte mentale */
 function P_META(ctx, subjects) {
   return `Tu prépares une fiche de révision déjà rédigée pour l'appli de révision de l'étudiant.
 ${ctx}
 
 Réponds uniquement avec un objet JSON :
-{"subject": "matière", "about": "mini résumé du thème en 1 à 2 phrases (240 caractères maximum)", "mindmap": {"label": "notion centrale", "children": [{"label": "branche", "children": [{"label": "détail"}]}]}}
+{"subject": "matière", "about": "mini résumé du thème en 1 à 2 phrases (240 caractères maximum)", "mindmap": {"label": "notion centrale", "children": [{"label": "branche", "sec": 0, "note": "…", "children": [{"label": "détail", "note": "…"}]}]}}
 - ${subjectRule(subjects)}
-- "mindmap" : 5 à 8 branches, jusqu'à 3 niveaux sous la racine, libellés de 1 à 5 mots, fidèles à la fiche.
+- "mindmap" : carte mentale riche et bien structurée : 6 à 9 branches qui couvrent toute la fiche, 3 à 4 niveaux sous la racine (45 à 90 nœuds en tout), libellés de 1 à 6 mots précis (notion, mécanisme, formule courte, chiffre, auteur, date ; jamais « Généralités » ni « Divers ») ; "note" facultative sur les nœuds qui le méritent (une phrase de 140 caractères maximum : définition, formule, condition, exemple ou « Piège : … ») ; "sec" = numéro de la partie concernée (parties de la fiche dans l'ordre, à partir de 0), fidèle à la fiche.
 - ${LANG_RULE}`;
 }
 /* Rangement des documents existants par matière */
@@ -1438,7 +1645,16 @@ function mergeQcm(old, add, first) {
 }
 function cleanEx(a) { return (Array.isArray(a) ? a : []).map(e => ({ title: asStr(e && e.title, 120), level: Math.min(3, Math.max(1, +(e && e.level) || 1)), statement: asStr(e && e.statement, 4000), hint: asStr(e && e.hint, 1200), solution: asStr(e && e.solution, 6000) })).filter(e => e.statement && e.solution).slice(0, 40); }
 function cleanSections(a) { return (Array.isArray(a) ? a : []).map(s => ({ title: asStr(s && s.title, 160), body: asStr(s && s.body, 14000), keyPoints: (Array.isArray(s && s.keyPoints) ? s.keyPoints : []).map(k => asStr(k, 400)).filter(Boolean).slice(0, 6) })).filter(s => s.title && s.body).slice(0, 20); }
-function cleanMap(m, depth = 0) { if (!m || typeof m !== 'object') return null; const label = asStr(m.label, 80); if (!label) return null; const o = { label }; if (depth < 3 && Array.isArray(m.children)) o.children = m.children.map(k => cleanMap(k, depth + 1)).filter(Boolean).slice(0, 10); return o; }
+function cleanMap(m, depth = 0) {
+  if (!m || typeof m !== 'object') return null;
+  const label = asStr(m.label, 80); if (!label) return null;
+  const o = { label }, note = asStr(m.note, 220);
+  if (note) o.note = note;
+  if (Number.isInteger(m.sec) && m.sec >= 0 && m.sec < 40) o.sec = m.sec;
+  if (depth < 4 && Array.isArray(m.children)) { const k = m.children.map(x => cleanMap(x, depth + 1)).filter(Boolean).slice(0, 12); if (k.length) o.children = k; }
+  return o;
+}
+const mapRich = m => { let n = 0, notes = 0; (function w(x) { n++; if (x.note) notes++; (x.children || []).forEach(w); })(m); return n >= 25 && notes >= 5; };
 function parseJsonText(t) {
   const s = String(t || '').trim();
   const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/);
@@ -1450,7 +1666,7 @@ function parseJsonText(t) {
 }
 
 /* Travaux de génération : même logique dans l'appli et sur le serveur */
-const JOB_PART = { sheet: 'sheet', cards: 'cards', ex: 'ex', qbank: 'qbank', meta: 'meta', 'more-cards': 'cards', 'more-qcm': 'qbank', 'more-ex': 'ex', topic: 'cards' };
+const JOB_PART = { sheet: 'sheet', cards: 'cards', ex: 'ex', qbank: 'qbank', meta: 'meta', 'more-cards': 'cards', 'more-qcm': 'qbank', 'more-ex': 'ex', topic: 'cards', mindmap: 'mindmap', ask: 'chat' };
 const sheetTier = tier => (tier === 'quick' ? 'default' : 'complex');
 /* subjects : noms des thématiques existantes (pour que Claude range le cours dans une matière déjà créée) */
 function genPrompt(job, d, src, themeLabel, cards, tier, subjects) {
@@ -1464,7 +1680,14 @@ function genPrompt(job, d, src, themeLabel, cards, tier, subjects) {
     case 'qbank': return { prompt: P_QBANK(sheetCtx(), secs, qbankSize(secs.length), (d.qcm || []).length ? asked() : ''), tier };
     case 'meta': return { prompt: P_META(ctx, subjects), tier };
     case 'more-cards': return { prompt: P_ONLY_CARDS(ctx, 10, (cards || []).map(c => '- ' + c.f).join('\n').slice(0, 12000)), tier };
-    case 'more-qcm': return { prompt: secs.length ? P_QBANK(sheetCtx(), secs, Math.min(20, Math.max(10, secs.length * 2)), asked()) : P_ONLY_QCM(ctx, 10, asked()), tier };
+    case 'more-qcm': {
+      /* d.qcmFocus : parties que l'étudiant révise (QCM restreint à ces parties) */
+      const focus = (Array.isArray(d.qcmFocus) ? d.qcmFocus : []).filter(i => Number.isInteger(i) && i >= 0 && i < secs.length);
+      if (secs.length && focus.length) return { prompt: P_QBANK(courseCtx(d, sheetText(d, focus).slice(0, 90000), themeLabel), secs, Math.min(20, Math.max(8, focus.length * 5)), asked(), focus), tier };
+      return { prompt: secs.length ? P_QBANK(sheetCtx(), secs, Math.min(20, Math.max(10, secs.length * 2)), asked()) : P_ONLY_QCM(ctx, 10, asked()), tier };
+    }
+    case 'mindmap': return { prompt: P_MINDMAP(sheetCtx(), secs), tier: tier === 'quick' ? 'default' : tier };
+    case 'ask': return { prompt: pendingAsks(d).length ? P_ASK(d, src, themeLabel) : '', tier };
     case 'more-ex': return { prompt: P_EX(ctx, 5, (d.exercises || []).map(e => '- ' + (e.title || e.statement.slice(0, 80))).join('\n')), tier };
     case 'topic': return { prompt: P_TOPIC(d.topic || d.title, 24, d.extra), tier };
   }
@@ -1476,7 +1699,9 @@ function genResult(job, r, d) {
   switch (job) {
     case 'sheet': {
       const sections = cleanSections(r.sections); if (!sections.length) bad();
-      const patch = { sections, mindmap: cleanMap(r.mindmap), about: asStr(r.about, 320) || d.about || '', status: { sheet: 'ready', sheetErr: '' } };
+      const mm0 = cleanMap(r.mindmap);
+      const patch = { sections, mindmap: mm0, about: asStr(r.about, 320) || d.about || '', status: { sheet: 'ready', sheetErr: '' } };
+      if (mm0 && mapRich(mm0)) patch.mindmapV = 2;
       if (!d.titleLocked && asStr(r.title, 120)) patch.title = asStr(r.title, 120);
       if (asStr(r.subject, 40)) patch.subject = asStr(r.subject, 40);
       return { patch, cards: [] };
@@ -1490,12 +1715,28 @@ function genResult(job, r, d) {
       const patch = { status: { meta: 'ready', metaErr: '' } };
       if (asStr(r.subject, 40)) patch.subject = asStr(r.subject, 40);
       if (asStr(r.about, 320)) patch.about = asStr(r.about, 320);
-      const mm = cleanMap(r.mindmap); if (mm) patch.mindmap = mm;
+      const mm = cleanMap(r.mindmap); if (mm) { patch.mindmap = mm; if (mapRich(mm)) patch.mindmapV = 2; }
       return { patch, cards: [] };
     }
     case 'ex': { const ex = cleanEx(r.exercises); if (!ex.length) bad(); return { patch: { exercises: [...(d.exercises || []), ...ex], status: { ex: 'ready', exErr: '' } }, cards: [] }; }
     case 'more-cards': { const cards = cleanCards(r.cards); if (!cards.length) bad(); return { patch: { status: { cards: 'ready', cardsErr: '' } }, cards }; }
     case 'more-qcm': { const qcm = cleanQcm(r.qcm); if (!qcm.length) bad(); return { patch: { qcm: mergeQcm(d.qcm, qcm, false), status: { qbank: 'ready', qbankErr: '' } }, cards: [] }; }
+    case 'mindmap': {
+      const mm = cleanMap(r && (r.mindmap || (r.label ? r : null)));
+      if (!mm || !mm.children || mm.children.length < 2) bad();
+      return { patch: { mindmap: mm, mindmapV: 2, status: { mindmap: 'ready', mindmapErr: '' } }, cards: [] };
+    }
+    case 'ask': {
+      const list = Array.isArray(r && r.answers) ? r.answers : Array.isArray(r) ? r : [], nSec = (d.sections || []).length, chat = {};
+      for (const a of list) {
+        const id = asStr(a && a.id, 40), x = d.chat && d.chat[id], text = asStr(a && (a.answer ?? a.reponse), 9000);
+        if (!x || !x.q || !text) continue;
+        chat[id] = { a: text, src: ASK_SRC.includes(a.source) ? a.source : 'mixte', aAt: Date.now(),
+          parts: (Array.isArray(a.parts) ? a.parts : []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= nSec).map(n => n - 1).slice(0, 6) };
+      }
+      if (!Object.keys(chat).length) bad();
+      return { patch: { chat, status: { chat: 'ready', chatErr: '' } }, cards: [] };
+    }
     case 'more-ex': { const ex = cleanEx(r.exercises); if (!ex.length) bad(); return { patch: { exercises: [...(d.exercises || []), ...ex], status: { ex: 'ready', exErr: '' } }, cards: [] }; }
     case 'topic': {
       const cards = cleanCards(r.cards); if (!cards.length) bad();
@@ -1803,7 +2044,7 @@ const ONLINEAPI = (() => {
   /* Dépose une demande. Les travaux de document (kind « gen ») restent en file si l'appareil est hors ligne. */
   async function job(req, images) {
     if (!TOKEN) throw { code: 'not_paired' };
-    const id = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const id = (req.kind === 'gen' && req.job === 'ask' ? 'ask' : 'j') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // « ask… » : file des questions du robot
     const body = Object.assign({ id, at: Date.now(), device: DEVICE }, req);
     if (images && images.length) body.images = await Promise.all(images.map(toImage));
     queue('@demandes/' + id, 'set', body);
@@ -2930,7 +3171,7 @@ function openDoc(id, fromEl, opt = {}) {
   const fav = h('button', { class: 'dv-btn fav', onclick: () => toggleFav(id) });
   const cta = h('div', { class: 'cta-bar' });
   const shade = h('div', { class: 'dv-shade', 'aria-hidden': 'true' });
-  root.append(scroll, shade, bar, h('button', { class: 'dv-btn back', 'aria-label': 'Fermer le document', onclick: () => closeDoc() }, icon('back')), fav, cta);
+  root.append(scroll, shade, bar, h('button', { class: 'dv-btn back', 'aria-label': 'Fermer le document', onclick: () => closeDoc() }, icon('back')), fav, cta, askFab(id, () => docAskCtx(D.cur), 'in-doc'));
   OV.append(root);
   const defTab = opt.tab || (d.kind === 'phrases' || (d.kind === 'deck' && !(d.sections || []).length) ? 'cards' : 'sheet');
   const c = D.cur = { id, root, scroll, shade, head, coverWrap, ini, body, bar, fav, cta, fromEl, tab: defTab, chapter: 0, st: { quiz: null, rev: new Set(), ans: {}, corr: {}, open: new Set(), more: 0 } };
@@ -3113,8 +3354,16 @@ function chapterSel(c, secs) {
   setChapterUI(c, c.chapter);
   return h('span', { class: 'pill-sel', role: 'group', 'aria-label': 'Parties de la fiche' }, prev, toc, next);
 }
+/* Où en est la lecture (pour la question à Claude et le QCM « partie que je lisais ») */
+function docAskCtx(c) {
+  if (!c) return {};
+  const d = S.docs.get(c.id), n = d ? (d.sections || []).length : 0;
+  if (c.tab === 'qcm') { const z = c.st.quiz, it = z && z.items[z.i]; const s = it && d ? secOfItem(d, it) : null; return { where: 'qcm', sec: s != null ? s : undefined }; }
+  if (c.tab === 'map') return { where: 'carte' };
+  return { where: 'fiche', sec: n > 1 && c.readSec != null ? c.readSec : n === 1 ? 0 : undefined };
+}
 function setChapterUI(c, i) {
-  c.chapter = i; const s = c.sel; if (!s) return;
+  c.chapter = i; if (c.tab === 'sheet') c.readSec = i; const s = c.sel; if (!s) return;
   s.lab.replaceChildren('Partie ' + (i + 1), h('span', { class: 'pt-long' }, ' sur ' + s.n), h('span', { class: 'pt-short' }, '/' + s.n));
   s.prev.disabled = i === 0; s.next.disabled = i === s.n - 1;
 }
@@ -3216,7 +3465,7 @@ function renderTab(d, c) {
       if (partState(d, 'sheet') === 'pending') return genLive(id, 'sheet', 'Claude dessine la carte mentale avec la fiche…');
       return emptyGen('Pas encore de carte mentale.', 'Dessiner la carte mentale', () => runGen(id, 'sheet'));
     }
-    return h('div', null, h('div', { class: 'mm-wrap', tabindex: '0', 'aria-label': 'Carte mentale' }, mindmapEl(d.mindmap)), h('p', { class: 'muted small', style: 'margin:10px 4px 0' }, 'Fais défiler la carte pour voir toutes les branches.'));
+    return mindmapView(d, c);
   }
   return h('div');
 }
@@ -3287,36 +3536,6 @@ function exercisesView(d, c) {
   return wrap;
 }
 
-/* Carte mentale : arbre de gauche à droite, couleurs du document */
-function mindmapEl(root) {
-  const cv = document.createElement('canvas').getContext('2d');
-  const fonts = ['600 17px Fraunces, Georgia, serif', '500 14.5px Jost, system-ui, sans-serif', '400 13.5px Jost, system-ui, sans-serif'];
-  let leaf = 12;
-  const build = (n, depth) => {
-    const label = asStr(n && n.label, 70) || '…';
-    cv.font = fonts[Math.min(depth, 2)];
-    const node = { label, depth, w: cv.measureText(label).width + (depth < 2 ? 32 : 18), h: depth === 0 ? 46 : depth === 1 ? 34 : 26, kids: [] };
-    if (depth < 3 && n && Array.isArray(n.children)) node.kids = n.children.slice(0, 10).map(k => build(k, depth + 1));
-    return node;
-  };
-  const tree = build(root, 0);
-  const place = n => { if (!n.kids.length) { n.y = leaf + n.h / 2; leaf += n.h + 10; } else { n.kids.forEach(place); n.y = (n.kids[0].y + n.kids[n.kids.length - 1].y) / 2; } };
-  place(tree);
-  const colW = []; (function walk(n) { colW[n.depth] = Math.max(colW[n.depth] || 0, n.w); n.kids.forEach(walk); })(tree);
-  const gap = 44, colX = []; let acc = 14; colW.forEach((w, i) => { colX[i] = acc; acc += w + gap; });
-  const W = acc - gap + 14, Hh = leaf + 4;
-  let links = '', nodes = '';
-  (function draw(n) {
-    const x = colX[n.depth];
-    for (const k of n.kids) { const x1 = x + n.w, x2 = colX[k.depth], m = (x1 + x2) / 2; links += `<path d="M${x1} ${n.y}C${m} ${n.y} ${m} ${k.y} ${x2} ${k.y}"/>`; draw(k); }
-    const t = esc(n.label);
-    if (n.depth === 0) nodes += `<rect x="${x}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="${n.h / 2}" style="fill:var(--accent)"/><text x="${x + n.w / 2}" y="${n.y + 6}" text-anchor="middle" style="fill:var(--on);font:600 17px var(--f-retro)">${t}</text>`;
-    else if (n.depth === 1) nodes += `<rect x="${x}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="${n.h / 2}" style="fill:var(--pill)"/><text x="${x + n.w / 2}" y="${n.y + 5}" text-anchor="middle" style="fill:var(--text);font:500 14.5px var(--f-ui)">${t}</text>`;
-    else nodes += `<circle cx="${x + 5}" cy="${n.y}" r="4" style="fill:var(--header)"/><text x="${x + 15}" y="${n.y + 4.5}" style="fill:var(--text);font:400 13.5px var(--f-ui)">${t}</text>`;
-  })(tree);
-  return h('div', { html: `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(tree.label)}"><g fill="none" style="stroke:var(--text2)" stroke-width="1.6" opacity=".55">${links}</g>${nodes}</svg>` }).firstChild;
-}
-
 function docOptions(d, x, y) {
   openMenu(x, y, [
     { label: 'Renommer', icon: 'edit', run: () => renameDoc(d) },
@@ -3325,6 +3544,8 @@ function docOptions(d, x, y) {
     d.kind !== 'phrases' ? { label: 'Consignes pour Claude', icon: 'pen', run: () => editGuide(d) } : null,
     d.kind !== 'phrases' && !d.origin ? { label: 'Réécrire la fiche et la carte mentale', icon: 'refresh', run: () => runGen(d.id, 'sheet') } : null,
     ONLINE && d.kind !== 'phrases' ? { label: 'Joindre le PDF d’origine', icon: 'upload', run: () => attachFiles(d) } : null,
+    d.mindmap ? { label: 'Carte mentale en plein écran', icon: 'map', run: () => openMindmap(d.id) } : null,
+    { label: 'Poser une question à Claude', icon: 'ask', run: () => openAsk(d.id, docAskCtx(D.cur)) },
     { label: 'Exporter (JSON ou CSV)', icon: 'download', run: () => exportDoc(d) },
     '-',
     { label: 'Supprimer', icon: 'trash', run: () => askDelete(d) },
@@ -3341,20 +3562,49 @@ function qStats(docId) { try { return JSON.parse(localStorage.getItem(QS_KEY(doc
 function saveQStats(docId, s) { try { localStorage.setItem(QS_KEY(docId), JSON.stringify(s)); } catch {} }
 const ORDER_BOUND = /ci-dessus|ci-dessous|toutes les r[ée]ponses|aucune des r[ée]ponses|les deux pr[ée]c|^[a-d] et [a-d]\b|r[ée]ponses? [a-d]\b/i;
 
-function qcmCounts(d) {
-  const st0 = qStats(d.id), qs = d.qcm || [];
-  let fresh = 0, missed = 0, ok = 0;
-  for (const q of qs) { const s = st0[qKey(q.q)]; if (!s) fresh++; else if (s.r === 0) missed++; else ok++; }
-  return { fresh, missed, ok, total: qs.length, rich: qs.filter(q => q.why || q.sec != null).length };
+/* Partie de la fiche de chaque question : "sec" donné par Claude, sinon devinée d'après le vocabulaire de chaque partie
+   (titre, texte, points à retenir), pour les banques plus anciennes. -1 : question qu'on ne sait pas rattacher. */
+const SEC_CACHE = new Map();
+const QSTOP = new Set('dans pour avec sans sous plus moins entre leur leurs elle elles sont etre fait faire peut doit cette ces des les une que qui quoi dont ainsi aussi tout tous toute toutes comme quand mais donc pas par sur ont ses son quel quelle quels quelles laquelle lesquelles lequel lesquels juste justes fausse faux vrai vraie entreprise'.split(' '));
+const qToks = s => norm(s).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length > 2 && !QSTOP.has(w));
+function qSecs(d) {
+  const qs = d.qcm || [], secs = d.sections || [], N = secs.length, c = SEC_CACHE.get(d.id);
+  if (c && c.qs === qs && c.secs === secs) return c.map;
+  const tf = secs.map(s => { const m = new Map(), add = (t, w) => qToks(t).forEach(x => m.set(x, (m.get(x) || 0) + w)); add(s.title, 4); add(s.body, 1); (s.keyPoints || []).forEach(k => add(k, 2)); return m; });
+  const df = new Map(); tf.forEach(m => m.forEach((_, w) => df.set(w, (df.get(w) || 0) + 1)));
+  const map = qs.map(q => {
+    if (Number.isInteger(q.sec) && q.sec < N) return q.sec;
+    if (N < 2) return N ? 0 : -1;
+    const words = qToks([q.q, q.choices[q.answer], q.explanation].join(' '));
+    let best = -1, bs = 0;
+    tf.forEach((m, i) => { let sc = 0; for (const w of words) { const f = m.get(w); if (f) sc += Math.log(1 + f) * Math.log(1 + N / df.get(w)); } if (sc > bs) { bs = sc; best = i; } });
+    return bs > 0.8 ? best : -1;
+  });
+  SEC_CACHE.set(d.id, { qs, secs, map });
+  return map;
+}
+/* Parties choisies pour les QCM de ce document (null : toute la fiche), gardées sur l'appareil */
+const QSC_KEY = id => 'rev:qscope:' + id;
+function qScope(d) {
+  const n = (d.sections || []).length;
+  try { const v = JSON.parse(localStorage.getItem(QSC_KEY(d.id)) || 'null'); const ok = Array.isArray(v) ? [...new Set(v)].filter(i => Number.isInteger(i) && i >= 0 && i < n).sort((a, b) => a - b) : []; return ok.length && ok.length < n ? ok : null; } catch { return null; }
+}
+function setQScope(d, v) { try { localStorage.setItem(QSC_KEY(d.id), JSON.stringify(v && v.length ? v : null)); } catch {} }
+const inScope = (d, scope) => { if (!scope) return () => true; const map = qSecs(d); return i => scope.includes(map[i]); };
+function qcmCounts(d, scope) {
+  const st0 = qStats(d.id), qs = d.qcm || [], ok0 = inScope(d, scope);
+  let fresh = 0, missed = 0, ok = 0, total = 0;
+  qs.forEach((q, i) => { if (!ok0(i)) return; total++; const s = st0[qKey(q.q)]; if (!s) fresh++; else if (s.r === 0) missed++; else ok++; });
+  return { fresh, missed, ok, total, rich: qs.filter(q => q.why || q.sec != null).length };
 }
 /* Tirage : n questions, réparties entre les parties, pondérées (jamais vue 3, ratée 4, réussie 0,4 à 2,5 selon l'ancienneté) */
-function drawQuiz(d, n, onlyKeys) {
-  const qs = d.qcm || [], stats = qStats(d.id), now = Date.now();
-  let pool = qs.map((q, i) => ({ i, q, k: qKey(q.q), s: stats[qKey(q.q)] || null }));
+function drawQuiz(d, n, onlyKeys, scope) {
+  const qs = d.qcm || [], stats = qStats(d.id), now = Date.now(), secOf = qSecs(d), ok0 = inScope(d, scope);
+  let pool = qs.map((q, i) => ({ i, q, k: qKey(q.q), s: stats[qKey(q.q)] || null })).filter(o => ok0(o.i));
   if (onlyKeys) pool = pool.filter(o => onlyKeys.includes(o.k));
   const weight = o => !o.s ? 3 : o.s.r === 0 ? 4 : Math.min(2.5, 0.4 + (now - (o.s.t || 0)) / 864e5 / 3);
   const groups = new Map();
-  for (const o of pool) { const g = o.q.sec != null ? o.q.sec : -1; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(o); }
+  for (const o of pool) { const g = secOf[o.i]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(o); }
   const pick = arr => { const tot = arr.reduce((a, o) => a + weight(o), 0); let r = Math.random() * tot; for (let k = 0; k < arr.length; k++) { r -= weight(arr[k]); if (r <= 0) return k; } return arr.length - 1; };
   const order = shuffle([...groups.keys()]), out = [], want = Math.min(n, pool.length);
   while (out.length < want) for (const g of order) { const arr = groups.get(g); if (!arr.length) continue; out.push(arr.splice(pick(arr), 1)[0]); if (out.length >= want) break; }
@@ -3362,19 +3612,24 @@ function drawQuiz(d, n, onlyKeys) {
 }
 function startQuiz(d, c, onlyKeys) {
   const size = settings().qcmSize || 10;
-  const items = drawQuiz(d, onlyKeys ? onlyKeys.length : size === 'all' ? 9999 : size, onlyKeys);
+  const scope = onlyKeys ? null : qScope(d);
+  const items = drawQuiz(d, onlyKeys ? onlyKeys.length : size === 'all' ? 9999 : size, onlyKeys, scope);
+  if (!items.length) { toast('Aucune question sur ces parties pour l’instant.'); return; }
   c.st.quiz = { items, i: 0, picked: null, score: 0, wrong: [], redo: !!onlyKeys };
   renderDocBody();
   requestAnimationFrame(() => { const t = $('.tabs', c.body); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); });
 }
 function goToPart(c, sec) { c.tab = 'sheet'; c.st.quiz = c.st.quiz || null; renderDocBody(); setTimeout(() => jumpChapter(c, sec), 60); }
+const secOfItem = (d, it) => { const v = qSecs(d)[it.i]; return v >= 0 ? v : null; };
 function partLink(d, c, sec) {
-  const s = sec != null && (d.sections || [])[sec];
+  const s = sec != null && sec >= 0 && (d.sections || [])[sec];
   return s ? h('button', { class: 'pill-btn sm part-link', onclick: () => goToPart(c, sec) }, icon('list'), 'Revoir la partie ' + (sec + 1) + ' : ' + s.title) : null;
 }
 function qcmBanner(d) {
   const ps = partState(d, 'qbank');
-  if (ps === 'pending') return h('div', { class: 'qb-note' }, h('span', { class: 'spin' }), h('span', null, ONLINE ? 'Claude prépare une banque de questions sur toute la fiche (quelques minutes, même appli fermée). Tu peux déjà t’entraîner.' : 'Claude prépare une banque de questions sur toute la fiche…'));
+  const f = Array.isArray(d.qcmFocus) && d.qcmFocus.length && (d.qcm || []).length ? d.qcmFocus : null;
+  const what = !f ? 'une banque de questions sur toute la fiche' : 'des questions sur ' + (f.length === 1 ? 'la partie ' + (f[0] + 1) : 'les parties ' + f.map(i => i + 1).join(', '));
+  if (ps === 'pending') return h('div', { class: 'qb-note' }, h('span', { class: 'spin' }), h('span', null, ONLINE ? 'Claude prépare ' + what + ' (quelques minutes, même appli fermée). Tu peux déjà t’entraîner.' : 'Claude prépare ' + what + '…'));
   if (ps === 'error' && d.status && d.status.qbankErr) return errBox(d.status.qbankErr, () => runGen(d.id, (d.qcm || []).length ? 'more-qcm' : 'qbank'));
   return null;
 }
@@ -3387,7 +3642,8 @@ function quizView(d, c) {
   if (q.i >= q.items.length) return quizEnd(d, c, wrap);
   const it = q.items[q.i], item = qs[it.i], answered = q.picked != null;
   const n = q.items.length;
-  wrap.append(h('div', { class: 'qprog' }, 'Question ' + (q.i + 1) + ' sur ' + n, h('span', { class: 'bar' }, h('i', { style: 'width:' + (q.i / n * 100) + '%' })), plural(q.score, 'bonne')));
+  wrap.append(h('div', { class: 'qprog' }, 'Question ' + (q.i + 1) + ' sur ' + n, h('span', { class: 'bar' }, h('i', { style: 'width:' + (q.i / n * 100) + '%' })), plural(q.score, 'bonne'),
+    h('button', { class: 'pill-btn sm ghost qstop', title: 'Arrêter ce QCM (pour changer de parties par exemple)', onclick: () => { c.st.quiz = null; renderDocBody(); } }, 'Arrêter')));
   wrap.append(h('div', { class: 'quiz-q' }, item.q));
   const pickIt = k => {
     if (q.picked != null) return;
@@ -3411,26 +3667,46 @@ function quizView(d, c) {
       h('div', { class: 'lab' }, right ? 'Bonne réponse' : 'Ta réponse : ' + posOf(q.picked) + ' · bonne réponse : ' + posOf(item.answer)),
       !right ? h('p', { class: 'rv-ans' }, h('b', null, item.choices[item.answer])) : null,
       item.explanation ? [h('div', { class: 'lab', style: 'margin-top:10px' }, right ? 'Pourquoi' : 'Le raisonnement'), mdEl(item.explanation)] : null,
-      !right ? partLink(d, c, item.sec) : null));
+      !right ? partLink(d, c, secOfItem(d, it)) : null));
     const next = h('button', { class: 'btn', onclick: () => { q.i++; q.picked = null; renderDocBody(); } }, q.i + 1 < n ? 'Question suivante' : 'Voir mon score', icon('next'));
     wrap.append(h('div', { class: 'row end', style: 'margin-top:14px' }, next));
     setTimeout(() => next.focus({ preventScroll: true }), 30);
   }
   return wrap;
 }
+/* Choix des parties : toute la fiche, la partie qu'on lisait, ou plusieurs parties au choix */
+function scopePicker(d, c, scope) {
+  const secs = d.sections || [], map = qSecs(d), per = secs.map((_, i) => map.filter(v => v === i).length);
+  const set = v => { setQScope(d, v); c.st.quiz = null; renderDocBody(); };
+  const toggle = i => { const cur = scope ? [...scope] : []; const k = cur.indexOf(i); if (k >= 0) cur.splice(k, 1); else cur.push(i); set(cur.length && cur.length < secs.length ? cur : null); };
+  const read = c.readSec != null && c.readSec < secs.length ? c.readSec : null;
+  return h('div', { class: 'qscope' },
+    h('div', { class: 'lab' }, 'Sur quelles parties ?'),
+    h('div', { class: 'qs-row' },
+      h('button', { class: 'chip qs' + (!scope ? ' on' : ''), 'aria-pressed': String(!scope), onclick: () => set(null) }, 'Toute la fiche'),
+      read != null ? h('button', { class: 'chip qs read' + (scope && scope.length === 1 && scope[0] === read ? ' on' : ''), title: secs[read].title, onclick: () => set([read]) }, icon('book'), 'Partie que je lisais (' + (read + 1) + ')') : null),
+    h('div', { class: 'qs-row parts', role: 'group', 'aria-label': 'Parties de la fiche' }, secs.map((s, i) => h('button', {
+      class: 'chip qs part' + (scope && scope.includes(i) ? ' on' : ''), 'aria-pressed': String(!!(scope && scope.includes(i))), title: s.title, onclick: () => toggle(i) },
+      h('b', null, String(i + 1)), h('span', { class: 'qs-t' }, s.title), h('small', null, String(per[i]))))));
+}
 function quizHome(d, c, wrap) {
-  const x = qcmCounts(d), secs = d.sections || [], size = settings().qcmSize || 10;
-  const covered = new Set((d.qcm || []).filter(q => q.sec != null).map(q => q.sec)).size;
-  const missedKeys = () => { const st0 = qStats(d.id); return (d.qcm || []).map(q => qKey(q.q)).filter(k => st0[k] && st0[k].r === 0); };
-  wrap.append(h('h3', { class: 'qcm-h' }, 'QCM aléatoire sur toute la fiche'),
-    h('p', { class: 'muted small', style: 'margin:0 0 12px' }, plural(x.total, 'question') + ' dans la banque' + (covered ? ' · ' + covered + (secs.length ? ' parties sur ' + secs.length : ' parties') : '') + '. Chaque tirage est différent : questions piochées dans toutes les parties, réponses mélangées, et le raisonnement quand tu te trompes.'),
+  const secs = d.sections || [], scope = secs.length > 1 ? qScope(d) : null, x = qcmCounts(d, scope), size = settings().qcmSize || 10;
+  const covered = new Set(qSecs(d).filter(v => v >= 0)).size;
+  const ok0 = inScope(d, scope);
+  const missedKeys = () => { const st0 = qStats(d.id); return (d.qcm || []).filter((q, i) => ok0(i)).map(q => qKey(q.q)).filter(k => st0[k] && st0[k].r === 0); };
+  const scopeLabel = !scope ? 'toute la fiche' : scope.length === 1 ? 'la partie ' + (scope[0] + 1) + ' : ' + secs[scope[0]].title : 'les parties ' + scope.map(i => i + 1).join(', ');
+  /* « Plus de questions » : sur les parties choisies seulement */
+  const more = () => { const f = scope || null; if (JSON.stringify(d.qcmFocus || null) !== JSON.stringify(f)) patchDoc(d.id, { qcmFocus: f }); genMore(d.id, 'qcm'); };
+  wrap.append(h('h3', { class: 'qcm-h' }, 'QCM aléatoire sur ' + (scope ? (scope.length === 1 ? 'la partie ' + (scope[0] + 1) : scope.length + ' parties') : 'toute la fiche')),
+    secs.length > 1 ? scopePicker(d, c, scope) : null,
+    h('p', { class: 'muted small', style: 'margin:0 0 12px' }, x.total ? plural(x.total, 'question') + (scope ? ' sur ' + scopeLabel : ' dans la banque' + (covered ? ' · ' + covered + (secs.length ? ' parties sur ' + secs.length : ' parties') : '')) + '. Chaque tirage est différent : questions piochées dans ' + (scope && scope.length === 1 ? 'cette partie' : scope ? 'ces parties' : 'toutes les parties') + ', réponses mélangées, et le raisonnement quand tu te trompes.' : 'Aucune question sur ' + scopeLabel + ' pour l’instant : demande à Claude d’en créer.'),
     h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', null, x.fresh), h('span', null, x.fresh > 1 ? 'jamais vues' : 'jamais vue')), h('div', { class: 'stat' }, h('b', null, x.missed), h('span', null, 'à retravailler')), h('div', { class: 'stat' }, h('b', null, x.ok), h('span', null, x.ok > 1 ? 'réussies' : 'réussie'))),
     h('div', { class: 'fld', style: 'margin:14px 0 10px' }, h('div', { class: 'lab' }, 'Questions par tirage'),
       segCtl([[10, '10'], [20, '20'], ['all', 'Toutes']], size, v => { settings().qcmSize = v; saveState(); renderDocBody(); }, 'Questions par tirage')),
     h('div', { class: 'row' },
-      h('button', { class: 'btn', onclick: () => startQuiz(d, c) }, icon('quiz'), 'Lancer un QCM'),
+      x.total ? h('button', { class: 'btn', onclick: () => startQuiz(d, c) }, icon('quiz'), 'Lancer un QCM') : null,
       x.missed ? h('button', { class: 'btn soft', onclick: () => startQuiz(d, c, missedKeys()) }, icon('refresh'), 'Refaire mes erreurs (' + x.missed + ')') : null,
-      h('button', { class: 'btn ghost', onclick: () => genMore(d.id, 'qcm') }, icon('sparkle'), 'Plus de questions')));
+      h('button', { class: x.total ? 'btn ghost' : 'btn', onclick: more }, icon('sparkle'), scope ? (x.total ? 'Plus de questions sur ' + (scope.length === 1 ? 'cette partie' : 'ces parties') : 'Créer des questions sur ' + (scope.length === 1 ? 'cette partie' : 'ces parties')) : 'Plus de questions')));
   const banner = qcmBanner(d);
   if (banner) wrap.append(h('div', { style: 'margin-top:14px' }, banner));
   else if (!x.rich && secs.length && d.kind !== 'phrases') wrap.append(h('div', { class: 'qb-note', style: 'margin-top:14px' }, icon('sparkle'),
@@ -3453,7 +3729,7 @@ function quizEnd(d, c, wrap) {
       h('p', { class: 'mq' }, item.q),
       h('p', { class: 'ma' }, icon('check'), h('b', null, item.choices[item.answer])),
       item.explanation ? mdEl(item.explanation) : null,
-      partLink(d, c, item.sec))));
+      partLink(d, c, secOfItem(d, it)))));
   }
   return wrap;
 }
@@ -3510,8 +3786,19 @@ function docSources(d) {
     o && o.url ? h('a', { class: 'src-chip', href: o.url, target: '_blank', rel: 'noopener', title: 'Ouvrir la fiche dans Claude' }, icon('link'), h('span', null, 'Fiche dans Claude'), h('small', null, o.title || '')) : null);
 }
 /* Lecteur plein écran : PDF page par page (pdf.js), photo, ou téléchargement */
+let FV = null; // fichier ouvert : { docId, close }
 function openFile(d, f) {
   const kind = fileKind(f);
+  let pdfDoc = null;
+  /* Page la plus visible du PDF, et son texte (pour que Claude sache ce que l'étudiant regarde) */
+  const visPage = () => { const r = pages.getBoundingClientRect(); let best = 0, n = 0; for (const b of pages.querySelectorAll('.fv-page')) { const q = b.getBoundingClientRect(), v = Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top); if (v > best) { best = v; n = +b.dataset.n; } } return n; };
+  const fab = askFab(d.id, () => ({ where: 'pdf', page: visPage() || undefined }), 'in-fv');
+  fab.onclick = async () => {
+    const page = kind === 'pdf' ? visPage() : 0;
+    let pageText = '';
+    if (pdfDoc && page) try { const tc = await (await pdfDoc.getPage(page)).getTextContent(); pageText = tc.items.map(x => x.str + (x.hasEOL ? '\n' : ' ')).join('').replace(/[ \t]+/g, ' ').trim().slice(0, 2000); } catch {}
+    openAsk(d.id, { where: 'pdf', page: page || undefined, pageText });
+  };
   const pages = h('div', { class: 'fv-pages' }, h('div', { class: 'status' }, h('span', { class: 'spin' }), h('div', null, 'Ouverture du fichier…')));
   let url = '', closed = false, obs = null;
   const save = () => { const a = h('a', { href: url, download: f.name }); document.body.append(a); a.click(); a.remove(); };
@@ -3529,10 +3816,11 @@ function openFile(d, f) {
       h('button', { class: 'icon-btn', 'aria-label': 'Fermer', onclick: () => close() }, icon('close')),
       h('div', { class: 'fv-t' }, h('b', null, f.name), h('small', null, [fmtSize(f.size), d.title].filter(Boolean).join(' · '))),
       h('div', { class: 'fv-act' }, dl, tab, rm)),
-    pages);
+    pages, fab);
   OV.append(root);
   const esc = () => close(); pushEsc(esc);
-  function close() { if (closed) return; closed = true; popEsc(esc); if (obs) obs.disconnect(); root.remove(); if (url) setTimeout(() => URL.revokeObjectURL(url), 60000); }
+  const me = FV = { docId: d.id, close: () => close() };
+  function close() { if (closed) return; closed = true; if (FV === me) FV = null; if (ASKP && ASKP.docId === d.id) ASKP.close(); popEsc(esc); if (obs) obs.disconnect(); root.remove(); if (url) setTimeout(() => URL.revokeObjectURL(url), 60000); }
   (async () => {
     try {
       const blob = await ONLINEAPI.getBinary(f.path, f.type);
@@ -3544,6 +3832,7 @@ function openFile(d, f) {
       const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = PDFJS_W;
       const pdf = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
       if (closed) return;
+      pdfDoc = pdf;
       const vp1 = (await pdf.getPage(1)).getViewport({ scale: 1 });
       const boxes = [];
       for (let i = 1; i <= pdf.numPages; i++) boxes.push(h('div', { class: 'fv-page', 'data-n': String(i), style: `aspect-ratio:${vp1.width}/${vp1.height}` }, h('span', { class: 'fv-num' }, i + ' / ' + pdf.numPages)));
@@ -3643,7 +3932,7 @@ function openReader(docId, startChapter = 0) {
   const page = h('div', { class: 'rd-page' });
   const nav = h('div', { class: 'rd-nav' });
   scroller.append(page);
-  root.append(prog, bar, scroller, nav);
+  root.append(prog, bar, scroller, nav, askFab(docId, () => ({ where: 'fiche', sec: cur }), 'in-reader'));
   const canFs = !!(document.fullscreenEnabled && root.requestFullscreen);
   const finder = makeFinder({ region: () => page, scroller, cls: 'row', placeholder: 'Chercher dans la fiche…', top: () => 0, bottom: () => nav.offsetHeight + 28, mount: el => root.insertBefore(el, scroller) });
   const sectionsEls = () => $$('.rd-sec', page);
@@ -3682,14 +3971,14 @@ function openReader(docId, startChapter = 0) {
     prog.firstChild.style.transform = `scaleX(${max > 0 ? scroller.scrollTop / max : 1})`;
     const secs = sectionsEls(); let i = 0;
     for (let k = 0; k < secs.length; k++) if (secs[k].offsetTop - 120 <= scroller.scrollTop) i = k;
-    if (i !== cur) { cur = i; drawBar(); }
+    if (i !== cur) { cur = i; drawBar(); if (D.cur && D.cur.id === docId) D.cur.readSec = i; }
   };
   async function toggleFs() {
     try { if (document.fullscreenElement) await document.exitFullscreen(); else await root.requestFullscreen({ navigationUI: 'hide' }); } catch {}
   }
   const onFs = () => drawBar();
   const keys = e => {
-    if (isTyping() || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isTyping() || e.ctrlKey || e.metaKey || e.altKey || MMV || (ASKP && ASKP.root.contains(document.activeElement))) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
     else if (readKeys(e, scroller)) e.preventDefault(); // ↑ ↓ petit à petit, Espace d'un écran, Début / Fin
@@ -3698,7 +3987,7 @@ function openReader(docId, startChapter = 0) {
     else if (e.key === 'f' && canFs) toggleFs();
   };
   const onDocs = k => { if (k.has('docs') || k.has('*')) { const top = scroller.scrollTop; drawPage(); drawBar(); scroller.scrollTop = top; finder.refresh(); } };
-  const me = READER = { find: () => finder.open() };
+  const me = READER = { docId, find: () => finder.open(), go: i => go(i), close: () => close() };
   function close() {
     finder.close(); if (READER === me) READER = null;
     popEsc(close); removeEventListener('keydown', keys); document.removeEventListener('fullscreenchange', onFs); listeners.delete(onDocs);
@@ -3713,6 +4002,516 @@ function openReader(docId, startChapter = 0) {
   if (canFs && matchMedia('(pointer:coarse)').matches) root.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
   scroller.focus({ preventScroll: true });
   requestAnimationFrame(() => { root.classList.add('open'); if (cur) setTimeout(() => go(cur), 60); });
+}
+
+/* ===== carte.js ===== */
+/* ---------- Carte mentale : aperçu dans le document et plein écran ----------
+   Disposition des deux côtés de la notion centrale (sens des aiguilles d'une montre), une couleur par branche,
+   libellés sur plusieurs lignes, notes (définition, formule, piège), branches repliables, zoom et déplacement. */
+const MM_HUES = [12, 205, 145, 275, 38, 330, 182, 95, 240, 0, 165, 300];
+const MM_FONT = [['700', 21, 'Fraunces, Georgia, serif', 26, 'var(--f-retro)'], ['600', 15.5, 'Jost, system-ui, sans-serif', 20, 'var(--f-ui)'], ['500', 14, 'Jost, system-ui, sans-serif', 18.5, 'var(--f-ui)'], ['400', 13.2, 'Jost, system-ui, sans-serif', 17.5, 'var(--f-ui)']];
+const MM_NOTE = ['italic 400', 12.2, 'Jost, system-ui, sans-serif', 16];
+const MM_MAXW = [240, 200, 190, 180], MM_PAD = [[22, 15], [15, 9], [12, 7], [10, 6]];
+const MM_GX = [58, 42, 32, 28], MM_GY = [0, 26, 12, 7], MM_LINK = [5, 3, 2, 1.5];
+const mmColor = (b, fill) => { if (b < 0) return 'var(--accent)'; const hue = MM_HUES[b % MM_HUES.length]; return DARK ? (fill ? `hsl(${hue} 30% 23%)` : `hsl(${hue} 62% 68%)`) : (fill ? `hsl(${hue} 78% 93%)` : `hsl(${hue} 56% 41%)`); };
+let MM_CV = null;
+function mmMeasure(font) { MM_CV = MM_CV || document.createElement('canvas').getContext('2d'); MM_CV.font = font; return t => MM_CV.measureText(t).width; }
+function mmWrap(text, font, maxW, maxLines) {
+  const w = mmMeasure(font), words = String(text || '').split(/\s+/).filter(Boolean), lines = [];
+  let cur = '';
+  for (const x of words) { const t = cur ? cur + ' ' + x : x; if (!cur || w(t) <= maxW) cur = t; else { lines.push(cur); cur = x; } }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] += '…'; }
+  return lines.map(l => { if (w(l) <= maxW) return l; let s = l; while (s.length > 2 && w(s + '…') > maxW) s = s.slice(0, -1); return s.replace(/…$/, '') + '…'; });
+}
+/* Arbre : { id, label, note, sec, depth, branch (couleur), kids, parent } */
+function mmTree(root) {
+  let n = 0;
+  const build = (m, depth, branch, parent) => {
+    const node = { id: n++, label: asStr(m && m.label, 80) || '…', note: asStr(m && m.note, 220), sec: m && Number.isInteger(m.sec) ? m.sec : null, depth, branch, parent, kids: [] };
+    node.kids = ((m && m.children) || []).slice(0, 12).map((k, i) => build(k, depth + 1, depth === 0 ? i : branch, node));
+    return node;
+  };
+  return build(root, 0, -1, null);
+}
+const mmAll = t => { const out = []; (function w(n) { out.push(n); n.kids.forEach(w); })(t); return out; };
+/* Mise en page : tailles, côtés, positions (centres) ; renvoie les nœuds visibles et la taille totale */
+function mmLayout(tree, { notes = false, collapsed = new Set(), oneSide = false } = {}) {
+  const vis = n => collapsed.has(n.id) ? [] : n.kids;
+  (function size(n) {
+    const L = Math.min(n.depth, 3), [fw, fs, ff, lh] = MM_FONT[L], [px, py] = MM_PAD[L], font = `${fw} ${fs}px ${ff}`;
+    n.lines = mmWrap(n.label, font, MM_MAXW[L], 3);
+    n.showNote = !!(notes && n.note && n.depth > 0);
+    const nf = `${MM_NOTE[0]} ${MM_NOTE[1]}px ${MM_NOTE[2]}`;
+    n.nlines = n.showNote ? mmWrap(n.note, nf, Math.max(MM_MAXW[L], 210), 5) : [];
+    let w = Math.max(...n.lines.map(mmMeasure(font)));
+    if (n.nlines.length) w = Math.max(w, ...n.nlines.map(mmMeasure(nf)));
+    n.w = Math.ceil(w + px * 2 + (n.note && !n.showNote && n.depth > 0 ? 12 : 0));
+    n.h = Math.ceil(n.lines.length * lh + (n.nlines.length ? 7 + n.nlines.length * MM_NOTE[3] : 0) + py * 2);
+    n.kids.forEach(size);
+  })(tree);
+  const shiftY = (n, dy) => { n.y += dy; vis(n).forEach(k => shiftY(k, dy)); };
+  const place = (n, top) => {
+    const ks = vis(n);
+    if (!ks.length) { n.y = top + n.h / 2; return n.h; }
+    let y = top;
+    ks.forEach((k, i) => { y += place(k, y) + (i < ks.length - 1 ? MM_GY[Math.min(k.depth, 3)] : 0); });
+    let span = y - top;
+    if (span < n.h) { ks.forEach(k => shiftY(k, (n.h - span) / 2)); span = n.h; }
+    n.y = (ks[0].y + ks[ks.length - 1].y) / 2;
+    return span;
+  };
+  const placeX = (n, side) => vis(n).forEach(k => {
+    const g = MM_GX[Math.min(n.depth, 3)];
+    k.side = side; k.x = side > 0 ? n.x + n.w / 2 + g + k.w / 2 : n.x - n.w / 2 - g - k.w / 2;
+    placeX(k, side);
+  });
+  /* Branches réparties à droite puis à gauche, pour équilibrer les hauteurs */
+  const ks = vis(tree), spans = ks.map(k => place(k, 0)), total = spans.reduce((a, b) => a + b, 0);
+  let cut = ks.length, acc = 0;
+  if (ks.length > 1 && !oneSide) { cut = 0; while (cut < ks.length - 1 && acc + spans[cut] / 2 < total / 2) acc += spans[cut++]; cut = Math.max(1, cut); }
+  const right = ks.slice(0, cut), left = ks.slice(cut).reverse();
+  tree.x = 0; tree.y = 0; tree.side = 0;
+  for (const [list, side] of [[right, 1], [left, -1]]) {
+    const H = list.reduce((a, k) => a + spans[ks.indexOf(k)], 0) + Math.max(0, list.length - 1) * MM_GY[1];
+    let y = -H / 2;
+    for (const k of list) {
+      y += place(k, y) + MM_GY[1];
+      k.side = side; k.x = side * (tree.w / 2 + MM_GX[0] + k.w / 2);
+      placeX(k, side);
+    }
+  }
+  const nodes = []; (function w(n) { nodes.push(n); vis(n).forEach(w); })(tree);
+  const pad = 30, x0 = Math.min(...nodes.map(n => n.x - n.w / 2 - (n.kids.length && n.side < 0 ? 20 : 0))) - pad, y0 = Math.min(...nodes.map(n => n.y - n.h / 2)) - pad;
+  const x1 = Math.max(...nodes.map(n => n.x + n.w / 2 + (n.kids.length && n.side > 0 ? 20 : 0))) + pad, y1 = Math.max(...nodes.map(n => n.y + n.h / 2)) + pad;
+  nodes.forEach(n => { n.x -= x0; n.y -= y0; });
+  return { tree, nodes, W: Math.ceil(x1 - x0), H: Math.ceil(y1 - y0), vis };
+}
+/* Dessin SVG. o.sel : nœud choisi (son chemin vers le centre est mis en avant) ; o.preview : aperçu sans commandes */
+function mmSvg(L, o = {}) {
+  const sel = o.sel != null ? L.nodes.find(n => n.id === o.sel) : null, hot = new Set();
+  for (let n = sel; n; n = n.parent) hot.add(n.id);
+  let links = '', boxes = '';
+  for (const n of L.nodes) {
+    for (const k of L.vis(n)) {
+      const x1 = n.side === 0 ? n.x + (k.side > 0 ? n.w / 2 - 8 : -n.w / 2 + 8) : n.x + n.side * n.w / 2, x2 = k.x - k.side * k.w / 2, m = (x1 + x2) / 2;
+      const dim = sel && !(hot.has(k.id)) ? ' dim' : '';
+      links += `<path class="mm-l${dim}" d="M${x1.toFixed(1)} ${n.y.toFixed(1)}C${m.toFixed(1)} ${n.y.toFixed(1)} ${m.toFixed(1)} ${k.y.toFixed(1)} ${x2.toFixed(1)} ${k.y.toFixed(1)}" style="stroke:${mmColor(k.branch)};stroke-width:${MM_LINK[Math.min(n.depth, 3)]}"/>`;
+    }
+    const D = Math.min(n.depth, 3), [fw, fs, , lh, fv] = MM_FONT[D], [, py] = MM_PAD[D], x = n.x - n.w / 2, y = n.y - n.h / 2, col = mmColor(n.branch);
+    const rx = [20, 14, 11, 9][D];
+    const fill = D === 0 ? 'var(--accent)' : D === 1 ? mmColor(n.branch, true) : 'var(--card)';
+    const stroke = D === 0 ? 'none' : col, sw = D === 1 ? 2 : D === 2 ? 1.5 : 1;
+    const cls = 'mm-n d' + D + (sel && sel.id === n.id ? ' sel' : '') + (sel && !hot.has(n.id) && !(sel && n.parent && n.parent.id === sel.id) ? ' dim' : '');
+    let g = `<g class="${cls}" data-id="${n.id}"${o.preview ? '' : ` tabindex="0" role="button" aria-label="${esc(n.label + (n.note ? ' : ' + n.note : ''))}"`}>`;
+    g += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${n.w}" height="${n.h}" rx="${rx}" style="fill:${fill};stroke:${stroke};stroke-width:${sw}${D === 3 ? ';stroke-opacity:.5' : ''}"/>`;
+    const tc = D === 0 ? 'var(--on)' : 'var(--text)', noteW = n.note && !n.showNote && D > 0 ? 12 : 0;
+    n.lines.forEach((l, i) => { g += `<text x="${(n.x - noteW / 2).toFixed(1)}" y="${(y + py + lh * (i + 0.74)).toFixed(1)}" text-anchor="middle" style="font:${fw} ${fs}px ${fv};fill:${tc}">${esc(l)}</text>`; });
+    if (n.nlines.length) {
+      const ny = y + py + n.lines.length * lh + 7;
+      g += `<line x1="${(x + 10).toFixed(1)}" x2="${(x + n.w - 10).toFixed(1)}" y1="${(ny - 3).toFixed(1)}" y2="${(ny - 3).toFixed(1)}" style="stroke:${col};stroke-opacity:.35"/>`;
+      n.nlines.forEach((l, i) => { g += `<text x="${n.x.toFixed(1)}" y="${(ny + MM_NOTE[3] * (i + 0.78)).toFixed(1)}" text-anchor="middle" style="font:${MM_NOTE[0]} ${MM_NOTE[1]}px var(--f-ui);fill:var(--text2)">${esc(l)}</text>`; });
+    }
+    if (noteW) g += `<circle cx="${(x + n.w - 11).toFixed(1)}" cy="${(y + n.h / 2).toFixed(1)}" r="3.4" style="fill:${col}"/>`;
+    g += '</g>';
+    if (!o.preview && n.kids.length && n.depth > 0) {
+      const closed = !L.vis(n).length, cx = n.x + n.side * (n.w / 2 + 11);
+      boxes += `<g class="mm-tog" data-tog="${n.id}" role="button" tabindex="0" aria-label="${closed ? 'Déplier' : 'Replier'} « ${esc(n.label)} »"><circle cx="${cx.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${closed ? 10 : 7.5}" style="fill:var(--card);stroke:${col};stroke-width:1.5"/>` +
+        `<text x="${cx.toFixed(1)}" y="${(n.y + (closed ? 4 : 4.2)).toFixed(1)}" text-anchor="middle" style="font:600 ${closed ? 11 : 12}px var(--f-ui);fill:${col}">${closed ? mmAll(n).length - 1 : '−'}</text></g>`;
+    }
+    boxes = g + boxes; // les boutons replier / déplier restent au-dessus des cases
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="mm-svg" width="${L.W}" height="${L.H}" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="Carte mentale : ${esc(L.tree.label)}"><g class="mm-links" fill="none" stroke-linecap="round">${links}</g>${boxes}</svg>`;
+}
+
+/* Onglet « Carte mentale » du document : aperçu entier, plein écran, carte retravaillée par Claude */
+function mindmapView(d, c) {
+  const ps = partState(d, 'mindmap'), secs = d.sections || [];
+  const redo = () => runGen(d.id, secs.length ? 'mindmap' : 'sheet');
+  const tree = mmTree(d.mindmap), L = mmLayout(tree), open = () => openMindmap(d.id);
+  const prev = h('div', { class: 'mm-prev', role: 'button', tabindex: '0', 'aria-label': 'Ouvrir la carte mentale en plein écran', onclick: open, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } } },
+    h('div', { class: 'mm-prev-in', html: mmSvg(L, { preview: true }) }), h('span', { class: 'mm-hint' }, icon('expand'), 'Plein écran'));
+  return h('div', null,
+    h('div', { class: 'sheet-tools' },
+      secs.length && ps !== 'pending' ? h('button', { class: 'pill-btn', onclick: redo }, icon('sparkle'), d.mindmapV === 2 ? 'Refaire avec Claude' : 'Retravailler avec Claude') : null,
+      h('button', { class: 'pill-btn', onclick: open }, icon('expand'), 'Plein écran')),
+    ps === 'pending' ? h('div', { class: 'qb-note', style: 'margin-bottom:12px' }, h('span', { class: 'spin' }), h('span', null, 'Claude retravaille la carte mentale' + (ONLINE ? ' sur le serveur (1 à 3 min, même appli fermée)…' : '…'))) :
+      ps === 'error' && d.status && d.status.mindmapErr ? h('div', { style: 'margin-bottom:12px' }, errBox(d.status.mindmapErr, redo)) :
+      d.mindmapV !== 2 && secs.length ? h('div', { class: 'qb-note', style: 'margin-bottom:12px' }, icon('sparkle'), h('span', null, 'Carte simple. Claude peut la retravailler : plus de branches et de niveaux, une explication sur les notions clés et le lien vers chaque partie de la fiche.'), h('button', { class: 'btn sm', onclick: redo }, 'Retravailler')) : null,
+    prev);
+}
+
+/* Plein écran : déplacer (glisser, flèches), zoomer (pincer, molette, + / -), toucher une notion pour sa note et sa partie */
+let MMV = null;
+function openMindmap(docId) {
+  const d0 = S.docs.get(docId); if (!d0 || !d0.mindmap) return;
+  if (MMV) MMV.close();
+  const root = h('div', { class: 'mmv', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Carte mentale : ' + d0.title });
+  paintPal(root, d0.paletteId);
+  const stage = h('div', { class: 'mmv-stage', tabindex: '-1' }), layer = h('div', { class: 'mmv-layer' });
+  stage.append(layer);
+  const card = h('div', { class: 'mmv-card' }), zoomLab = h('span', { class: 'mmv-zoom', 'aria-live': 'polite' });
+  const sub = h('small'), notesBtn = h('button', { class: 'mmv-btn txt', 'aria-pressed': 'false', title: 'Afficher les notes sous les notions (N)', onclick: () => setNotes(!notes) }, 'Notes');
+  const foldBtn = h('button', { class: 'mmv-btn txt', title: 'Tout replier ou tout déplier', onclick: () => foldAll() });
+  const redoBtn = h('button', { class: 'mmv-btn', 'aria-label': 'Retravailler la carte avec Claude', title: 'Retravailler la carte avec Claude', onclick: () => { const d = S.docs.get(docId); if (d) runGen(docId, (d.sections || []).length ? 'mindmap' : 'sheet'); drawBar(); toast('Claude retravaille la carte mentale…'); } }, icon('sparkle'));
+  root.append(
+    h('div', { class: 'mmv-bar' },
+      h('button', { class: 'mmv-btn', 'aria-label': 'Fermer la carte', title: 'Fermer (Échap)', onclick: () => close() }, icon('shrink')),
+      h('div', { class: 'mmv-t' }, h('b', null, d0.title), sub),
+      h('div', { class: 'mmv-tools' },
+        h('button', { class: 'mmv-btn', 'aria-label': 'Dézoomer', title: 'Dézoomer (-)', onclick: () => zoomBy(1 / 1.25) }, icon('minus')), zoomLab,
+        h('button', { class: 'mmv-btn', 'aria-label': 'Zoomer', title: 'Zoomer (+)', onclick: () => zoomBy(1.25) }, icon('plus')),
+        h('button', { class: 'mmv-btn', 'aria-label': 'Voir toute la carte', title: 'Voir toute la carte (0)', onclick: () => fit(true) }, icon('target')),
+        notesBtn, foldBtn, redoBtn)),
+    stage, card);
+  let tree, L, notes = !!store('mmNotes'), collapsed = new Set(), sel = null, tx = 0, ty = 0, k = 1, minK = 0.15, mapRef = null;
+  const apply = () => { layer.style.transform = `translate(${tx}px,${ty}px) scale(${k})`; zoomLab.textContent = Math.round(k * 100) + ' %'; };
+  const nodeById = id => L && L.nodes.find(n => n.id === id);
+  function build() {
+    const d = S.docs.get(docId) || d0; mapRef = d.mindmap; tree = mmTree(d.mindmap); collapsed = new Set(); sel = null;
+    const n = mmAll(tree).length;
+    sub.textContent = 'Carte mentale · ' + plural(n - 1, 'notion');
+    /* Petit écran : d'abord les grandes branches (on déplie en touchant les pastilles) ; écran moyen : sans le dernier niveau */
+    const narrow = stage.clientWidth < 560, mid = stage.clientWidth < 900;
+    if (n > 30 && (narrow || mid)) mmAll(tree).forEach(x => { if (x.kids.length && (x.depth === 2 || (narrow && x.depth === 1))) collapsed.add(x.id); });
+  }
+  /* keep : nœud qui doit rester au même endroit à l'écran (replier, déplier, notes) */
+  function render(keep) {
+    const before = keep != null && nodeById(keep) ? { x: nodeById(keep).x, y: nodeById(keep).y } : null;
+    /* Écran en hauteur (téléphone) : toutes les branches du même côté, comme un plan, plus lisible */
+    const oneSide = stage.clientWidth < 700 && stage.clientWidth < stage.clientHeight * 0.85;
+    L = mmLayout(tree, { notes, collapsed, oneSide });
+    layer.innerHTML = mmSvg(L, { sel });
+    layer.style.width = L.W + 'px'; layer.style.height = L.H + 'px';
+    const after = before && nodeById(keep);
+    if (after) { tx += (before.x - after.x) * k; ty += (before.y - after.y) * k; }
+    apply(); drawCard(); drawBar();
+  }
+  function drawBar() {
+    const d = S.docs.get(docId) || d0, ps = partState(d, 'mindmap');
+    notesBtn.setAttribute('aria-pressed', String(notes)); notesBtn.classList.toggle('on', notes);
+    foldBtn.textContent = collapsed.size ? 'Tout déplier' : 'Replier';
+    redoBtn.disabled = ps === 'pending'; redoBtn.classList.toggle('busy', ps === 'pending');
+    redoBtn.hidden = !(d.sections || []).length;
+  }
+  function fit(anim) {
+    const W = stage.clientWidth, H = stage.clientHeight; if (!L || !W) return;
+    const fk = Math.min((W - 40) / L.W, (H - 40) / L.H);
+    minK = Math.min(0.2, fk * 0.8);
+    k = clamp(fk, minK, 1.25); tx = (W - L.W * k) / 2; ty = (H - L.H * k) / 2;
+    if (anim && !reduced()) { layer.classList.add('anim'); setTimeout(() => layer.classList.remove('anim'), 320); }
+    apply();
+  }
+  function zoomAt(px, py, nk) { nk = clamp(nk, minK, 3); const lx = (px - tx) / k, ly = (py - ty) / k; k = nk; tx = px - lx * k; ty = py - ly * k; apply(); }
+  const zoomBy = f => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, k * f);
+  function setNotes(v) { notes = v; store('mmNotes', v); render(sel != null ? sel : 0); }
+  function foldAll() {
+    if (collapsed.size) collapsed = new Set(); else mmAll(tree).forEach(x => { if (x.depth === 1 && x.kids.length) collapsed.add(x.id); });
+    render(0); fit(true);
+  }
+  function toggle(id) { const n = nodeById(id); if (!n) return; if (collapsed.has(id)) collapsed.delete(id); else collapsed.add(id); render(id); }
+  /* Détail de la notion choisie : note, partie de la fiche, question à Claude */
+  function drawCard() {
+    const n = sel != null && nodeById(sel), d = S.docs.get(docId) || d0;
+    card.classList.toggle('open', !!n);
+    if (!n) { card.replaceChildren(); return; }
+    const s = n.sec != null && (d.sections || [])[n.sec];
+    const path = []; for (let p = n.parent; p && p.depth > 0; p = p.parent) path.unshift(p.label);
+    card.replaceChildren(...[
+      h('button', { class: 'mmv-x icon-btn', 'aria-label': 'Fermer le détail', onclick: () => select(null) }, icon('close')),
+      path.length ? h('div', { class: 'mmv-path', style: 'color:' + mmColor(n.branch) }, path.join(' › ')) : null,
+      h('h3', null, n.label),
+      n.note ? h('p', null, n.note) : null,
+      n.kids.length ? h('p', { class: 'muted small' }, plural(n.kids.length, 'sous-notion') + ' : ' + n.kids.map(x => x.label).join(' · ')) : null,
+      h('div', { class: 'row' },
+        s ? h('button', { class: 'btn soft sm', onclick: () => { close(); showPart(docId, n.sec); } }, icon('list'), 'Partie ' + (n.sec + 1) + ' : ' + s.title) : null,
+        h('button', { class: 'btn soft sm', onclick: () => openAsk(docId, { where: 'carte', sec: n.sec != null ? n.sec : undefined, prefill: 'Explique-moi « ' + n.label + ' »' + (path.length ? ' (dans « ' + path[path.length - 1] + ' »)' : '') + '.' }) }, icon('ask'), 'Demander à Claude'))].filter(Boolean));
+  }
+  function select(id) { sel = id; render(); }
+  /* Glisser pour déplacer, pincer pour zoomer, toucher une notion pour la choisir */
+  const ptrs = new Map(); let pan = null, pinch = null, moved = false, downEl = null;
+  stage.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    if (ptrs.size === 0) downEl = e.target;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { stage.setPointerCapture(e.pointerId); } catch {}
+    const r = stage.getBoundingClientRect();
+    if (ptrs.size === 1) { pan = { x: e.clientX, y: e.clientY, tx, ty }; moved = false; }
+    else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, k, lx: ((a.x + b.x) / 2 - r.left - tx) / k, ly: ((a.y + b.y) / 2 - r.top - ty) / k }; pan = null; moved = true; }
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) {
+      const [a, b] = [...ptrs.values()], r = stage.getBoundingClientRect();
+      k = clamp(pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, minK, 3);
+      tx = (a.x + b.x) / 2 - r.left - pinch.lx * k; ty = (a.y + b.y) / 2 - r.top - pinch.ly * k; apply();
+    } else if (pan) {
+      const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+      if (!moved && Math.abs(dx) + Math.abs(dy) > 5) { moved = true; stage.classList.add('grab'); }
+      if (moved) { tx = pan.tx + dx; ty = pan.ty + dy; apply(); }
+    }
+  });
+  const up = e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch = null;
+    if (ptrs.size === 1) { const p = [...ptrs.values()][0]; pan = { x: p.x, y: p.y, tx, ty }; return; }
+    stage.classList.remove('grab'); pan = null;
+    if (e.type === 'pointerup' && !moved && downEl) tap(downEl);
+    downEl = null;
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  function tap(el) {
+    const t = el.closest && el.closest('[data-tog]'); if (t) { toggle(+t.dataset.tog); return; }
+    const g = el.closest && el.closest('[data-id]');
+    select(g ? (sel === +g.dataset.id ? null : +g.dataset.id) : null);
+  }
+  /* Molette de souris : zoom ; pavé tactile : déplacement (pincer sur le pavé : zoom) */
+  stage.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = stage.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    const mouse = e.deltaMode === 1 || (Math.abs(e.deltaY) >= 40 && e.deltaX === 0 && Number.isInteger(e.deltaY));
+    if (e.ctrlKey || e.metaKey) zoomAt(px, py, k * Math.exp(-e.deltaY * 0.012));
+    else if (mouse) zoomAt(px, py, k * (e.deltaY < 0 ? 1.18 : 1 / 1.18));
+    else { tx -= e.deltaX; ty -= e.deltaY; apply(); }
+  }, { passive: false });
+  stage.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && (e.target.closest('[data-id]') || e.target.closest('[data-tog]'))) { e.preventDefault(); tap(e.target); } });
+  const keys = e => {
+    if (isTyping() || e.ctrlKey || e.metaKey || e.altKey || MMV !== me || (ASKP && ASKP.root.contains(document.activeElement))) return;
+    const step = e.shiftKey ? 200 : 70;
+    if (e.key === 'ArrowLeft') { tx += step; apply(); } else if (e.key === 'ArrowRight') { tx -= step; apply(); }
+    else if (e.key === 'ArrowUp') { ty += step; apply(); } else if (e.key === 'ArrowDown') { ty -= step; apply(); }
+    else if (e.key === '+' || e.key === '=') zoomBy(1.25); else if (e.key === '-') zoomBy(1 / 1.25);
+    else if (e.key === '0') fit(true); else if (e.key === 'n' || e.key === 'N') setNotes(!notes);
+    else return;
+    e.preventDefault();
+  };
+  const onDocs = kk => {
+    if (!(kk.has('docs') || kk.has('*'))) return;
+    const d = S.docs.get(docId); if (!d) { close(); return; }
+    if (d.mindmap && d.mindmap !== mapRef && JSON.stringify(d.mindmap) !== JSON.stringify(mapRef)) { build(); render(); fit(true); toast('Carte mentale mise à jour'); }
+    else drawBar();
+  };
+  let rsz = 0; const onResize = () => { clearTimeout(rsz); rsz = setTimeout(() => { if (MMV === me) { render(); fit(false); } }, 120); };
+  const me = MMV = { docId, close, root };
+  function close() {
+    if (MMV !== me) return;
+    MMV = null; popEsc(close); removeEventListener('keydown', keys); removeEventListener('resize', onResize); listeners.delete(onDocs);
+    root.classList.remove('open'); setTimeout(() => root.remove(), 300);
+    if (D.cur && D.cur.id === docId) D.cur.scroll.focus({ preventScroll: true });
+  }
+  root.append(askFab(docId, () => { const n = sel != null && nodeById(sel); return { where: 'carte', sec: n && n.sec != null ? n.sec : undefined }; }));
+  OV.append(root);
+  build(); render(); fit(false);
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (MMV === me) { render(); fit(false); } });
+  addEventListener('keydown', keys); addEventListener('resize', onResize); onData(onDocs); pushEsc(close);
+  stage.focus({ preventScroll: true });
+  requestAnimationFrame(() => root.classList.add('open'));
+}
+
+/* ===== ask.js ===== */
+/* ---------- Questions à Claude sur une fiche ----------
+   Bouton « Question » toujours visible (document, lecture plein écran, carte mentale, PDF) et panneau de discussion.
+   Les questions sont rangées dans le document (d.chat = { id: { q, at, ctx, quote, a, src, parts } }) : elles suivent
+   sur tous les appareils, et le robot (ou Claude en local) répond à celles qui n'ont pas encore de réponse. */
+let ASKP = null; // panneau ouvert : { docId, root, close, draw }
+const ASK_KEEP = 40;
+const askSeenKey = id => 'askSeen:' + id;
+const chatList = d => Object.entries((d && d.chat) || {}).filter(([, x]) => x && x.q).map(([id, x]) => Object.assign({ id }, x)).sort((a, b) => (a.at || 0) - (b.at || 0));
+function askState(d) {
+  const list = chatList(d), seen = +store(askSeenKey(d.id)) || 0, st = (d.status && d.status.chat) || '';
+  const waiting = list.filter(x => !x.a);
+  /* « En cours » trop ancien (demande perdue) : on propose de réessayer plutôt que d'attendre sans fin */
+  const live = ONLINE ? Date.now() - ((d.status && d.status.chatAt) || 0) < 12 * 60e3 : !!ASK_RUN[d.id];
+  return { list, waiting: waiting.length, busy: !!(waiting.length && st === 'pending' && live), err: !!(waiting.length && st === 'error'), unread: list.filter(x => x.a && (x.aAt || 0) > seen).length };
+}
+/* Bouton flottant, mis à jour tout seul quand une réponse arrive */
+const ASK_FABS = new Set();
+function askFab(docId, ctxFn, cls = '') {
+  const b = h('button', { class: 'ask-fab ' + cls, 'aria-haspopup': 'dialog', title: 'Poser une question à Claude sur cette fiche', onclick: () => openAsk(docId, ctxFn ? ctxFn() : {}) });
+  b._doc = docId; ASK_FABS.add(b); drawFab(b);
+  return b;
+}
+function drawFab(b) {
+  const d = S.docs.get(b._doc); if (!d) return;
+  const x = askState(d);
+  b.classList.toggle('busy', !!x.busy); b.classList.toggle('dot', !!x.unread && !x.busy); b.classList.toggle('err', !!x.err && !x.busy);
+  b.setAttribute('aria-label', 'Poser une question à Claude' + (x.busy ? ' (Claude répond…)' : x.unread ? ' (' + plural(x.unread, 'nouvelle réponse', 'nouvelles réponses') + ')' : ''));
+  b.replaceChildren(x.busy ? h('span', { class: 'spin' }) : icon('ask'), h('span', { class: 'lbl' }, x.busy ? 'Claude répond…' : 'Question'), x.unread && !x.busy ? h('i', { class: 'n' }, String(x.unread)) : '');
+}
+onData(k => {
+  if (!(k.has('docs') || k.has('*'))) return;
+  for (const b of ASK_FABS) { if (!b.isConnected) { ASK_FABS.delete(b); continue; } drawFab(b); }
+  if (ASKP) ASKP.draw();
+});
+/* Texte sélectionné dans la fiche (pour « explique-moi ce passage ») */
+function selectedQuote() {
+  const s = getSelection && getSelection(); if (!s || s.isCollapsed) return '';
+  const t = String(s).replace(/\s+/g, ' ').trim();
+  const n = s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement);
+  if (!t || t.length < 3 || !n || n.closest('.ask, input, textarea')) return '';
+  return t.slice(0, 600);
+}
+function ctxLabel(d, ctx) {
+  const s = ctx && ctx.sec != null && (d.sections || [])[ctx.sec];
+  const bits = [];
+  if (ctx && ctx.where === 'pdf') bits.push('PDF' + (ctx.page ? ' · page ' + ctx.page : ''));
+  else if (ctx && ctx.where === 'carte') bits.push('Carte mentale');
+  else if (ctx && ctx.where === 'qcm') bits.push('QCM');
+  if (s) bits.push('Partie ' + (ctx.sec + 1) + ' : ' + s.title);
+  return bits.join(' · ');
+}
+/* Aller à une partie de la fiche depuis une réponse */
+function showPart(docId, sec) {
+  if (MMV && MMV.docId === docId) MMV.close();
+  if (FV && FV.docId === docId) FV.close();
+  if (READER && READER.docId === docId) { READER.go(sec); return; }
+  if (READER) READER.close();
+  if (D.cur && D.cur.id === docId) { goToPart(D.cur, sec); return; }
+  openDoc(docId, null, { tab: 'sheet' });
+  const c = D.cur; if (!c) return;
+  Promise.race([c.opened || sleep(60), sleep(1500)]).then(() => { if (D.cur === c) jumpChapter(c, sec); });
+}
+function sendAsk(docId, q, ctx) {
+  const d = S.docs.get(docId); if (!d || !q.trim()) return;
+  const qid = uid('q'), entry = { q: q.trim().slice(0, 2000), at: Date.now() };
+  const c = {};
+  if (ctx.where) c.where = ctx.where;
+  if (Number.isInteger(ctx.sec)) c.sec = ctx.sec;
+  if (ctx.page) c.page = ctx.page;
+  if (Object.keys(c).length) entry.ctx = c;
+  if (ctx.quote) entry.quote = ctx.quote.slice(0, 600);
+  if (ctx.pageText) entry.pageText = ctx.pageText.slice(0, 2000);
+  /* On garde les 40 derniers échanges */
+  const old = chatList(d), drop = old.length >= ASK_KEEP ? old.slice(0, old.length - ASK_KEEP + 1) : [];
+  patchDoc(docId, { chat: Object.assign(Object.fromEntries(drop.map(x => [x.id, null])), { [qid]: entry }) });
+  askRun(docId);
+}
+/* En local, une seule demande à la fois : les questions posées entre-temps partent juste après */
+const ASK_RUN = {};
+async function askRun(docId) {
+  if (ONLINE) { runJob(docId, 'ask'); return; }
+  if (ASK_RUN[docId]) { ASK_RUN[docId] = 2; return; }
+  ASK_RUN[docId] = 1;
+  try { let n = 0; do { ASK_RUN[docId] = 1; await runJob(docId, 'ask'); } while (ASK_RUN[docId] === 2 && ++n < 5); }
+  finally { delete ASK_RUN[docId]; }
+}
+function askToCard(d, x) {
+  const plain = String(x.a).replace(/==|\*\*|^>\s?/gm, '').replace(/^- /gm, '• ').trim();
+  const back = plain.length > 600 ? plain.split(/\n\s*\n/)[0].slice(0, 600) : plain;
+  addCards(d.id, [{ front: x.q, back }]).then(() => toast('Carte ajoutée au document'));
+}
+const ASK_SUGG = [
+  ['Explique plus simplement', 'Explique-moi plus simplement {p}, avec un exemple concret.'],
+  ['Un exemple chiffré', 'Donne-moi un exemple chiffré sur {p}, corrigé étape par étape.'],
+  ['Pièges d’examen', 'Quels sont les pièges classiques à l’examen sur {p} ?'],
+  ['Aller plus loin', 'Qu’est-ce qui n’est pas dans ma fiche mais qu’il faut savoir sur {p} ?']];
+
+function openAsk(docId, ctx = {}) {
+  const d0 = S.docs.get(docId); if (!d0) return;
+  const quote = ctx.quote || selectedQuote();
+  if (ASKP) { if (ASKP.docId === docId) { ASKP.setCtx(Object.assign({}, ctx, { quote })); return; } ASKP.close(true); }
+  let cur = Object.assign({}, ctx, { quote });
+  const host = document.fullscreenElement || OV;
+  const root = h('div', { class: 'ask', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Questions à Claude sur ' + d0.title });
+  paintPal(root, d0.paletteId);
+  const thread = h('div', { class: 'ask-thread', 'aria-live': 'polite' });
+  const ta = h('textarea', { rows: '1', placeholder: 'Ta question sur la fiche, ou en lien avec elle…', 'aria-label': 'Ta question', maxlength: '2000' });
+  const send = h('button', { class: 'ask-send', 'aria-label': 'Envoyer la question', title: 'Envoyer (Entrée)', disabled: true }, icon('send'));
+  const chips = h('div', { class: 'ask-ctx' });
+  const sugg = h('div', { class: 'ask-sugg' });
+  const sub = h('small');
+  root.append(
+    h('header', { class: 'ask-head' },
+      h('span', { class: 'ask-ic' }, icon('ask')),
+      h('div', { class: 'ask-t' }, h('b', null, 'Question à Claude'), sub),
+      h('button', { class: 'icon-btn', 'aria-label': 'Options des questions', title: 'Options', onclick: e => { const r = e.currentTarget.getBoundingClientRect(); openMenu(r.left - 150, r.bottom + 6, [
+        { label: 'Effacer les questions de cette fiche', icon: 'trash', run: clearAll }], pal(d0.paletteId)); } }, icon('more')),
+      h('button', { class: 'icon-btn', 'aria-label': 'Fermer les questions', title: 'Fermer (Échap)', onclick: () => close() }, icon('close'))),
+    thread,
+    h('div', { class: 'ask-foot' }, sugg, chips, h('div', { class: 'ask-in' }, ta, send),
+      h('p', { class: 'ask-note' }, 'Claude répond d’après ta fiche, et avec ses connaissances quand la réponse n’y est pas' + (ONLINE ? ' · 1 à 3 min, tu peux fermer' : '') + '.')));
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px'; send.disabled = !ta.value.trim(); };
+  ta.addEventListener('input', grow);
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
+  send.onclick = () => submit();
+  function submit() {
+    const q = ta.value.trim(); if (!q) return;
+    sendAsk(docId, q, cur);
+    ta.value = ''; grow(); cur = Object.assign({}, cur, { quote: '', pageText: cur.pageText }); drawCtx(); stick = true;
+  }
+  function drawCtx() {
+    const d = S.docs.get(docId) || d0, lab = ctxLabel(d, cur);
+    sub.textContent = d.title;
+    chips.replaceChildren(...[
+      lab ? h('span', { class: 'chip ctx' }, icon(cur.where === 'pdf' ? 'file' : cur.where === 'carte' ? 'map' : 'list'), h('span', null, lab),
+        h('button', { 'aria-label': 'Ne pas préciser où j’en suis', title: 'Retirer', onclick: () => { cur = { quote: cur.quote }; drawCtx(); } }, icon('close'))) : null,
+      cur.quote ? h('span', { class: 'chip ctx quote' }, h('span', null, '« ' + cur.quote.slice(0, 90) + (cur.quote.length > 90 ? '…' : '') + ' »'),
+        h('button', { 'aria-label': 'Retirer le passage cité', title: 'Retirer', onclick: () => { cur.quote = ''; drawCtx(); } }, icon('close'))) : null].filter(Boolean));
+    const s = cur.sec != null && (d.sections || [])[cur.sec];
+    const p = cur.quote ? 'ce passage' : s ? 'la partie « ' + s.title + ' »' : cur.where === 'pdf' && cur.page ? 'la page ' + cur.page : 'cette fiche';
+    sugg.replaceChildren(...ASK_SUGG.map(([l, t]) => h('button', { class: 'chip', onclick: () => { ta.value = t.replace('{p}', p); grow(); ta.focus(); } }, l)));
+  }
+  let stick = true;
+  thread.addEventListener('scroll', () => { stick = thread.scrollTop + thread.clientHeight >= thread.scrollHeight - 30; }, { passive: true });
+  function draw() {
+    const d = S.docs.get(docId); if (!d) { close(); return; }
+    const x = askState(d), st = d.status || {};
+    sugg.hidden = x.list.length > 0 && !!ta.value;
+    if (!x.list.length) {
+      thread.replaceChildren(h('div', { class: 'ask-empty' }, h('span', { class: 'ask-big' }, icon('ask')),
+        h('b', null, 'Pose ta question'),
+        h('p', null, 'Sur une notion de la fiche, un calcul, une méthode… ou sur un point qui n’y est pas : Claude complète avec ses connaissances et te le signale.'),
+        h('p', { class: 'muted small' }, 'Astuce : sélectionne un passage de la fiche avant d’ouvrir ce panneau pour le lui citer.')));
+    } else {
+      thread.replaceChildren(...x.list.map(q => {
+        const lab = ctxLabel(d, q.ctx);
+        const out = [h('div', { class: 'ask-q' }, lab ? h('div', { class: 'ask-where' }, lab) : null, q.quote ? h('blockquote', null, '« ' + q.quote + ' »') : null, h('div', null, q.q))];
+        if (q.a) {
+          const parts = (q.parts || []).filter(i => (d.sections || [])[i]);
+          const srcLab = q.src === 'hors-fiche' ? 'Hors de ta fiche · connaissances de Claude' : q.src === 'mixte' ? 'Ta fiche + compléments de Claude' : 'D’après ta fiche';
+          out.push(h('div', { class: 'ask-a' },
+            h('div', { class: 'ask-src ' + (q.src || 'fiche') }, icon(q.src === 'hors-fiche' ? 'globe' : q.src === 'mixte' ? 'bulb' : 'book'), srcLab),
+            mdEl(q.a, 'ask-md'),
+            h('div', { class: 'ask-acts' },
+              ...parts.map(i => h('button', { class: 'pill-btn sm', title: d.sections[i].title, onclick: () => { close(); showPart(docId, i); } }, icon('list'), 'Partie ' + (i + 1))),
+              h('button', { class: 'pill-btn sm', onclick: () => askToCard(d, q) }, icon('cards'), 'En faire une carte'),
+              h('button', { class: 'pill-btn sm ghost', 'aria-label': 'Effacer cet échange', title: 'Effacer', onclick: () => patchDoc(docId, { chat: { [q.id]: null } }) }, icon('trash')))));
+        } else if (x.busy) {
+          out.push(h('div', { class: 'ask-a wait' }, h('span', { class: 'spin' }), h('span', null, ONLINE ? 'Claude réfléchit… (1 à 3 min, tu peux fermer : la réponse t’attendra ici)' : 'Claude réfléchit…')));
+        } else {
+          out.push(h('div', { class: 'ask-a wait err' }, h('span', null, st.chat === 'error' && st.chatErr ? st.chatErr : 'Pas encore de réponse.'),
+            h('button', { class: 'btn soft sm', onclick: () => askRun(docId) }, icon('refresh'), 'Réessayer'),
+            h('button', { class: 'pill-btn sm ghost', 'aria-label': 'Effacer cette question', title: 'Effacer', onclick: () => patchDoc(docId, { chat: { [q.id]: null } }) }, icon('trash'))));
+        }
+        return h('div', { class: 'ask-item' }, ...out);
+      }));
+    }
+    if (stick) thread.scrollTop = thread.scrollHeight;
+    store(askSeenKey(docId), Date.now());
+  }
+  async function clearAll() {
+    const d = S.docs.get(docId); if (!d) return;
+    const ids = chatList(d).map(x => x.id); if (!ids.length) return;
+    if (!await confirmDlg('Effacer les ' + plural(ids.length, 'question') + ' de cette fiche ?', { ok: 'Effacer', danger: true, detail: 'Les réponses de Claude seront effacées sur tous tes appareils.' })) return;
+    patchDoc(docId, { chat: Object.fromEntries(ids.map(i => [i, null])) });
+  }
+  const esc = () => close();
+  const me = ASKP = { docId, root, draw, close, setCtx: c => { cur = c; drawCtx(); ta.focus(); } };
+  function close(instant) {
+    if (ASKP !== me) return;
+    ASKP = null; popEsc(esc); document.removeEventListener('fullscreenchange', onFs);
+    store(askSeenKey(docId), Date.now()); for (const b of ASK_FABS) if (b._doc === docId) drawFab(b);
+    if (instant || reduced()) root.remove(); else { root.classList.remove('open'); setTimeout(() => root.remove(), 320); }
+  }
+  /* Plein écran du navigateur : le panneau suit (sinon il serait caché derrière) */
+  const onFs = () => { const want = document.fullscreenElement || OV; if (root.parentNode !== want) want.append(root); };
+  document.addEventListener('fullscreenchange', onFs);
+  if (ctx.prefill) ta.value = ctx.prefill;
+  host.append(root); drawCtx(); draw(); grow();
+  pushEsc(esc);
+  requestAnimationFrame(() => { root.classList.add('open'); ta.focus({ preventScroll: true }); if (ctx.prefill) ta.setSelectionRange(ta.value.length, ta.value.length); });
 }
 
 /* ===== study.js ===== */
@@ -4416,15 +5215,17 @@ async function runJob(id, job) {
   const part = JOB_PART[job], more = job.startsWith('more-');
   if (ONLINE) {
     GEN[id] = GEN[id] || {}; GEN[id][part] = 0;
-    patchDoc(id, { status: { [part]: 'pending', [part + 'At']: Date.now(), [part + 'Err']: '' } });
+    /* On attend que la modification du document soit en file : elle part dans le même envoi que la demande (le robot la voit) */
+    await patchDoc(id, { status: { [part]: 'pending', [part + 'At']: Date.now(), [part + 'Err']: '' } }).catch(() => {});
     try { await ONLINEAPI.job({ kind: 'gen', op: 'run', job, docId: id }); if (more) toast('Demande envoyée : Claude s’en occupe sur le serveur.'); }
     catch (e) { patchDoc(id, { status: { [part]: 'error', [part + 'Err']: claudeErr(e) } }); if (more) toast(claudeErr(e)); }
     return;
   }
   if (!SAMPLE) { toast(claudeErr({ code: 'no_claude' })); return; }
   const src = (await sourceText(id)).slice(0, 90000);
-  if (!src.trim()) { toast('Ce document n’a pas de contenu source à exploiter.'); return; }
-  const { prompt, tier } = genPrompt(job, d, src, themeName(d.themeId), cardsOf(id), settings().tier || 'default', sections().map(t => t.name).filter(n => n !== 'Mes cours'));
+  if (!src.trim() && !(d.sections || []).length) { toast('Ce document n’a pas de contenu source à exploiter.'); return; }
+  const { prompt, tier } = genPrompt(job, d, src || sheetText(d), themeName(d.themeId), cardsOf(id), settings().tier || 'default', sections().map(t => t.name).filter(n => n !== 'Mes cours'));
+  if (!prompt) { patchDoc(id, { status: { [part]: 'ready', [part + 'Err']: '' } }); return; }
   GEN[id] = GEN[id] || {}; GEN[id][part] = 0;
   patchDoc(id, { status: { [part]: 'pending' } });
   try {
@@ -4695,10 +5496,12 @@ function boot() {
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { const f = escStack[escStack.length - 1]; if (f) { e.preventDefault(); f(); } return; }
     const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
-    if (mod && k === 'f') { e.preventDefault(); if (STUDY || PARROT) return; if (READER) READER.find(); else if (D.cur) openDocFind(); else openSearch(); return; }
+    if (mod && k === 'f') { e.preventDefault(); if (STUDY || PARROT) return; if (MMV) return; if (READER) READER.find(); else if (D.cur) openDocFind(); else openSearch(); return; }
     if (isTyping() || STUDY || PARROT || $('.sheet.open') || $('.spot') || $('.menu')) return;
-    if (D.cur && !READER && docKeys(e)) { e.preventDefault(); return; }
-    if (!D.cur && !READER && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); goPage(H.idx + (e.key === 'ArrowLeft' ? -1 : 1)); return; }
+    const over = READER || MMV || FV || (ASKP && ASKP.root.contains(document.activeElement));
+    if (over) return; // plein écran, carte, PDF ou questions : leurs propres raccourcis
+    if (D.cur && docKeys(e)) { e.preventDefault(); return; }
+    if (!D.cur && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); goPage(H.idx + (e.key === 'ArrowLeft' ? -1 : 1)); return; }
     if (k === 'n' && !e.altKey && !e.shiftKey) { e.preventDefault(); openImport({ themeId: D.cur ? S.docs.get(D.cur.id)?.themeId : undefined }); return; }
     if (e.key === '/' && !mod) { e.preventDefault(); openSearch(); }
   });
