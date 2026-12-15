@@ -757,6 +757,63 @@ mark.fhl.cur,.md mark.fhl.cur{background:#FF9A3C;box-shadow:0 0 0 2px #FF9A3C}
 @media (max-height:600px){.ask-sugg{display:none}.ask-note{display:none}}
 .qprog .qstop{height:30px;padding:0 10px;font-size:13px;margin-left:2px}
 
+/* ---------- Tableaux (fiches, QCM, réponses) : montants alignés, ligne de total ---------- */
+.tbl th.num,.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl th.ac,.tbl td.ac{text-align:center}
+.tbl tr.tot td{font-weight:600;border-top:2px solid color-mix(in srgb,var(--text) 22%,transparent)}
+.tbl td,.tbl th{font-variant-numeric:tabular-nums}
+
+/* ---------- QCM : questions lisibles, tableaux, affirmations à cocher ---------- */
+.quiz-q .qq-md{display:block}
+.quiz-q:has(.tbl),.quiz-q:has(.md){font:500 17px/1.5 var(--f-ui);font-variation-settings:normal}
+.quiz-q .md p{margin:0 0 .7em}
+.quiz-q .md p:last-child{margin-bottom:0}
+.quiz-q .tbl{margin:.4em 0 .9em;font-size:15px;background:var(--card)}
+.quiz-q .tbl th{font-size:13.5px}
+.q-multi{display:flex;align-items:center;gap:8px;margin:-6px 0 14px;font:500 14px var(--f-ui);color:var(--text2)}
+.q-multi .ic{width:16px;height:16px;color:var(--accent)}
+.choice .c-md{display:block}
+.choice .c-md.md p{margin:0}
+.choice .tbl{margin:4px 0 0;background:color-mix(in srgb,currentColor 8%,transparent);font-size:14px}
+.choice .tbl th{background:color-mix(in srgb,currentColor 10%,transparent)}
+.choices.multi .choice .k.box{border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--text) 30%,transparent)}
+.choices.multi .choice .k.box .ic{width:17px;height:17px}
+.choices.multi .choice.ticked{background:color-mix(in srgb,var(--accent) 22%,var(--pill));box-shadow:inset 0 0 0 2px var(--accent)}
+.choices.multi .choice.ticked .k.box{background:var(--accent);color:var(--on);box-shadow:none}
+.choice.ok.missed{background:color-mix(in srgb,var(--accent) 16%,var(--pill));color:var(--text);box-shadow:inset 0 0 0 2px var(--accent)}
+.choice.ok.missed .c-mark{color:var(--accent)}
+.choice .c-miss{font:600 12.5px var(--f-ui);color:var(--accent)}
+.reveal .rv-ans{display:block;font-weight:600}
+.miss-card .mq .tbl{font-size:14px;background:var(--card)}
+.miss-card .ma .c-md{font-weight:600}
+.quiz-q.long{font:500 17.5px/1.5 var(--f-ui);font-variation-settings:normal}
+/* Questions à Claude en plein écran */
+.ask.full{left:0;right:0;top:0;bottom:0;width:auto;height:auto;border-radius:0;box-shadow:none}
+.ask.full .ask-head{padding:calc(var(--safe-t) + 12px) max(var(--gut-r),calc((100% - 900px) / 2)) 12px max(var(--gut-l),calc((100% - 900px) / 2))}
+.ask.full .ask-thread{padding:24px max(var(--gut-r),calc((100% - 860px) / 2)) 12px max(var(--gut-l),calc((100% - 860px) / 2));gap:22px}
+.ask.full .ask-foot{padding:10px max(var(--gut-r),calc((100% - 860px) / 2)) calc(var(--safe-b) + 12px) max(var(--gut-l),calc((100% - 860px) / 2))}
+.ask.full .ask-md{font-size:16.5px;line-height:1.6}
+.ask.full .ask-q{font-size:16px;max-width:75%}
+.ask.full .ask-a{padding:14px 18px 16px}
+.ask .ask-md .tbl{background:var(--card);font-size:14px}
+@media (max-width:640px){.ask.full{height:auto;border-radius:0}.ask.full .ask-q{max-width:92%}}
+/* Mauvaise réponse lisible dans toutes les palettes (clair et sombre) */
+.choice.bad{background:color-mix(in srgb,var(--header) 22%,var(--pill));color:var(--text);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--header) 70%,var(--text))}
+.choice.bad .k{background:var(--header);color:#fff}
+.choice.bad .c-mark{color:var(--text)}
+.choices.multi .choice.bad .k.box{background:var(--header);color:#fff;box-shadow:none}
+.choices.multi .choice.ok:not(.missed) .k.box{background:var(--on);color:var(--accent);box-shadow:none}
+.choice .c-miss{color:var(--text);opacity:.9;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.choice.ok.missed .c-mark{color:var(--text)}
+.ask-empty .ask-big{display:grid;margin:0 auto 10px}
+.ask-empty>b{display:block;font-size:17px}
+.ask.full .ask-empty{max-width:620px;margin:auto}
+.ask.full .ask-a{align-self:stretch}
+.st-q.has-tbl{font:500 17px/1.5 var(--f-ui);font-variation-settings:normal}
+.st-q.has-tbl .tbl{font-size:15px;margin:.5em 0}
+.fc .q.has-tbl .tbl{font-size:14px;margin:.4em 0;font-weight:400}
+@media (max-width:520px){.tbl th,.tbl td{padding:7px 7px}.tbl th:first-child,.tbl td:first-child{padding-left:10px}.tbl th:last-child,.tbl td:last-child{padding-right:10px}.tbl table{font-size:.88em}.quiz-q .tbl,.fc .q.has-tbl .tbl,.st-q.has-tbl .tbl{font-size:13.5px}}
+
 </style>
 </head>
 <body>
@@ -1149,7 +1206,13 @@ function md(src) {
     const rows = table.filter(r => !/^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(r)).map(cells);
     const hasHead = table.length > 1 && /^\|?\s*:?-{2,}/.test(table[1]);
     const [head, ...body] = hasHead ? rows : [null, ...rows];
-    out += '<div class="tbl"><table>' + (head ? '<thead><tr>' + head.map(c => '<th>' + inlineMd(c) + '</th>').join('') + '</tr></thead>' : '') + '<tbody>' + body.map(r => '<tr>' + r.map(c => '<td>' + inlineMd(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    /* Alignement : celui de la ligne |---:| s'il est donné, sinon les colonnes de montants à droite */
+    const align = hasHead ? cells(table[1]).map(c => /^:-+:$/.test(c) ? 'c' : /-:$/.test(c) ? 'r' : '') : [];
+    const isNum = c => { const t = c.replace(/\*\*|==/g, '').trim(); return t !== '' && /^[−–+-]?\s*\(?[\d\s\u00a0\u202f.,]+\)?\s*(%|€|k€|M€|€ HT|€ TTC)?$/.test(t) && /\d/.test(t); };
+    const numCol = (head || body[0] || []).map((_, j) => body.length && body.every(r => !r[j] || isNum(r[j])) && body.some(r => r[j] && isNum(r[j])));
+    const cls = j => align[j] === 'c' ? ' class="ac"' : align[j] === 'r' || numCol[j] ? ' class="num"' : '';
+    const total = r => /^\s*\*\*\s*total/i.test(r[0] || '') || /^\s*total\b/i.test(r[0] || '');
+    out += '<div class="tbl"><table>' + (head ? '<thead><tr>' + head.map((c, j) => '<th' + cls(j) + '>' + inlineMd(c) + '</th>').join('') + '</tr></thead>' : '') + '<tbody>' + body.map(r => '<tr' + (total(r) ? ' class="tot"' : '') + '>' + r.map((c, j) => '<td' + cls(j) + '>' + inlineMd(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
     table = [];
   };
   const flush = () => { flushPara(); flushList(); flushQuote(); flushTable(); };
@@ -1357,12 +1420,13 @@ Réponds uniquement avec un objet JSON de cette forme :
 Contenu :
 - 4 à 10 sections qui suivent le plan logique du cours. La dernière s'appelle « Synthèse » : elle relie les notions entre elles (causes, conséquences, liens) et dit ce qu'il faut savoir refaire à l'examen.
 - Chaque "body" fait 150 à 350 mots et va au fond des choses : définitions exactes, explication du mécanisme ou du raisonnement (le « pourquoi »), au moins un exemple concret ou une application, les nuances, exceptions et limites, et les auteurs, dates, chiffres ou formules du cours.
-- Ajoute ce qui aide à réviser : une méthode pas à pas quand le cours enseigne un savoir-faire, un tableau comparatif quand des notions se ressemblent, et les pièges fréquents.
+- Ajoute ce qui aide à réviser : une méthode pas à pas quand le cours enseigne un savoir-faire, et les pièges fréquents.
+- Tableaux : mets un tableau Markdown partout où il rend la fiche plus claire qu'un paragraphe : comparaison de notions proches, classification, formules et ratios (| Ratio | Formule | Interprétation |), calcul en étapes (| Étape | Calcul | Résultat |), chronologie, et en comptabilité les schémas d'écritures (| Compte | Débit | Crédit |), le bilan (| Actif | Montant | Passif | Montant |) ou le compte de résultat. Pas de tableau pour un contenu qui se lit mieux en texte.
 Format de "body" (Markdown simple) :
 - paragraphes courts séparés par une ligne vide ; "### " pour un sous-titre ; listes "- " ou "1. " ;
 - **gras** pour les notions clés ; ==surligné== pour les définitions et formules à connaître par cœur ;
 - "> " en début de ligne pour un encadré : "> Exemple : …", "> Astuce : …" ou "> Piège : …" ;
-- tableau Markdown pour comparer (ligne d'en-tête | A | B |, puis |---|---|, puis une ligne par élément).
+- tableau Markdown : ligne d'en-tête | A | B |, puis |---|---|, puis une ligne par élément ; montants en chiffres, une ligne « **Total** » quand il y a un total.
 - 3 à 5 "keyPoints" par section : les phrases à savoir par cœur, précises et autonomes.
 - "mindmap" : carte mentale riche et bien structurée : 6 à 9 branches qui couvrent toute la fiche, 3 à 4 niveaux sous la racine (45 à 90 nœuds en tout), libellés de 1 à 6 mots précis (notion, mécanisme, formule courte, chiffre, auteur, date ; jamais « Généralités » ni « Divers ») ; "note" facultative sur les nœuds qui le méritent (une phrase de 140 caractères maximum : définition, formule, condition, exemple ou « Piège : … ») ; "sec" = numéro de la partie concernée (index de la section dans "sections", à partir de 0).
 - ${subjectRule(subjects)}
@@ -1374,6 +1438,10 @@ function genSizes(words) {
   if (words < 2500) return { cards: 20, qcm: 12, ex: 7 };
   return { cards: 30, qcm: 15, ex: 9 };
 }
+/* Règles communes aux QCM : affirmations à cocher (jamais « 1 et 3 »), tableaux pour les données chiffrées */
+const QCM_FORMAT = `- Plusieurs affirmations à juger : ne numérote JAMAIS des propositions dans la question avec des choix du type « 1 et 3 », « 2 seulement » ou « Toutes ». Fais une question à réponses multiples : "choices" = les affirmations elles-mêmes (4 ou 5, chacune complète et autonome), "answers" = index de TOUTES les affirmations justes (au moins une ; évite qu'elles le soient toutes), et la question finit par « Coche les affirmations justes. ». Environ une question sur quatre peut être de ce type ; les autres ont une seule bonne réponse dans "answer".
+- Tableaux : dès que la question s'appuie sur des chiffres ou une structure (bilan, compte de résultat, écritures au journal, matrice ou schéma comptable, calcul en plusieurs étapes, comparaison de notions), mets les données dans un tableau Markdown dans "q" : ligne d'en-tête, puis |---|---|, puis une ligne par élément, montants en chiffres (ex. | Compte | Débit | Crédit |, ou | Actif | Montant | Passif | Montant |). Un choix peut lui-même être un petit tableau Markdown (par exemple une écriture comptable complète). Dans le JSON, les retours à la ligne s'écrivent \\n.
+- Markdown simple autorisé dans "q", "choices", "why" et "explanation" (**gras**, tableau), sans titre.`;
 function P_CARDS(ctx, n, avoid) {
   return `Tu es un expert des sciences de l'apprentissage (rappel actif et répétition espacée).
 ${ctx}
@@ -1386,9 +1454,10 @@ Cartes :
 - Le recto est une vraie question qui oblige à retrouver la réponse de tête : définition, cause, conséquence, exemple, formule, date, comparaison, application. Pas de question fermée oui/non.
 - Le verso est court (1 à 3 phrases ou une liste brève) et se suffit à lui-même.
 QCM :
-- ${n.qcm} questions, de la plus simple à la plus exigeante, 4 choix chacune, une seule bonne réponse.
+- ${n.qcm} questions, de la plus simple à la plus exigeante, 4 choix chacune.
 - Des distracteurs plausibles (erreurs fréquentes, notions proches).
 - "answer" est l'index (0 à 3) de la bonne réponse ; varie sa position.
+${QCM_FORMAT}
 - "explanation" en 1 à 2 phrases.
 ${LANG_RULE}`;
 }
@@ -1404,8 +1473,9 @@ function P_ONLY_QCM(ctx, n, avoid) {
   return `Tu es un professeur qui crée des QCM exigeants et justes.
 ${ctx}
 ${avoid ? '\nQuestions déjà posées, à ne pas refaire :\n' + avoid + '\n' : ''}
-Crée ${n} nouvelles questions à choix multiple, 4 choix, une seule bonne réponse, distracteurs plausibles, de difficulté progressive.
-Réponds uniquement avec un objet JSON : {"qcm": [{"q": "question", "choices": ["A", "B", "C", "D"], "answer": 0, "explanation": "pourquoi, en 1 à 2 phrases"}]}
+Crée ${n} nouvelles questions à choix multiple, 4 choix, distracteurs plausibles, de difficulté progressive.
+${QCM_FORMAT}
+Réponds uniquement avec un objet JSON : {"qcm": [{"q": "question", "choices": ["A", "B", "C", "D"], "answer": 0, "explanation": "pourquoi, en 1 à 2 phrases"}, {"q": "… Coche les affirmations justes.", "choices": ["affirmation", "affirmation", "affirmation", "affirmation"], "answers": [0, 2], "explanation": "…"}]}
 "answer" est l'index (0 à 3) de la bonne réponse ; varie sa position. ${LANG_RULE}`;
 }
 /* Banque de QCM sur toute la fiche : tirages aléatoires répétés, raisonnement pour chaque erreur */
@@ -1419,13 +1489,14 @@ function P_QBANK(ctx, secs, n, avoid, focus) {
 ${ctx}
 ${parts ? '\nParties de la fiche (numérotées à partir de 0) :\n' + parts + '\n' : ''}${avoid ? '\nQuestions déjà dans la banque, à ne pas refaire :\n' + avoid + '\n' : ''}
 Crée ${n} questions à choix multiple${only ? ' UNIQUEMENT sur les parties ' + only.join(', ') + ' (numéros ci-dessus), à peu près autant par partie : aucune question sur les autres parties ni sur une autre matière' : parts ? ', réparties sur toutes les parties sans exception (sauf une partie de sources ou de bibliographie), à peu près autant par partie' : ''}.${avoid ? '' : ' Si le cours contient déjà des questions de QCM corrigées, reprends-les aussi.'}
-- 4 choix, une seule bonne réponse, des distracteurs plausibles (confusions fréquentes, notions voisines, pièges classiques d'examen). Varie la position de la bonne réponse.
-- Varie les types : définition, application à un cas concret, condition ou exception, comparaison de deux notions, chiffre, date, article ou auteur, « quelle affirmation est inexacte ».
+- 4 choix, des distracteurs plausibles (confusions fréquentes, notions voisines, pièges classiques d'examen). Varie la position de la bonne réponse.
+- Varie les types : définition, application à un cas concret, condition ou exception, comparaison de deux notions, chiffre, date, article ou auteur, « quelle affirmation est inexacte », et pour une matière chiffrée des cas avec données (bilan, écritures, calcul de ratios).
+${QCM_FORMAT}
 - La question se comprend sans le cours sous les yeux (jamais « d'après le texte »).
-${parts ? '- "sec" : numéro de la partie concernée.\n' : ''}- "why" : pour chaque choix, dans le même ordre, une phrase qui dit pourquoi il est juste ou faux (ex. « Faux : c'est la définition de la tentative, pas de la complicité. »).
+${parts ? '- "sec" : numéro de la partie concernée.\n' : ''}- "why" : pour chaque choix (ou chaque affirmation), dans le même ordre, une phrase qui dit pourquoi il est juste ou faux (ex. « Faux : c'est la définition de la tentative, pas de la complicité. »).
 - "explanation" : le raisonnement pour trouver la bonne réponse, en 2 à 4 phrases : la règle ou la notion en jeu, comment l'appliquer ici, et le piège à éviter.
 Réponds uniquement avec un objet JSON :
-{"qcm": [{${parts ? '"sec": 0, ' : ''}"q": "question", "choices": ["A", "B", "C", "D"], "answer": 2, "why": ["…", "…", "…", "…"], "explanation": "…"}]}
+{"qcm": [{${parts ? '"sec": 0, ' : ''}"q": "question", "choices": ["A", "B", "C", "D"], "answer": 2, "why": ["…", "…", "…", "…"], "explanation": "…"}, {${parts ? '"sec": 1, ' : ''}"q": "Données :\\n\\n| Poste | N |\\n|---|---|\\n| … | … |\\n\\nCoche les affirmations justes.", "choices": ["affirmation", "affirmation", "affirmation", "affirmation"], "answers": [0, 3], "why": ["…", "…", "…", "…"], "explanation": "…"}]}
 ${LANG_RULE}`;
 }
 /* Carte mentale retravaillée à partir de la fiche */
@@ -1444,6 +1515,47 @@ Réponds uniquement avec un objet JSON :
 - "sec" : numéro de la partie de la fiche d'où vient le nœud ; omets-le si le nœud mélange plusieurs parties.
 - Fidèle à la fiche : n'invente ni faits ni chiffres.
 - ${LANG_RULE}`;
+}
+/* Tableaux ajoutés à une fiche existante, sans toucher au reste du texte */
+function P_TABLES(d, themeLabel) {
+  return `Tu es un professeur et un excellent pédagogue. Voici une fiche de révision : ajoute-lui des tableaux là où ils la rendent plus claire et plus rapide à réviser, sans rien changer d'autre.
+MATIÈRE : ${themeLabel || 'Mes cours'}
+FICHE : ${d.title}
+
+=== FICHE (parties numérotées à partir de 0) ===
+${sheetText(d).slice(0, 80000)}
+=== FIN DE LA FICHE ===
+
+Repère les passages qui gagnent à être mis en tableau : comparaison de notions proches, classification, conditions et effets, formules et ratios (| Ratio | Formule | Interprétation |), calcul en plusieurs étapes (| Étape | Calcul | Résultat |), chronologie, et en comptabilité les schémas d'écritures (| Compte | Débit | Crédit |), le bilan (| Actif | Montant | Passif | Montant |) ou le compte de résultat.
+- Seulement là où c'est vraiment utile : au plus deux tableaux par partie, aucun pour une simple liste, aucun qui répète un tableau déjà présent dans la fiche.
+- Le tableau reprend fidèlement la fiche (mêmes termes, mêmes chiffres). Si la fiche n'a pas de chiffres et qu'un exemple chiffré aide (écriture, bilan, calcul), tu peux en ajouter un en le marquant « (exemple) » dans le titre.
+- "table" : tableau Markdown : ligne d'en-tête, puis |---|---|, puis une ligne par élément ; montants en chiffres ; ligne « **Total** » s'il y a un total ; cellules courtes.
+- "title" : titre court du tableau (2 à 6 mots).
+- "after" : les 8 à 15 premiers mots, recopiés exactement, du paragraphe ou de l'élément de liste après lequel placer le tableau ; "" pour le placer à la fin de la partie.
+Réponds uniquement avec un objet JSON (dans les chaînes, les retours à la ligne s'écrivent \\n) :
+{"tables": [{"sec": 0, "after": "…", "title": "…", "table": "| A | B |\\n|---|---|\\n| … | … |"}]}
+Si aucune partie n'a besoin de tableau : {"tables": []}.
+${LANG_RULE}`;
+}
+/* Tableau Markdown propre (en-tête, ligne de séparation, au moins une ligne) ou '' */
+function cleanTable(t) {
+  const lines = asStr(t, 5000).split('\n').map(l => l.trim()).filter(Boolean);
+  if (lines.length < 2 || !lines.every(l => l.startsWith('|'))) return '';
+  const cols = l => l.replace(/^\|/, '').replace(/\|$/, '').split('|').length;
+  const isSep = l => /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(l);
+  if (!isSep(lines[1])) lines.splice(1, 0, '|' + Array(cols(lines[0])).fill('---').join('|') + '|');
+  return lines.length >= 3 ? lines.join('\n') : '';
+}
+/* Place un bloc après le paragraphe (ou la liste) qui commence par "after", sinon à la fin */
+function insertAfter(body, after, block) {
+  const lines = String(body || '').split('\n'), key = s => norm0(s).replace(/[*=>#_`|-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const k = key(after).split(' ').slice(0, 10).join(' ');
+  let at = k.length >= 12 ? lines.findIndex(l => key(l).includes(k)) : -1;
+  if (at < 0 && k.length >= 12) { const k2 = k.split(' ').slice(0, 5).join(' '); at = lines.findIndex(l => key(l).includes(k2)); }
+  if (at < 0) return (String(body || '').trimEnd() + '\n\n' + block).trim();
+  while (at + 1 < lines.length && lines[at + 1].trim() !== '') at++;
+  lines.splice(at + 1, 0, '', block, '');
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 /* Questions de l'étudiant sur sa fiche (outil « Question ») : réponses écrites dans le document */
 const ASK_SRC = ['fiche', 'hors-fiche', 'mixte'];
@@ -1478,7 +1590,7 @@ Pour chaque question :
 - Si la réponse est dans la fiche ou le cours : appuie-toi dessus, reprends ses termes et ses notations, et indique les parties utiles.
 - Si la question va au-delà de la fiche (notion voisine, approfondissement, autre exemple, actualité, méthode) : réponds quand même avec tes connaissances, de façon rigoureuse, et dis clairement que ce n'est pas dans la fiche ; signale ce qui pourrait différer du cours de l'étudiant. Si tu n'es pas sûr, dis-le plutôt que d'inventer.
 - Va droit au but : d'abord la réponse en une ou deux phrases, puis l'explication (le pourquoi, un exemple concret, le piège d'examen s'il y en a un). 80 à 250 mots en général ; plus seulement si la question l'exige (méthode complète, calcul détaillé : montre les étapes).
-- Format de "answer" : Markdown simple (paragraphes courts, listes "- ", **gras**, ==à retenir==, tableau si une comparaison l'exige), sans titre.
+- Format de "answer" : Markdown simple (paragraphes courts, listes "- ", **gras**, ==à retenir==, tableau Markdown dès qu'une comparaison, un calcul en étapes, une écriture comptable (| Compte | Débit | Crédit |), un bilan ou un compte de résultat l'éclaire, ou si l'étudiant le demande), sans titre.
 - "source" : "fiche" si la réponse vient de la fiche ou du cours, "hors-fiche" si elle vient de tes connaissances, "mixte" si elle combine les deux.
 - "parts" : numéros des parties de la fiche liées à la question (liste vide s'il n'y en a pas).
 Réponds uniquement avec un objet JSON :
@@ -1607,7 +1719,7 @@ ${avoid ? '\nExercices déjà proposés, à ne pas refaire :\n' + avoid + '\n' :
 Crée ${n} exercices d'application de ce cours, de difficulté progressive. Choisis le format qui convient à la matière : calculs ou problèmes chiffrés pour une matière quantitative ; études de cas ou mises en situation pour le droit, le marketing ou la gestion ; questions de réflexion ou rédaction courte pour les matières littéraires ; traduction et transformation de phrases pour une langue.
 Réponds uniquement avec un objet JSON :
 {"exercises": [{"title": "titre court", "level": 1, "statement": "énoncé complet", "hint": "un indice qui aide sans donner la réponse", "solution": "corrigé détaillé, étape par étape"}]}
-"level" vaut 1 (facile), 2 (moyen) ou 3 (difficile). Format du texte : paragraphes courts, listes "- ", **gras**. ${LANG_RULE}`;
+"level" vaut 1 (facile), 2 (moyen) ou 3 (difficile). Format du texte : paragraphes courts, listes "- ", **gras**, et des tableaux Markdown pour les données et les corrigés chiffrés (bilan, compte de résultat, écritures | Compte | Débit | Crédit |, calcul en étapes). ${LANG_RULE}`;
 }
 function P_TOPIC(topic, n, extra) {
   return `Tu es un professeur expert et un spécialiste de la répétition espacée.
@@ -1627,10 +1739,13 @@ const QCM_MAX = 150;
 function cleanQcm(a) {
   return (Array.isArray(a) ? a : []).map(q => {
     const raw = Array.isArray(q && q.choices) ? q.choices : [];
-    const choices = raw.map(x => asStr(x, 400)).filter(Boolean).slice(0, 6);
-    const ans = Number.isInteger(+(q && q.answer)) ? +q.answer : choices.indexOf(asStr(q && q.answer));
-    const o = { q: asStr(q && (q.q ?? q.question), 600), choices, answer: ans, explanation: asStr(q && q.explanation, 1200) };
-    const why = Array.isArray(q && q.why) ? q.why.map(x => asStr(x, 400)) : null;
+    const choices = raw.map(x => asStr(x, 1200)).filter(Boolean).slice(0, 6);
+    /* Réponses multiples : "answers" = index des affirmations justes */
+    const multi = Array.isArray(q && q.answers) ? [...new Set(q.answers.map(Number))].filter(i => Number.isInteger(i) && i >= 0 && i < choices.length).sort((a, b) => a - b) : [];
+    const ans = multi.length ? multi[0] : Number.isInteger(+(q && q.answer)) ? +q.answer : choices.indexOf(asStr(q && q.answer));
+    const o = { q: asStr(q && (q.q ?? q.question), 3000), choices, answer: ans, explanation: asStr(q && q.explanation, 2500) };
+    if (multi.length) { o.multi = true; o.answers = multi; }
+    const why = Array.isArray(q && q.why) ? q.why.map(x => asStr(x, 500)) : null;
     if (why && why.length === choices.length && choices.length === raw.length) o.why = why;
     if (Number.isInteger(q && q.sec) && q.sec >= 0 && q.sec < 40) o.sec = q.sec;
     return o;
@@ -1644,7 +1759,7 @@ function mergeQcm(old, add, first) {
   return (first ? [...add, ...rest] : [...rest, ...add]).slice(0, QCM_MAX);
 }
 function cleanEx(a) { return (Array.isArray(a) ? a : []).map(e => ({ title: asStr(e && e.title, 120), level: Math.min(3, Math.max(1, +(e && e.level) || 1)), statement: asStr(e && e.statement, 4000), hint: asStr(e && e.hint, 1200), solution: asStr(e && e.solution, 6000) })).filter(e => e.statement && e.solution).slice(0, 40); }
-function cleanSections(a) { return (Array.isArray(a) ? a : []).map(s => ({ title: asStr(s && s.title, 160), body: asStr(s && s.body, 14000), keyPoints: (Array.isArray(s && s.keyPoints) ? s.keyPoints : []).map(k => asStr(k, 400)).filter(Boolean).slice(0, 6) })).filter(s => s.title && s.body).slice(0, 20); }
+function cleanSections(a) { return (Array.isArray(a) ? a : []).map(s => ({ title: asStr(s && s.title, 160), body: asStr(s && s.body, 16000), keyPoints: (Array.isArray(s && s.keyPoints) ? s.keyPoints : []).map(k => asStr(k, 400)).filter(Boolean).slice(0, 6) })).filter(s => s.title && s.body).slice(0, 20); }
 function cleanMap(m, depth = 0) {
   if (!m || typeof m !== 'object') return null;
   const label = asStr(m.label, 80); if (!label) return null;
@@ -1666,7 +1781,7 @@ function parseJsonText(t) {
 }
 
 /* Travaux de génération : même logique dans l'appli et sur le serveur */
-const JOB_PART = { sheet: 'sheet', cards: 'cards', ex: 'ex', qbank: 'qbank', meta: 'meta', 'more-cards': 'cards', 'more-qcm': 'qbank', 'more-ex': 'ex', topic: 'cards', mindmap: 'mindmap', ask: 'chat' };
+const JOB_PART = { sheet: 'sheet', cards: 'cards', ex: 'ex', qbank: 'qbank', meta: 'meta', 'more-cards': 'cards', 'more-qcm': 'qbank', 'more-ex': 'ex', topic: 'cards', mindmap: 'mindmap', ask: 'chat', tables: 'tables' };
 const sheetTier = tier => (tier === 'quick' ? 'default' : 'complex');
 /* subjects : noms des thématiques existantes (pour que Claude range le cours dans une matière déjà créée) */
 function genPrompt(job, d, src, themeLabel, cards, tier, subjects) {
@@ -1688,6 +1803,7 @@ function genPrompt(job, d, src, themeLabel, cards, tier, subjects) {
     }
     case 'mindmap': return { prompt: P_MINDMAP(sheetCtx(), secs), tier: tier === 'quick' ? 'default' : tier };
     case 'ask': return { prompt: pendingAsks(d).length ? P_ASK(d, src, themeLabel) : '', tier };
+    case 'tables': return { prompt: secs.length ? P_TABLES(d, themeLabel) : '', tier: tier === 'quick' ? 'default' : tier };
     case 'more-ex': return { prompt: P_EX(ctx, 5, (d.exercises || []).map(e => '- ' + (e.title || e.statement.slice(0, 80))).join('\n')), tier };
     case 'topic': return { prompt: P_TOPIC(d.topic || d.title, 24, d.extra), tier };
   }
@@ -1725,6 +1841,20 @@ function genResult(job, r, d) {
       const mm = cleanMap(r && (r.mindmap || (r.label ? r : null)));
       if (!mm || !mm.children || mm.children.length < 2) bad();
       return { patch: { mindmap: mm, mindmapV: 2, status: { mindmap: 'ready', mindmapErr: '' } }, cards: [] };
+    }
+    case 'tables': {
+      const list = Array.isArray(r && r.tables) ? r.tables : Array.isArray(r) ? r : null; if (!list) bad();
+      const secs = (d.sections || []).map(x => Object.assign({}, x)), per = {};
+      let n = 0;
+      for (const t of list) {
+        const i = +(t && t.sec), s = Number.isInteger(i) ? secs[i] : null, md = cleanTable(t && t.table);
+        if (!s || !md || (per[i] = (per[i] || 0) + 1) > 2) continue;
+        const title = asStr(t.title, 80).replace(/[*_]/g, '');
+        const body = insertAfter(s.body, asStr(t.after, 300), (title ? '**' + title + '**\n\n' : '') + md);
+        if (body.length > 16000) continue;
+        s.body = body; n++;
+      }
+      return { patch: Object.assign(n ? { sections: secs } : {}, { tablesAt: Date.now(), tablesN: n, status: { tables: 'ready', tablesErr: '' } }), cards: [] };
     }
     case 'ask': {
       const list = Array.isArray(r && r.answers) ? r.answers : Array.isArray(r) ? r : [], nSec = (d.sections || []).length, chat = {};
@@ -3175,7 +3305,7 @@ function openDoc(id, fromEl, opt = {}) {
   OV.append(root);
   const defTab = opt.tab || (d.kind === 'phrases' || (d.kind === 'deck' && !(d.sections || []).length) ? 'cards' : 'sheet');
   const c = D.cur = { id, root, scroll, shade, head, coverWrap, ini, body, bar, fav, cta, fromEl, tab: defTab, chapter: 0, st: { quiz: null, rev: new Set(), ans: {}, corr: {}, open: new Set(), more: 0 } };
-  c.rect = rectOf(fromEl); c.base = fullRect();
+  c.rect = rectOf(fromEl); c.base = fullRect(); c.tablesSeen = d.tablesAt || 0;
   renderDocBody();
   scroll.addEventListener('scroll', onDocScroll, { passive: true });
   setupDocGestures(c);
@@ -3307,6 +3437,7 @@ function renderDocBody() {
   if (c.body.contains(document.activeElement) && isTyping()) { c.dirty = true; return; }
   c.dirty = false;
   const x = deckStats(d.id), secs = d.sections || [];
+  if ((d.tablesAt || 0) > c.tablesSeen) { c.tablesSeen = d.tablesAt; toast(d.tablesN ? plural(d.tablesN, 'tableau ajouté', 'tableaux ajoutés') + ' à la fiche' : 'Claude n’a pas trouvé d’endroit où un tableau aiderait'); }
   c.chapter = clamp(c.chapter, 0, Math.max(0, secs.length - 1));
   c.root.setAttribute('aria-label', d.title);
   c.bar.firstChild.textContent = d.title; c.ini.textContent = initials(d.title);
@@ -3432,8 +3563,11 @@ function renderTab(d, c) {
       if (partState(d, 'sheet') === 'error') return errBox(d.status.sheetErr || 'La fiche n’a pas pu être rédigée.', () => runGen(id, 'sheet'));
       return emptyGen('Pas encore de fiche pour ce document.', 'Rédiger la fiche avec Claude', () => runGen(id, 'sheet'));
     }
+    const tp = partState(d, 'tables');
     return h('div', null,
       h('div', { class: 'sheet-tools' }, h('button', { class: 'pill-btn', onclick: () => openReader(d.id, c.chapter || 0) }, icon('expand'), 'Lire en plein écran')),
+      tp === 'pending' ? h('div', { class: 'qb-note', style: 'margin-bottom:12px' }, h('span', { class: 'spin' }), h('span', null, 'Claude ajoute des tableaux là où ils rendent la fiche plus claire' + (ONLINE ? ' (1 à 3 min, même appli fermée)…' : '…'))) :
+        tp === 'error' && d.status && d.status.tablesErr ? h('div', { style: 'margin-bottom:12px' }, errBox(d.status.tablesErr, () => addTables(d.id))) : null,
       secs.map((s, i) => h('article', { class: 'blk', id: 'sec-' + i },
       h('h3', null, s.title), mdEl(s.body),
       s.keyPoints && s.keyPoints.length ? h('div', { class: 'keypts' }, h('div', { class: 'lab' }, 'À retenir'), h('ul', { class: 'md' }, s.keyPoints.map(k => h('li', { html: inlineMd(k) })))) : null)),
@@ -3485,7 +3619,7 @@ function cardsTab(d, c) {
     const shown = c.st.rev.has(card.cid), s = card.s || newSrs();
     const label = s.st === 'new' ? 'Nouvelle' : s.st === 'review' ? (s.due <= Date.now() ? 'À revoir' : 'Revient dans ' + fmtIvl(s.due - Date.now())) : 'En apprentissage';
     wrap.append(h('div', { class: 'fc' },
-      h('div', { class: 'q' }, card.f),
+      /\n\s*\|/.test(card.f) ? h('div', { class: 'q has-tbl' }, mdEl(card.f)) : h('div', { class: 'q' }, card.f),
       h('div', { class: 'a' + (shown ? '' : ' hide') }, mdEl(card.b)),
       h('div', { class: 'tools' }, h('span', { class: 'st' }, label),
         h('button', { class: 'btn ghost sm', onclick: () => { shown ? c.st.rev.delete(card.cid) : c.st.rev.add(card.cid); renderDocBody(); } }, shown ? 'Masquer' : 'Voir la réponse'),
@@ -3536,6 +3670,12 @@ function exercisesView(d, c) {
   return wrap;
 }
 
+/* Tableaux ajoutés par Claude dans la fiche (comparaisons, formules, écritures, bilan…) */
+function addTables(id) {
+  if (D.cur && D.cur.id === id) { D.cur.tab = 'sheet'; renderDocBody(); }
+  toast('Claude cherche où des tableaux aideraient…');
+  runGen(id, 'tables');
+}
 function docOptions(d, x, y) {
   openMenu(x, y, [
     { label: 'Renommer', icon: 'edit', run: () => renameDoc(d) },
@@ -3545,6 +3685,7 @@ function docOptions(d, x, y) {
     d.kind !== 'phrases' && !d.origin ? { label: 'Réécrire la fiche et la carte mentale', icon: 'refresh', run: () => runGen(d.id, 'sheet') } : null,
     ONLINE && d.kind !== 'phrases' ? { label: 'Joindre le PDF d’origine', icon: 'upload', run: () => attachFiles(d) } : null,
     d.mindmap ? { label: 'Carte mentale en plein écran', icon: 'map', run: () => openMindmap(d.id) } : null,
+    (d.sections || []).length && d.kind !== 'phrases' ? { label: 'Ajouter des tableaux avec Claude', icon: 'list', run: () => addTables(d.id) } : null,
     { label: 'Poser une question à Claude', icon: 'ask', run: () => openAsk(d.id, docAskCtx(D.cur)) },
     { label: 'Exporter (JSON ou CSV)', icon: 'download', run: () => exportDoc(d) },
     '-',
@@ -3561,6 +3702,37 @@ const QS_KEY = id => 'rev:qs:' + id;
 function qStats(docId) { try { return JSON.parse(localStorage.getItem(QS_KEY(docId)) || '{}') || {}; } catch { return {}; } }
 function saveQStats(docId, s) { try { localStorage.setItem(QS_KEY(docId), JSON.stringify(s)); } catch {} }
 const ORDER_BOUND = /ci-dessus|ci-dessous|toutes les r[ée]ponses|aucune des r[ée]ponses|les deux pr[ée]c|^[a-d] et [a-d]\b|r[ée]ponses? [a-d]\b/i;
+
+/* Vue d'une question : « (1) … (2) … » avec des choix « 1 et 3 », « Toutes »… devient une question à affirmations
+   à cocher (plusieurs réponses justes). Les banques récentes ont directement "answers" (réponses multiples). */
+const QV = new WeakMap();
+function comboSet(txt, n) {
+  const t = norm(txt).replace(/[’']/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/^(toutes?|tous)( les| des)?( affirmations| propositions| reponses)?( sont)?( justes| exactes)?\.?$/.test(t)) return range(1, n);
+  if (/^aucune?( des| d)?( affirmations| propositions| reponses)?( n est| ne sont)?( justes?| exactes?)?\.?$/.test(t)) return [];
+  const digits = (t.match(/\d+/g) || []).map(Number);
+  const rest = t.replace(/\d+/g, ' ').replace(/\b(et|ou|seulement|uniquement|les|la|le|seules?|affirmations?|propositions?|sont|est|justes?|exactes?)\b/g, ' ').replace(/[\s,;:.()]+/g, '');
+  return rest || !digits.length || digits.some(x => x < 1 || x > n) ? null : [...new Set(digits)];
+}
+function splitCombo(q) {
+  const s = String(q.q || ''), marks = [...s.matchAll(/\(([1-9])\)\s*/g)];
+  if (marks.length < 2 || marks.length > 6 || marks.some((m, i) => +m[1] !== i + 1)) return null;
+  const stem = s.slice(0, marks[0].index).trim();
+  const stmts = marks.map((m, i) => s.slice(m.index + m[0].length, i + 1 < marks.length ? marks[i + 1].index : s.length).trim().replace(/[;,]$/, '').trim());
+  if (!stem || stmts.some(x => !x)) return null;
+  const sets = (q.choices || []).map(c => comboSet(c, stmts.length)), right = sets[q.answer];
+  if (sets.some(x => x === null) || !right || !right.length) return null;
+  return { q: stem, choices: stmts, answers: right.map(x => x - 1).sort((a, b) => a - b), multi: true, why: null, explanation: q.explanation };
+}
+function qv(q) {
+  let v = QV.get(q); if (v) return v;
+  if (q.multi && Array.isArray(q.answers) && q.answers.length) v = { q: q.q, choices: q.choices, answers: q.answers, multi: true, why: q.why, explanation: q.explanation };
+  else v = splitCombo(q) || { q: q.q, choices: q.choices, answers: [q.answer], multi: false, why: q.why, explanation: q.explanation };
+  QV.set(q, v); return v;
+}
+/* Texte d'une question ou d'un choix : Markdown (tableaux compris) */
+const qMd = (t, cls) => /\n\s*\|/.test(t) || /^\s*\|/.test(t) || /\n\s*\n/.test(t) ? mdEl(t, cls) : h('span', { class: cls, html: inlineMd(t) });
+const qPlain = t => String(t || '').replace(/\*\*|==/g, '');
 
 /* Partie de la fiche de chaque question : "sec" donné par Claude, sinon devinée d'après le vocabulaire de chaque partie
    (titre, texte, points à retenir), pour les banques plus anciennes. -1 : question qu'on ne sait pas rattacher. */
@@ -3608,7 +3780,7 @@ function drawQuiz(d, n, onlyKeys, scope) {
   const pick = arr => { const tot = arr.reduce((a, o) => a + weight(o), 0); let r = Math.random() * tot; for (let k = 0; k < arr.length; k++) { r -= weight(arr[k]); if (r <= 0) return k; } return arr.length - 1; };
   const order = shuffle([...groups.keys()]), out = [], want = Math.min(n, pool.length);
   while (out.length < want) for (const g of order) { const arr = groups.get(g); if (!arr.length) continue; out.push(arr.splice(pick(arr), 1)[0]); if (out.length >= want) break; }
-  return shuffle(out).map(o => ({ i: o.i, k: o.k, perm: o.q.choices.some(c => ORDER_BOUND.test(c)) ? range(0, o.q.choices.length - 1) : shuffle(range(0, o.q.choices.length - 1)) }));
+  return shuffle(out).map(o => { const ch = qv(o.q).choices; return { i: o.i, k: o.k, perm: ch.some(c => ORDER_BOUND.test(c)) ? range(0, ch.length - 1) : shuffle(range(0, ch.length - 1)) }; });
 }
 function startQuiz(d, c, onlyKeys) {
   const size = settings().qcmSize || 10;
@@ -3644,31 +3816,44 @@ function quizView(d, c) {
   const n = q.items.length;
   wrap.append(h('div', { class: 'qprog' }, 'Question ' + (q.i + 1) + ' sur ' + n, h('span', { class: 'bar' }, h('i', { style: 'width:' + (q.i / n * 100) + '%' })), plural(q.score, 'bonne'),
     h('button', { class: 'pill-btn sm ghost qstop', title: 'Arrêter ce QCM (pour changer de parties par exemple)', onclick: () => { c.st.quiz = null; renderDocBody(); } }, 'Arrêter')));
-  wrap.append(h('div', { class: 'quiz-q' }, item.q));
-  const pickIt = k => {
-    if (q.picked != null) return;
-    q.picked = k; const right = k === item.answer;
+  const v = qv(item), good = new Set(v.answers), L = 'ABCDEF', posOf = k => L[it.perm.indexOf(k)];
+  wrap.append(h('div', { class: 'quiz-q' + (v.q.length > 170 ? ' long' : '') }, qMd(v.q, 'qq-md')));
+  if (v.multi) wrap.append(h('p', { class: 'q-multi' }, icon('check'), answered || /coche/i.test(v.q) ? 'Plusieurs réponses possibles' : 'Plusieurs réponses possibles : coche toutes les affirmations justes, puis valide.'));
+  const record = right => {
     if (right) { q.score++; haptic(8); } else { q.wrong.push(it.k); haptic(20); }
     const stats = qStats(d.id), s = stats[it.k] || { n: 0, w: 0 };
     stats[it.k] = { n: s.n + 1, w: s.w + (right ? 0 : 1), r: right ? 1 : 0, t: Date.now() }; saveQStats(d.id, stats);
     renderDocBody();
   };
-  wrap.append(h('div', { class: 'choices' }, it.perm.map((k, pos) => {
-    let cls = 'choice';
-    if (answered) cls += k === item.answer ? ' ok' : k === q.picked ? ' bad' : ' dim';
-    const why = answered && item.why ? item.why[k] : '';
-    return h('button', { class: cls, disabled: answered, onclick: () => pickIt(k) }, h('span', { class: 'k' }, 'ABCDEF'[pos]),
-      h('span', { class: 'c-txt' }, h('span', null, item.choices[k]), why ? h('small', { class: 'c-why' }, why) : null),
-      answered && (k === item.answer || k === q.picked) ? h('span', { class: 'c-mark', 'aria-label': k === item.answer ? 'bonne réponse' : 'ta réponse, fausse' }, icon(k === item.answer ? 'check' : 'close')) : null);
+  const ticks = q.ticks = q.ticks || [];
+  const pickIt = k => {
+    if (q.picked != null) return;
+    if (v.multi) { const x = ticks.indexOf(k); if (x >= 0) ticks.splice(x, 1); else ticks.push(k); renderDocBody(); return; }
+    q.picked = k; record(good.has(k));
+  };
+  const validate = () => { if (q.picked != null || !ticks.length) return; q.picked = ticks.slice(); record(ticks.length === good.size && ticks.every(k => good.has(k))); };
+  const chosen = k => v.multi ? (answered ? q.picked.includes(k) : ticks.includes(k)) : q.picked === k;
+  wrap.append(h('div', { class: 'choices' + (v.multi ? ' multi' : '') }, it.perm.map((k, pos) => {
+    const isGood = good.has(k), mine = chosen(k);
+    let cls = 'choice' + (v.multi && mine && !answered ? ' ticked' : '');
+    if (answered) cls += isGood ? (v.multi && !mine ? ' ok missed' : ' ok') : mine ? ' bad' : ' dim';
+    const why = answered && v.why ? v.why[k] : '';
+    const mark = answered && (isGood || mine) ? h('span', { class: 'c-mark', 'aria-label': isGood ? (v.multi && !mine ? 'juste, à cocher' : 'juste') : 'ta réponse, fausse' }, icon(isGood ? 'check' : 'close')) : null;
+    return h('button', { class: cls, disabled: answered, 'aria-pressed': v.multi && !answered ? String(mine) : null, onclick: () => pickIt(k) },
+      v.multi ? h('span', { class: 'k box' }, mine ? icon('check') : '') : h('span', { class: 'k' }, L[pos]),
+      h('span', { class: 'c-txt' }, qMd(v.choices[k], 'c-md'), v.multi && answered && isGood && !mine ? h('small', { class: 'c-miss' }, 'Il fallait la cocher') : null, why ? h('small', { class: 'c-why', html: inlineMd(why) }) : null),
+      mark);
   })));
+  if (v.multi && !answered) wrap.append(h('div', { class: 'row end', style: 'margin-top:12px' }, h('button', { class: 'btn', disabled: !ticks.length, onclick: validate }, icon('check'), ticks.length ? 'Valider (' + ticks.length + ')' : 'Valider')));
   if (answered) {
-    const right = q.picked === item.answer, L = 'ABCDEF', posOf = k => L[it.perm.indexOf(k)];
+    const right = v.multi ? q.picked.length === good.size && q.picked.every(k => good.has(k)) : good.has(q.picked);
+    const goodPos = v.answers.map(posOf).sort().join(', ');
     wrap.append(h('div', { class: 'reveal' + (right ? ' good' : ' miss') },
-      h('div', { class: 'lab' }, right ? 'Bonne réponse' : 'Ta réponse : ' + posOf(q.picked) + ' · bonne réponse : ' + posOf(item.answer)),
-      !right ? h('p', { class: 'rv-ans' }, h('b', null, item.choices[item.answer])) : null,
-      item.explanation ? [h('div', { class: 'lab', style: 'margin-top:10px' }, right ? 'Pourquoi' : 'Le raisonnement'), mdEl(item.explanation)] : null,
+      h('div', { class: 'lab' }, right ? (v.multi ? 'Tout juste' : 'Bonne réponse') : v.multi ? 'Affirmations justes : ' + goodPos : 'Ta réponse : ' + posOf(q.picked) + ' · bonne réponse : ' + goodPos),
+      !right && !v.multi ? h('div', { class: 'rv-ans' }, qMd(v.choices[v.answers[0]], 'c-md')) : null,
+      v.explanation ? [h('div', { class: 'lab', style: 'margin-top:10px' }, right ? 'Pourquoi' : 'Le raisonnement'), mdEl(v.explanation)] : null,
       !right ? partLink(d, c, secOfItem(d, it)) : null));
-    const next = h('button', { class: 'btn', onclick: () => { q.i++; q.picked = null; renderDocBody(); } }, q.i + 1 < n ? 'Question suivante' : 'Voir mon score', icon('next'));
+    const next = h('button', { class: 'btn', onclick: () => { q.i++; q.picked = null; q.ticks = []; renderDocBody(); } }, q.i + 1 < n ? 'Question suivante' : 'Voir mon score', icon('next'));
     wrap.append(h('div', { class: 'row end', style: 'margin-top:14px' }, next));
     setTimeout(() => next.focus({ preventScroll: true }), 30);
   }
@@ -3721,15 +3906,15 @@ function quizEnd(d, c, wrap) {
     h('div', { class: 'row', style: 'justify-content:center;margin-top:10px' },
       h('button', { class: 'btn', onclick: () => startQuiz(d, c) }, icon('refresh'), 'Nouveau tirage'),
       missed.length ? h('button', { class: 'btn soft', onclick: () => startQuiz(d, c, missed.map(o => o.it.k)) }, 'Refaire mes erreurs') : null,
-      missed.length ? h('button', { class: 'btn soft', onclick: e => { addCards(d.id, missed.map(({ item }) => ({ front: item.q, back: item.choices[item.answer] + (item.explanation ? '\n\n' + item.explanation : '') }))); toast(plural(missed.length, 'carte') + ' ajoutée' + (missed.length > 1 ? 's' : '') + ' à tes révisions'); e.currentTarget.disabled = true; } }, icon('cards'), 'Mes erreurs en cartes') : null,
+      missed.length ? h('button', { class: 'btn soft', onclick: e => { addCards(d.id, missed.map(({ item }) => { const v = qv(item), ans = v.answers.map(k => qPlain(v.choices[k])); return { front: qPlain(v.q), back: (v.multi ? ans.map(a => '• ' + a).join('\n') : ans[0]) + (v.explanation ? '\n\n' + qPlain(v.explanation) : '') }; })); toast(plural(missed.length, 'carte') + ' ajoutée' + (missed.length > 1 ? 's' : '') + ' à tes révisions'); e.currentTarget.disabled = true; } }, icon('cards'), 'Mes erreurs en cartes') : null,
       h('button', { class: 'btn ghost', onclick: () => { c.st.quiz = null; renderDocBody(); } }, 'Terminer'))));
   if (missed.length) {
     wrap.append(h('h3', { class: 'qcm-h', style: 'margin-top:22px' }, 'À revoir'));
-    missed.forEach(({ it, item }) => wrap.append(h('div', { class: 'miss-card' },
-      h('p', { class: 'mq' }, item.q),
-      h('p', { class: 'ma' }, icon('check'), h('b', null, item.choices[item.answer])),
-      item.explanation ? mdEl(item.explanation) : null,
-      partLink(d, c, secOfItem(d, it)))));
+    missed.forEach(({ it, item }) => { const v = qv(item); wrap.append(h('div', { class: 'miss-card' },
+      h('div', { class: 'mq' }, qMd(v.q, 'qq-md')),
+      ...v.answers.map(k => h('div', { class: 'ma' }, icon('check'), qMd(v.choices[k], 'c-md'))),
+      v.explanation ? mdEl(v.explanation) : null,
+      partLink(d, c, secOfItem(d, it)))); });
   }
   return wrap;
 }
@@ -4422,12 +4607,22 @@ function openAsk(docId, ctx = {}) {
   const chips = h('div', { class: 'ask-ctx' });
   const sugg = h('div', { class: 'ask-sugg' });
   const sub = h('small');
+  /* Plein écran : le panneau prend toute la fenêtre (choix gardé sur l'appareil) */
+  let full = !!store('askFull');
+  const fullBtn = h('button', { class: 'icon-btn ask-full-btn', onclick: () => setFull(!full) });
+  const setFull = v => {
+    full = v; store('askFull', v); root.classList.toggle('full', v);
+    fullBtn.setAttribute('aria-label', v ? 'Réduire le panneau' : 'Mettre les questions en plein écran'); fullBtn.title = v ? 'Réduire (F)' : 'Plein écran (F)';
+    fullBtn.replaceChildren(icon(v ? 'shrink' : 'expand'));
+    requestAnimationFrame(() => { thread.scrollTop = stick ? thread.scrollHeight : thread.scrollTop; grow(); });
+  };
   root.append(
     h('header', { class: 'ask-head' },
       h('span', { class: 'ask-ic' }, icon('ask')),
       h('div', { class: 'ask-t' }, h('b', null, 'Question à Claude'), sub),
       h('button', { class: 'icon-btn', 'aria-label': 'Options des questions', title: 'Options', onclick: e => { const r = e.currentTarget.getBoundingClientRect(); openMenu(r.left - 150, r.bottom + 6, [
         { label: 'Effacer les questions de cette fiche', icon: 'trash', run: clearAll }], pal(d0.paletteId)); } }, icon('more')),
+      fullBtn,
       h('button', { class: 'icon-btn', 'aria-label': 'Fermer les questions', title: 'Fermer (Échap)', onclick: () => close() }, icon('close'))),
     thread,
     h('div', { class: 'ask-foot' }, sugg, chips, h('div', { class: 'ask-in' }, ta, send),
@@ -4435,6 +4630,7 @@ function openAsk(docId, ctx = {}) {
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px'; send.disabled = !ta.value.trim(); };
   ta.addEventListener('input', grow);
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
+  root.addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !isTyping() && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); e.stopPropagation(); setFull(!full); } });
   send.onclick = () => submit();
   function submit() {
     const q = ta.value.trim(); if (!q) return;
@@ -4509,7 +4705,7 @@ function openAsk(docId, ctx = {}) {
   const onFs = () => { const want = document.fullscreenElement || OV; if (root.parentNode !== want) want.append(root); };
   document.addEventListener('fullscreenchange', onFs);
   if (ctx.prefill) ta.value = ctx.prefill;
-  host.append(root); drawCtx(); draw(); grow();
+  host.append(root); setFull(full); drawCtx(); draw(); grow();
   pushEsc(esc);
   requestAnimationFrame(() => { root.classList.add('open'); ta.focus({ preventScroll: true }); if (ctx.prefill) ta.setSelectionRange(ta.value.length, ta.value.length); });
 }
@@ -4576,7 +4772,7 @@ function startReview(docIds, { title = 'Révision', practice = false } = {}) {
     const d = S.docs.get(S2.cur.docId), c = card(), s = c.s || newSrs();
     if (d && S2.palId !== d.paletteId) { S2.palId = d.paletteId; paintPal(root, d.paletteId); }
     const kind = s.st === 'new' ? 'Nouvelle carte' : s.st === 'review' ? 'Révision' : 'À consolider';
-    const cardEl = h('div', { class: 'st-card', 'aria-live': 'polite' }, ringsSvg('corner'), h('div', { class: 'src' }, (d ? d.title : '') + ' · ' + kind), h('div', { class: 'st-q' }, c.f));
+    const cardEl = h('div', { class: 'st-card', 'aria-live': 'polite' }, ringsSvg('corner'), h('div', { class: 'src' }, (d ? d.title : '') + ' · ' + kind), /\n\s*\|/.test(c.f) ? h('div', { class: 'st-q has-tbl' }, mdEl(c.f)) : h('div', { class: 'st-q' }, c.f));
     if (!S2.revealed && S2.write) {
       const ta = h('textarea', { class: 'inp', rows: 3, placeholder: 'Écris ce dont tu te souviens…', 'aria-label': 'Ta réponse' });
       ta.value = S2.typed;
